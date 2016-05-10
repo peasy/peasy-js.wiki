@@ -162,140 +162,92 @@ command.execute(function(result) {
 
 ```
 
-Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), just for fun:
-```c#
-public class ValidCityRule : Peasy.Core.RuleBase
-{
-    private string _city;
+Testing it out from command line:  ```node example.js```
 
-    public ValidCityRule(string city)
-    {
-        _city = city;
-    }
+Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) (validCityRule.js), just for fun:
+```javascript
+// validCityRule.js
 
-    protected override void OnValidate()
-    {
-        if (_city == "Nowhere")
-        {
-            Invalidate("Nowhere is not a city");
-        }
+var Rule = require('peasy-js').Rule;
+
+var ValidCityRule = Rule.extend({
+  association: "city",
+  params: ['city'],
+  onValidate: function(done) {
+    if (this.city === "Nowhere") {
+      this.__invalidate("Nowhere is not a city");
     }
-}
+    done();
+  }
+});
+
+module.exports = ValidCityRule;
 ```
+
 We'll associate this one with inserts too:
-```c#
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
-{
-    public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
-    {
-    }
+```javascript
+// personService.js
 
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Person entity, ExecutionContext<Person> context)
-    {
-        yield return new PersonNameRule(entity.Name);
-        yield return new ValidCityRule(entity.City);
+var BusinessService = require('peasy-js').BusinessService;
+var PersonNameRule = require('./personNameRule');
+var ValidCityRule = require('./validCityRule');
+
+var PersonService = BusinessService.extend({
+  functions: [{
+    '__getRulesForInsert': function(person, context, done) {
+      done([
+        new PersonNameRule(person.name),
+        new ValidCityRule(person.city)
+      ]);
     }
-}
+  }]
+}).service;
+
+module.exports = PersonService;
 ```
-And test it out (being sure to add a reference to [System.ComponentModel.DataAnnotations](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx))...
-```c#
-var service = new PersonService(new PersonMockDataProxy());
-var newPerson = new Person() { Name = "Fred Jones", City = "Nowhere" };
-var insertResult = service.InsertCommand(newPerson).Execute();
-if (insertResult.Success)
-{
-    Debug.WriteLine(insertResult.Value.ID.ToString());
-}
-else
-{
-    // This line will execute and print 'Name cannot be fred jones' and 'Nowhere is not a city'
-    // Note that insertResult.Value will be NULL as PersonMockDataProxy.Insert did not execute due to failed rule
-    foreach (var error in insertResult.Errors)
-        Debug.WriteLine(error);
-}
+And test it out ...
+```javascript
+// example.js
+
+var peasy = require('peasy-js');
+var PersonDataProxy = require('./personDataProxy');
+var PersonService = require('./personService');
+
+var dataProxy = new PersonDataProxy();
+var personService = new PersonService(dataProxy);
+
+var command = personService.insertCommand({name: "Fred Jones", city: "Nowhere"});
+command.execute(function(result) {
+  if (result.success) {
+    console.log(result.value);
+  } else {
+    console.log(result.errors); // prints the errors as a result of the failed PersonNameRule and ValidCityRule rules
+  }
+});
+
 ```
+Testing it out from command line:  ```node example.js```
+
 Finally, let's pass in valid data and watch it be a success
-```c#
-var service = new PersonService(new PersonMockDataProxy());
-var newPerson = new Person() { Name = "Freida Jones", City = "Madison" };
-var insertResult = service.InsertCommand(newPerson).Execute();
-if (insertResult.Success)
-{
-    Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonMockDataProxy.Insert
-}
-else
-{
-    foreach (var error in insertResult.Errors)
-        Debug.WriteLine(error);
-}
+```javascript
+// example.js
+
+var peasy = require('peasy-js');
+var PersonDataProxy = require('./personDataProxy');
+var PersonService = require('./personService');
+
+var dataProxy = new PersonDataProxy();
+var personService = new PersonService(dataProxy);
+
+var command = personService.insertCommand({name: "Freida Jones", city: "Madison"});
+command.execute(function(result) {
+  if (result.success) {
+    console.log(result.value); // prints the inserted object with the assigned id
+  } else {
+    console.log(result.errors);
+  }
+});
 ```
-### Where's the async support??
+### Why's everything asynchronous??
 
-Async support exists, we just need to wire up a few things to ensure that our code is subjected to the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline).
-
-Drawing from the PersonService example, let's wire up the business rules by overriding  [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163):
-
-```c#
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
-{
-    public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
-    {
-    }
-
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Person entity, ExecutionContext<Person> context)
-    {
-        yield return new PersonNameRule(entity.Name);
-        yield return new ValidCityRule(entity.City);
-    }
-
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Person entity, ExecutionContext<Person> context)
-    {
-        return GetBusinessRulesForInsert(entity, context);
-    }
-}
-```
-Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163) override with the ```async``` keyword and marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/peasy/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the GetBusinessRulesForInsertAsync override where this can be done.
-
-One final step - let's add async support to the PersonNameRule (skipping async support for the city rule for the sake of brevity):
-```c#
-public class PersonNameRule : Peasy.Core.RuleBase
-{
-    private string _name;
-
-    public PersonNameRule(string name)
-    {
-        _name = name;
-    }
-
-    protected override void OnValidate()
-    {
-        if (_name == "Fred Jones")
-        {
-            Invalidate("Name cannot be fred jones");
-        }
-    }
-
-    protected async override Task OnValidateAsync()
-    {
-        OnValidate();
-    }
-}
-```
-Again, we simply marked [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114) with the ```async``` keyword and marshaled the call to the synchronous ```OnValidate``` method.  At times you will need to [pass a data proxy to a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
-
-As for our data proxy implementation, we can use our existing mock data proxy implementation as defined earlier in this tutorial.  However, it should be noted that we *cheated* in ```PersonMockDataProxy.GetAllAsync``` by simply marking the method ```async``` and marshalling the call to ```GetAll```.  Normally, you would invoke an asynchronous [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx), [RavenDB](http://ravendb.net), etc. method call (example [here](https://github.com/peasy/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)) or make an out-of-band async call to an HTTP/SOAP service, etc.
-
-Testing it out ...
-
-```c#
-public async Task SaveDataAsync()
-{
-    var service = new PersonService(new PersonMockDataProxy());
-    var newPerson = new Person() { Name = "Freed Jones", City = "Madison" };
-    var insertResult = await service.InsertCommand(newPerson).ExecuteAsync();
-    if (insertResult.Success)
-    {
-        Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonMockDataProxy.Insert
-    }
-}
-```            
+### Why so much code??
