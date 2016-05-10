@@ -95,6 +95,7 @@ var PersonService = require('./personService');
 
 var personService = new PersonService(new PersonDataProxy());
 var command = personService.insertCommand({name: "James Morrison"});
+
 command.execute(function(result) {
   if (result.success) {
     console.log(result.value); // prints the inserted object with the assigned id
@@ -153,6 +154,7 @@ var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 
 var command = personService.insertCommand({name: "Fred Jones"});
+
 command.execute(function(result) {
   if (result.success) {
     console.log(result.value);
@@ -218,6 +220,7 @@ var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 
 var command = personService.insertCommand({name: "Fred Jones", city: "Nowhere"});
+
 command.execute(function(result) {
   if (result.success) {
     console.log(result.value);
@@ -241,6 +244,7 @@ var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 
 var command = personService.insertCommand({name: "Freida Jones", city: "Madison"});
+
 command.execute(function(result) {
   if (result.success) {
     console.log(result.value); // prints the inserted object with the assigned id
