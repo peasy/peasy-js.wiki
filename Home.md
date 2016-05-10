@@ -101,42 +101,45 @@ command.execute(function(result) {
 });
 ```
 
-Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
-```c#
-public class PersonNameRule : Peasy.Core.RuleBase
-{
-    private string _name;
+Testing it out from command line:  ```node example.js```
 
-    public PersonNameRule(string name)
-    {
-        _name = name;
-    }
+Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) (personNameRule.js) whose execution must be successful before the call to dataProxy.insert is invoked.
+```javascript
+// personNameRule.js
 
-    protected override void OnValidate()
-    {
-        if (_name == "Fred Jones")
-        {
-            Invalidate("Name cannot be fred jones");
-        }
+var Rule = require('peasy-js').Rule;
+
+var PersonNameRule = Rule.extend({
+  association: "name",
+  params: ['name'],
+  onValidate: function(done) {
+    if (this.name === "Fred Jones") {
+      this.__invalidate("Name cannot be Fred Jones");
     }
-}
+    done();
+  }
+});
+
+module.exports = PersonNameRule;
 ``` 
 And wire it up in our PersonService to ensure that it gets fired before inserts:
-```c#
-using Peasy.Core;
+```javascript
+// personService.js
 
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
-{
-    public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
-    {
-    }
+var BusinessService = require('peasy-js').BusinessService;
+var PersonNameRule = require('./personNameRule');
 
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Person entity, ExecutionContext<Person> context)
-    {
-        yield return new PersonNameRule(entity.Name);
+var PersonService = BusinessService.extend({
+  functions: [{
+    '__getRulesForInsert': function(person, context, done) {
+      done([ new PersonNameRule(person.name) ]);
     }
-}
+  }]
+}).service;
+
+module.exports = PersonService;
 ```
+
 Testing it out (being sure to add a reference to [System.ComponentModel.DataAnnotations](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx))...
 ```c#
 var service = new PersonService(new PersonMockDataProxy());
