@@ -7,6 +7,7 @@ peasy-js is a middle tier framework that offers an extremely easy to use and fle
 Here are the concerns that peasy was designed to address:
 
 - Easy to use [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules)/[business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) engine
+- [Code sharing]()
 - [Thread safety](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety)
 - [Scalability](https://github.com/peasy/Peasy.NET/wiki/data-proxy#scalability)
 - [Concurrency](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling)
