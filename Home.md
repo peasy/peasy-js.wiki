@@ -21,7 +21,7 @@ Here are the concerns that peasy was designed to address:
 
 Start by creating a directory installing peasy-js via ```npm install peasy-js``` from within that directory.
 
-First create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (personDataProxy.js) with the following content:
+Next create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) by creating the file (personDataProxy.js) with the following content:
 
 ```javascript
 var PersonDataProxy = function() {
@@ -65,19 +65,19 @@ var PersonDataProxy = function() {
 };
 
 module.exports = PersonDataProxy;
-
 ```
 
-Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
-```c#
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
-{
-    public PersonService(Peasy.Core.IDataProxy<Person, int> dataProxy) : base(dataProxy)
-    {
-    }
-}
+Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) (personService.js), which exposes CRUD commands responsible for subjecting dataProxy invocations to business rules before execution:
+
+```javascript
+var BusinessService = require('peasy-js').BusinessService;
+
+var PersonService = BusinessService.extend().service;
+
+module.exports = PersonService;
 ```
-Now let's consume our PersonService synchronously:
+
+Now let's consume our PersonService:
 ```c#
 var service = new PersonService(new PersonMockDataProxy());
 var getResult = service.GetAllCommand().Execute();
