@@ -26,6 +26,8 @@ Start by creating a directory and installing peasy-js via ```npm install peasy-j
 Next create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) by creating the file (personDataProxy.js) with the following content:
 
 ```javascript
+// personDataProxy.js
+
 var PersonDataProxy = function() {
 
   this.data = [];
@@ -72,6 +74,8 @@ module.exports = PersonDataProxy;
 Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
 
 ```javascript
+// personService.js
+
 var BusinessService = require('peasy-js').BusinessService;
 
 var PersonService = BusinessService.extend().service;
@@ -82,19 +86,21 @@ module.exports = PersonService;
 Now let's consume our PersonService by creating a file (example.js) with the following contents:
 
 ```javascript
+// example.js
+
 var peasy = require('peasy-js');
 var PersonDataProxy = require('./personDataProxy');
 var PersonService = require('./personService');
 
 var personService = new PersonService(new PersonDataProxy());
-
-personService.insertCommand({name: "James Morrison"}).execute(function(result) {
+var command = personService.insertCommand({name: "James Morrison"});
+command.execute(function(result) {
   if (result.success) {
     console.log(result.value); // prints the inserted object with the assigned id
   }
 });
-
 ```
+
 Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
 ```c#
 public class PersonNameRule : Peasy.Core.RuleBase
