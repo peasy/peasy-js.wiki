@@ -253,6 +253,9 @@ command.execute(function(result) {
   }
 });
 ```
+
+Testing it out from command line:  ```node example.js```
+
 ### Why's everything asynchronous??
 
 ### Why so much code??
