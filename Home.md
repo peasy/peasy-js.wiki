@@ -140,22 +140,28 @@ var PersonService = BusinessService.extend({
 module.exports = PersonService;
 ```
 
-Testing it out (being sure to add a reference to [System.ComponentModel.DataAnnotations](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx))...
-```c#
-var service = new PersonService(new PersonMockDataProxy());
-var newPerson = new Person() { Name = "Fred Jones", City = "Madison" };
-var insertResult = service.InsertCommand(newPerson).Execute();
-if (insertResult.Success)
-{
-    Debug.WriteLine(insertResult.Value.ID.ToString());
-}
-else
-{
-    // This line will execute and print 'Name cannot be fred jones' 
-    // Note that insertResult.Value will be NULL as PersonMockDataProxy.Insert did not execute due to failed rule
-    Debug.WriteLine(insertResult.Errors.First()); 
-}
+Testing it out ...
+```javascript
+// example.js
+
+var peasy = require('peasy-js');
+var PersonDataProxy = require('./personDataProxy');
+var PersonService = require('./personService');
+
+var dataProxy = new PersonDataProxy();
+var personService = new PersonService(dataProxy);
+
+var command = personService.insertCommand({name: "Fred Jones"});
+command.execute(function(result) {
+  if (result.success) {
+    console.log(result.value);
+  } else {
+    console.log(result.errors); // prints the errors as a result of the failed PersonNameRule
+  }
+});
+
 ```
+
 Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), just for fun:
 ```c#
 public class ValidCityRule : Peasy.Core.RuleBase
