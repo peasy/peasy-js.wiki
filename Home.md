@@ -33,9 +33,7 @@ var PersonDataProxy = function() {
   this.data = [];
 
   this.getById = function(id, done) {
-    var person = this.data.filter((function(p) {
-      return p.id === id;
-    }))[0];
+    var person = this.findBy(id);
     done(person);
   };
 
@@ -50,21 +48,24 @@ var PersonDataProxy = function() {
   };
 
   this.update = function(data, done) {
-    var person = this.data.filter((function(p) {
-      return p.id === data.id;
-    }))[0];
+    var person = this.findBy(data.id);
     person.name = data.name;
     done(person);
   };
 
   this.delete = function(id, done) {
-    var person = this.data.filter((function(p) {
-      return p.id === id;
-    }))[0];
+    var person = this.findBy(id);
     var index = this.data.indexOf(person);
     this.data.splice(index, 1);
     done();
   };
+
+  this.findBy = function(id) {
+    var person = this.data.filter((function(p) {
+      return p.id === id;
+    }))[0];
+    return person;
+  }
 
 };
 
