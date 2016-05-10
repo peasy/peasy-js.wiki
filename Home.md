@@ -24,7 +24,7 @@ This sample requires [nodejs](https://nodejs.org).
 
 Start by creating a directory to house your code.  
 
-From a command line within your new directory, install ###peasy-js### via ```npm install peasy-js```.
+From a command line within your new directory, install **peasy-js** via ```npm install peasy-js```.
 
 Next create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) by creating a file (personDataProxy.js) with the following content:
 
