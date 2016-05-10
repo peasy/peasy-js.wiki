@@ -21,7 +21,7 @@ Here are the concerns that peasy was designed to address:
 
 Start by creating a directory installing peasy-js via ```npm install peasy-js``` from within that directory.
 
-Next create personDataProxy.js with the following content:
+First create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (personDataProxy.js) with the following content:
 
 ```javascript
 var PersonDataProxy = function() {
@@ -68,70 +68,6 @@ module.exports = PersonDataProxy;
 
 ```
 
-var peasy = require('peasy-js');
-
-console.log(peasy);
-
-Next create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that provides the following methods (most method implementations left out for brevity):
-```c#
-public class PersonMockDataProxy : Peasy.Core.IDataProxy<Person, int>
-{
-    public IEnumerable<Person> GetAll()
-    {
-        return new[]
-        {
-            new Person() { ID = 1, Name = "Jimi Hendrix" },
-            new Person() { ID = 2, Name = "James Page" },
-            new Person() { ID = 3, Name = "David Gilmour" }
-        };
-    }
-
-    public async Task<IEnumerable<Person>> GetAllAsync()
-    {
-        return GetAll();
-    }
-        
-    public Person Insert(Person entity)
-    {
-        return new Person() { ID = new Random(300).Next(), Name = entity.Name };
-    }
-
-    public async Task<Person> InsertAsync(Person entity)
-    {
-        return Insert(entity);
-    }
-        
-    public void Delete(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task DeleteAsync(int id)
-    {
-        throw new NotImplementedException();
-    }
-        
-    public Person GetByID(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<Person> GetByIDAsync(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Person Update(Person entity)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<Person> UpdateAsync(Person entity)
-    {
-        throw new NotImplementedException();
-    }
-}
-```
 Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
 ```c#
 public class PersonService : Peasy.Core.ServiceBase<Person, int>
