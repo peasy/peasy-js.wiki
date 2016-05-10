@@ -19,7 +19,58 @@ Here are the concerns that peasy was designed to address:
 
 ### The simplest possible example (requires [nodejs](https://nodejs.org))
 
-Start by creating a directory and an example.js file within that directory.  Then install peasy-js via ```npm install peasy-js```.
+Start by creating a directory installing peasy-js via ```npm install peasy-js``` from within that directory.
+
+Next create personDataProxy.js with the following content:
+
+```javascript
+var PersonDataProxy = function() {
+
+  this.data = [];
+
+  this.getById = function(id, done) {
+    var person = this.data.filter((function(p) {
+      return p.id === id;
+    }))[0];
+    done(person);
+  };
+
+  this.getAll = function(done) {
+    done(this.data);
+  };
+
+  this.insert = function(data, done) {
+    data.id = this.data.length + 1;
+    this.data.push(data);
+    done(data);
+  };
+
+  this.update = function(data, done) {
+    var person = this.data.filter((function(p) {
+      return p.id === data.id;
+    }))[0];
+    person.name = data.name;
+    done(person);
+  };
+
+  this.delete = function(id, done) {
+    var person = this.data.filter((function(p) {
+      return p.id === id;
+    }))[0];
+    var index = this.data.indexOf(person);
+    this.data.splice(index, 1);
+    done();
+  };
+
+};
+
+module.exports = PersonDataProxy;
+
+```
+
+var peasy = require('peasy-js');
+
+console.log(peasy);
 
 Next create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that provides the following methods (most method implementations left out for brevity):
 ```c#
