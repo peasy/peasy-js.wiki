@@ -21,14 +21,12 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 #### ES5
 
 To create a business rule, simply:
-* Import or reference peasy-js.Rule.
-* Supply configuration
-  - association (optional)
-  - params 
-  - onValidate
-
-* Override [```OnValidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114). Should I implement [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F)?
-* Invoke [```Invalidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass
+* Import or reference peasy-js.Rule
+* Supply configuration:
+  - association (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
+  - params (optional) - represents an array of strings that will be the name of arguments passed to the constructor of a rule.
+  - onValidate (required) - represents the method that will be invoked by the rules engine. 
+    -Invoke [```__invalidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
 
 #### ES6
 
