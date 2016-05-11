@@ -18,10 +18,19 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 
 ### Creating a business rule
 
+#### ES5
+
 To create a business rule, simply:
-* Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs)
+* Import or reference peasy-js.Rule.
+* Supply configuration
+  - association (optional)
+  - params 
+  - onValidate
+
 * Override [```OnValidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114). Should I implement [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F)?
 * Invoke [```Invalidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass
+
+#### ES6
 
 ```c#
 public class CustomerAgeVerificationRule : RuleBase
