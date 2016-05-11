@@ -1,12 +1,14 @@
-When a [service command method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods) is invoked, its parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing the state of data, or [DTOs](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) within the context of the Peasy framework.
+When a [service command method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods) is invoked, its parameters are subjected to business and validation rules. These rules are generally considered to be rules that govern changing the state of data.
 
-Business rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
+Business and validation rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
 
 You may also want authorization rules to allow or prohibit access to particular service [commands](https://github.com/peasy/Peasy.NET/wiki/Command).  For example, administrators are the only users that can insert or update product information.
 
-The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, offer synchronous and asynchronous support, and are flexible in that they cover many common use cases.
+And of course, don't forget common validation rules, which often check for the presence of data, the length of fields, correct data types, etc.
 
-* [Creating a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
+The peasy-js rules engine is at the heart of the peasy-js framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are easy to create, reuse, and consume, and are flexible in that they cover many common use cases.
+
+* [Creating a business rule](https://github.com/peasy/peasy-js/wiki/Business-Rules/#creating-a-business-rule)
 * [Testing a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#testing-a-business-rule)
 * [Wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
 * [Passing lookup data to a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
