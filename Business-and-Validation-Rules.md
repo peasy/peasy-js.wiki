@@ -18,8 +18,6 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 
 ### Creating a business rule
 
-#### ES5
-
 To create a business rule, simply:
 * Import or reference peasy-js.Rule
 * Supply configuration:
@@ -27,6 +25,30 @@ To create a business rule, simply:
   - params (optional) - represents an array of strings that will be the name of arguments passed to the constructor of a rule.
   - onValidate (required) - represents the method that will be invoked by the rules engine. 
     -Invoke [```__invalidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
+
+```javascript
+var Rule = require('peasy-js').Rule;
+
+var ValidCityVerficationRule = Rule.extend({
+  association: "city",
+  params: ['city'],
+  onValidate: function(done) {
+    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+    if (validCities.indexOf(this.city) === -1) {
+      this.__invalidate("The city specified is invalid.");
+    }
+    done();
+  }
+});
+
+module.exports = ValidCityVerficationRule;
+```
+
+The ValidCityVerficationRule simply checks that the supplied city is New York, Rome, Paris, London, or Tokyo.
+
+If classical inheritance is your thing:
+
+#### ES5
 
 #### ES6
 
@@ -57,7 +79,7 @@ public class CustomerAgeVerificationRule : RuleBase
 }
 ```
 
-The CustomerAgeVerificationRule simply checks that the supplied birth date is at least 18 years of age.
+
 
 ### Testing a business rule
 
