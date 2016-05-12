@@ -72,34 +72,25 @@ module.exports = ValidCityVerficationRule;
 
 #### ES6
 
-```c#
-public class CustomerAgeVerificationRule : RuleBase
-{
-    private DateTime _birthDate;
+```javascript
+var Rule = require('peasy-js').Rule;
 
-    public CustomerAgeVerificationRule(DateTime birthDate)
-    {
-        _birthDate = birthDate;
+class ValidCityVerificationRule extends peasy.Rule {
+  constructor(city) {
+    this.city = city;
+  }
+  
+  __onValidate(done) {
+    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+    if (validCities.indexOf(this.city) === -1) {
+      this.__invalidate("The city specified is invalid.");
     }
-
-    // Synchronous support
-    protected override void OnValidate()
-    {
-        if ((DateTime.Now.Year - _birthDate.Year) < 18)
-        {
-            Invalidate("New users must be at least 18 years of age");
-        }
-    }
-
-    // Asynchronous support
-    protected override async Task OnValidateAsync()
-    {
-        OnValidate();
-    }
+    done(); 
+  }
 }
+
+module.exports = ValidCityVerficationRule;
 ```
-
-
 
 ### Testing a business rule
 
