@@ -77,6 +77,8 @@ var Rule = require('peasy-js').Rule;
 
 class ValidCityVerificationRule extends peasy.Rule {
   constructor(city) {
+    super();
+    this.association = "city";
     this.city = city;
   }
   
