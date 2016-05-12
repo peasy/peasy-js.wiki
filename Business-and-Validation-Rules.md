@@ -30,7 +30,7 @@ To create a business rule:
 Here is a sample rule implementation.  The ValidCityVerficationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
 
 ```javascript
-var Rule = require('peasy-js').Rule;
+var Rule = require('peasy-js').Rule; // optional, peasy-js runs in the browser as well
 
 var ValidCityVerficationRule = Rule.extend({
   association: "city",
@@ -44,7 +44,7 @@ var ValidCityVerficationRule = Rule.extend({
   }
 });
 
-module.exports = ValidCityVerficationRule;
+module.exports = ValidCityVerficationRule; // optional, peasy-js runs in the browser as well
 ```
 
 If classical inheritance is your thing:
