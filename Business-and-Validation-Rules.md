@@ -50,6 +50,26 @@ If classical inheritance is your thing:
 
 #### ES5
 
+```javascript
+var Rule = require('peasy-js').Rule;
+
+var ValidCityVerficationRule = function(city) {
+  Rule.call(this, { association: "city "});
+  this.city = city;
+};
+
+ValidCityVerficationRule.prototype = new Rule();
+ValidCityVerficationRule.prototype.__onValidate = function(done) {
+  var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+  if (validCities.indexOf(this.city) === -1) {
+    this.__invalidate("The city specified is invalid.");
+  }
+  done();
+};
+
+module.exports = ValidCityVerficationRule;
+```
+
 #### ES6
 
 ```c#
