@@ -6,7 +6,7 @@ You may also want authorization rules to allow or prohibit access to particular 
 
 And of course, don't forget common validation rules, which often check for the presence of data, the length of fields, correct data types, etc.
 
-The peasy-js rules engine is at the heart of the peasy-js framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are easy to create, reuse, and consume, and are flexible in that they cover many common use cases.
+The peasy-js rules engine is at the heart of the peasy-js framework, and offers an efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are easy to create, reuse, consume, and are flexible in that they cover many common use cases.
 
 * [Creating a business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule)
 * [Testing a business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#testing-a-business-rule)
