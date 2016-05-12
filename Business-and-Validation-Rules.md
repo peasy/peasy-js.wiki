@@ -98,12 +98,16 @@ module.exports = ValidCityVerficationRule;
 
 ### Testing a business rule
 
-Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule):
+Here is how we can easily test the [ValidCityVerficationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule):
 
-```c#
-var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-17));
-rule.Validate().IsValid.ShouldBe(false);
-rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
+```javascript
+var rule = new ValidCityVerficationRule('Neww Yorck');
+rule.validate(() => {
+  expect(rule.errors.length).toEqual(1);
+  var error = rule.errors[0];
+  expect(error.association).toEqual("foo");
+  expect(error.error).toEqual("The city specified is invalid.");
+});
 ```
 
 ### Wiring up business rules
