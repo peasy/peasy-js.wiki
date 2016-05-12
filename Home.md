@@ -17,6 +17,7 @@ Here are the concerns that peasy was designed to address:
 - [Multiple deployment scenario support](https://github.com/peasy/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios)
 - [Transactional support and fault tolerance](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext)
 - [Easy testability](https://github.com/peasy/Peasy.NET/wiki/Testing)
+- [AMD](https://en.wikipedia.org/wiki/Asynchronous_module_definition), Browser, and [CommonJS](https://en.wikipedia.org/wiki/CommonJS) support
 
 ### The simplest possible example
 
