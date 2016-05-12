@@ -27,6 +27,8 @@ To create a business rule:
     - Invoke [```__invalidate()```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
     - Invoke the supplied ```done()``` method (required).
 
+Here is a sample rule implementation.  The ValidCityVerficationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
+
 ```javascript
 var Rule = require('peasy-js').Rule;
 
@@ -44,8 +46,6 @@ var ValidCityVerficationRule = Rule.extend({
 
 module.exports = ValidCityVerficationRule;
 ```
-
-The ValidCityVerficationRule simply checks that the supplied city is New York, Rome, Paris, London, or Tokyo.
 
 If classical inheritance is your thing:
 
