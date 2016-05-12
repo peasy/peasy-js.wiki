@@ -101,18 +101,23 @@ module.exports = ValidCityVerficationRule;
 Here is how we can easily test the [ValidCityVerficationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule):
 
 ```javascript
-var rule = new ValidCityVerficationRule('Neww Yorck');
+var rule = new ValidCityVerficationRule('Neeww Yorck');
 rule.validate(() => {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
   expect(error.association).toEqual("foo");
   expect(error.error).toEqual("The city specified is invalid.");
 });
+
+var rule = new ValidCityVerficationRule('New York');
+rule.validate(() => {
+  expect(rule.errors.length).toEqual(0);
+});
 ```
 
 ### Wiring up business rules
 
-Information regarding wiring up business rules can be found [here](https://github.com/peasy/peasy-js/wiki/ServiceBase#wiring-up-business-rules), [here](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules), and [here](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data).
+Information regarding wiring up business rules can be found [here](https://github.com/peasy/peasy-js/wiki/ServiceBase#wiring-up-business-rules), [here](https://github.com/peasy/peasy-js/wiki/ServiceBase#wiring-up-multiple-business-rules), and [here](https://github.com/peasy/peasy-js/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data).
 
 ### Passing lookup data to a business rule
 
@@ -120,38 +125,41 @@ Rules can be passed any form of data from any data source imaginable.  Often tim
 
 Here's an example:
 
-```c#
-public class CanDeleteOrderItemRule : RuleBase
-{
-    private int _itemID;
-    private IDataProxy<OrderItem, int> _orderItemDataProxy;
+```javascript
+var Rule = require('peasy-js').Rule;
 
-    public CanDeleteOrderItemRule(int itemID, IDataProxy<OrderItem, int> orderItemDataProxy)
-    {
-        _itemID = itemID;
-        _orderItemDataProxy = orderItemDataProxy;
-    }
+var CanDeleteOrderItemRule = Rule.extend({
+  params: ['itemId', 'orderItemDataProxy'],
+  onValidate: function(done) {
+    var self = this;
+    this.orderItemDataProxy.getById(this.itemId, function(err, result) {
+      if (result.status === 'Shipped') {
+        self.__invalidate("This item has been shipped and cannot be deleted");
+      }
+      done();
+    });
+  }
+});
 
-    // Synchronous support
-    protected override void OnValidate()
-    {
-        var orderItem = _orderItemDataProxy.GetByID(_itemID);
-        if (orderItem.Status == STATUS.Shipped)
-        {
-            Invalidate("This item has been shipped and cannot be deleted");
-        }
-    }
+module.exports = CanDeleteOrderItemRule;
 
-    // Aynchronous support
-    protected override async Task OnValidateAsync()
-    {
-        var orderItem = await _orderItemDataProxy.GetByIDAsync(_itemID);
-        if (orderItem.Status == STATUS.Shipped)
-        {
-            Invalidate("This item has been shipped and cannot be deleted");
-        }
-    }
-}
+```
+
+Testing the rule ...
+```javascript
+var proxy = {
+  getById: function(id, done) {
+    done(null, { status: 'Shipped'});
+  }
+};
+
+var rule = new CanDeleteOrderItemRule(1, proxy);
+rule.validate(() => {
+  expect(rule.errors.length).toEqual(1);
+  var error = rule.errors[0];
+  expect(error.error).toEqual("This item has been shipped and cannot be deleted");
+});
+
 ```
 
 ### Chaining business rules
