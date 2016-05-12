@@ -27,13 +27,13 @@ To create a business rule:
     - Invoke [```__invalidate()```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
     - Invoke the supplied ```done()``` method (required).
 
-Here is a sample rule implementation.  The ValidCityVerficationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
+Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
 
 ```javascript
 var Rule = require('peasy-js').Rule; // commonjs
 var Rule = peasy-js.Rule; // browser
 
-var ValidCityVerficationRule = Rule.extend({
+var ValidCityVerificationRule = Rule.extend({
   association: "city",
   params: ['city'],
   onValidate: function(done) {
@@ -45,7 +45,7 @@ var ValidCityVerficationRule = Rule.extend({
   }
 });
 
-module.exports = ValidCityVerficationRule; // commonjs
+module.exports = ValidCityVerificationRule; // commonjs
 ```
 
 If classical inheritance is your thing:
@@ -55,13 +55,13 @@ If classical inheritance is your thing:
 ```javascript
 var Rule = require('peasy-js').Rule;
 
-var ValidCityVerficationRule = function(city) {
+var ValidCityVerificationRule = function(city) {
   Rule.call(this, { association: "city "});
   this.city = city;
 };
 
-ValidCityVerficationRule.prototype = new Rule();
-ValidCityVerficationRule.prototype.__onValidate = function(done) {
+ValidCityVerificationRule.prototype = new Rule();
+ValidCityVerificationRule.prototype.__onValidate = function(done) {
   var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
   if (validCities.indexOf(this.city) === -1) {
     this.__invalidate("The city specified is invalid.");
@@ -69,7 +69,7 @@ ValidCityVerficationRule.prototype.__onValidate = function(done) {
   done();
 };
 
-module.exports = ValidCityVerficationRule;
+module.exports = ValidCityVerificationRule;
 ```
 
 #### ES6
@@ -93,15 +93,15 @@ class ValidCityVerificationRule extends peasy.Rule {
   }
 }
 
-module.exports = ValidCityVerficationRule;
+module.exports = ValidCityVerificationRule;
 ```
 
 ### Testing a business rule
 
-Here is how we can easily test the [ValidCityVerficationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule):
+Here is how we can easily test the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule):
 
 ```javascript
-var rule = new ValidCityVerficationRule('Neeww Yorck');
+var rule = new ValidCityVerificationRule('Neeww Yorck');
 rule.validate(() => {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
@@ -109,7 +109,7 @@ rule.validate(() => {
   expect(error.error).toEqual("The city specified is invalid.");
 });
 
-var rule = new ValidCityVerficationRule('New York');
+var rule = new ValidCityVerificationRule('New York');
 rule.validate(() => {
   expect(rule.errors.length).toEqual(0);
 });
