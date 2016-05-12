@@ -20,11 +20,11 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 
 To create a business rule, simply:
 * Import or reference peasy-js.Rule
-* Supply configuration:
-  - association (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
+* Create a constructor function by invoking [Rule.extend](), and supply the following configuration:
+  - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
   - params (optional) - represents an array of strings that will be the name of arguments passed to the constructor of a rule.
   - onValidate (required) - represents the method that will be invoked by the rules engine. 
-    -Invoke [```__invalidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
+    - Invoke [```__invalidate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
 
 ```javascript
 var Rule = require('peasy-js').Rule;
