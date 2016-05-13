@@ -77,7 +77,7 @@ module.exports = ValidCityVerificationRule;
 ```javascript
 var Rule = require('peasy-js').Rule;
 
-class ValidCityVerificationRule extends peasy.Rule {
+class ValidCityVerificationRule extends Rule {
   constructor(city) {
     super();
     this.association = "city";
