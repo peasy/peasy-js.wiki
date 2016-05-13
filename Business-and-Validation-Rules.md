@@ -164,17 +164,15 @@ rule.validate(() => {
 
 ### Chaining business rules
 
-Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```peasy-js.Rule``` exposes ```IfValidThenValidate()```, which accepts an ```array``` of ```peasy-js.Rule```, and will only be validated in the event that the parent rule's validation is successful.  
+Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```peasy-js.Rule``` exposes ```IfValidThenValidate()```, which accepts a single or an ```array``` of ```peasy-js.Rule```, and will only be validated in the event that the parent rule's validation is successful.  
 
 Let's take a look at an example:
 
 ```javascript
-protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-{
-    yield return new SomeRule().IfValidThenValidate
-                                (
-                                    new ExpensiveRule(_someDataProxy)
-                                );
+function getRulesForInsert(data, context, done) {
+  done([
+    new SomeRule(data).ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy))
+  ]);
 }
 ```
 
@@ -182,15 +180,14 @@ In this example, we create a parent rule ```SomeRule``` and specify that upon su
 
 Let's look at another example and introduce another rule that's really expensive to validate, as it requires getting data from two data proxies.
 
-```c#
-
-protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-{
-    yield return new SomeRule().IfValidThenValidate
-                                (
-                                    new ExpensiveRule(_someDataProxy),
-                                    new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
-                                );
+```javascript
+function getRulesForInsert(data, context, done) {
+  done([new SomeRule(data)
+              .ifValidThenValidate([
+                new ExpensiveRule(data, this.someDataProxy),
+                new TerriblyExpensiveRule(data, this.anotherDataProxy, this.yetAnotherDataProxy)
+              ])
+      ]);
 }
 ```
 
