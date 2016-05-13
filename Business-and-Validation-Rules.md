@@ -164,11 +164,11 @@ rule.validate(() => {
 
 ### Chaining business rules
 
-Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```Peasy.Core.RuleBase``` exposes ```IfValidThenValidate()```, which accepts a ```params``` list of ```Phoeb.Core.IRule```, and will only be validated in the event that the parent rule's validation is successful.  
+Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```peasy-js.Rule``` exposes ```IfValidThenValidate()```, which accepts an ```array``` of ```peasy-js.Rule```, and will only be validated in the event that the parent rule's validation is successful.  
 
 Let's take a look at an example:
 
-```c#
+```javascript
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
     yield return new SomeRule().IfValidThenValidate
