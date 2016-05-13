@@ -102,7 +102,7 @@ Here is how we can easily test the [ValidCityVerificationRule](https://github.co
 
 ```javascript
 var rule = new ValidCityVerificationRule('Neeww Yorck');
-rule.validate(() => {
+rule.validate(function() {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
   expect(error.association).toEqual("foo");
@@ -110,7 +110,7 @@ rule.validate(() => {
 });
 
 var rule = new ValidCityVerificationRule('New York');
-rule.validate(() => {
+rule.validate(function() {
   expect(rule.errors.length).toEqual(0);
 });
 ```
@@ -154,7 +154,7 @@ var proxy = {
 };
 
 var rule = new CanDeleteOrderItemRule(1, proxy);
-rule.validate(() => {
+rule.validate(function() {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
   expect(error.error).toEqual("This item has been shipped and cannot be deleted");
