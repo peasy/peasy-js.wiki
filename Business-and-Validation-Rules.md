@@ -194,16 +194,22 @@ function getRulesForInsert(data, context, done) {
 In this example, both ExpensiveRule and TerriblyExpensiveRule will only be validated upon successful validation of SomeRule.  But what if we only wanted each rule to be validated upon successful validation of its predecessor?
 
 Here's how that would look:
-```c#
-protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-{
-    yield return new SomeRule().IfValidThenValidate
-                                (
-                                    new ExpensiveRule(_someDataProxy).IfValidThenValidate
-                                    (
-                                        new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
-                                    )
-                                );
+```javascript
+function getRulesForInsert(data, context, done) {
+  done([new someRule(data)
+              .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)
+                                         .ifValidThenValidate(new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy)))]);
+}
+```
+or alternatively ...
+```javascript
+function getRulesForInsert(data, context, done) {
+  var rule = new SomeRule(data);
+  var expensiveRule = new ExpensiveRule(data, this.someDataProxy);
+  var terriblyExpense = new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy);
+  rule.ifValidThenValidate(expensiveRule);
+  expensiveRule.ifValidThenValidate(terriblyExpense);
+  done([rule]);
 }
 ```
 
