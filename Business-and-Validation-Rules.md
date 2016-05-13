@@ -219,10 +219,11 @@ Sometimes you might want to execute some logic based on the failed validation of
 
 Here's how that might look:
 
-```c#
-protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-{
-    yield return new SomeRule().IfInvalidThenExecute((rule) => _logger.LogError(rule.ErrorMessage));
+```javascript
+function getRulesForInsert(data, context, done) {
+  done([new SomeRule(data).IfInvalidThenExecute(function(rule) {
+    this.logger.logError(rule.errors);
+  });
 }
 ````
 
@@ -232,9 +233,10 @@ Sometimes you might want to execute some logic based on the successful validatio
 
 Here's how that might look:
 
-```c#
-protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-{
-    yield return new SomeRule().IfValidThenExecute((rule) => _logger.LogSuccess("Your success details"));
+```javascript
+function getRulesForInsert(data, context, done) {
+  done([new SomeRule(data).IfValidThenExecute(function(rule) {
+    this.logger.logSuccess("Your success details");
+  });
 }
 ````
