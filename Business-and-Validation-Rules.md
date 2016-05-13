@@ -50,7 +50,7 @@ module.exports = ValidCityVerificationRule; // commonjs
 
 If classical inheritance is your thing:
 
-#### ES5
+##### ES5
 
 ```javascript
 var Rule = require('peasy-js').Rule;
@@ -72,7 +72,7 @@ ValidCityVerificationRule.prototype.__onValidate = function(done) {
 module.exports = ValidCityVerificationRule;
 ```
 
-#### ES6
+##### ES6
 
 ```javascript
 var Rule = require('peasy-js').Rule;
