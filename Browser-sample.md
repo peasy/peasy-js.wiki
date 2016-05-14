@@ -2,7 +2,7 @@ Start by adding a script reference to [peasy.js](https://github.com/peasy/peasy-
 
 Next, create an example.js file and set a reference to or import it.  Alternatively, create an individual file for each module, and set a reference/import them accordingly.
 
-Within example.js, create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) with the following content:
+Within example.js, create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) with the following content:
 
 ```javascript
 // example.js
@@ -49,7 +49,7 @@ var PersonDataProxy = function() {
 };
 ```
 
-Next create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
+Next create a [service class](https://github.com/peasy/peasy-js/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
 
 ```javascript
 // personService.js
@@ -74,7 +74,7 @@ command.execute(function(err, result) {
 
 Take a moment and run the application to view the output in your browser console.
 
-Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
+Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-Rules) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
 ```javascript
 // personNameRule.js
 
@@ -121,7 +121,7 @@ command.execute(function(err, result) {
 
 Take a moment and run the application to view the output in your browser console.
 
-Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), just for fun:
+Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-Rules), just for fun:
 ```javascript
 // validCityRule.js
 
