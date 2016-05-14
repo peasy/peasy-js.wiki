@@ -69,7 +69,7 @@ var PersonDataProxy = function() {
       return p.id === id;
     }))[0];
     return person;
-  }
+  };
 
 };
 
