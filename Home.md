@@ -76,7 +76,7 @@ var PersonDataProxy = function() {
 module.exports = PersonDataProxy;
 ```
 
-Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) file (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
+Then, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) file (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
 
 ```javascript
 // personService.js
