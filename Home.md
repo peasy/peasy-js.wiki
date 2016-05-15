@@ -21,5 +21,5 @@ Here are the concerns that peasy was designed to address:
 
 ### The simplest possible example
 
--[Browser](https://github.com/peasy/peasy-js/wiki/Browser-sample) Version
--[Node.js](https://github.com/peasy/peasy-js/wiki/node.js-sample) Version
+- [Browser](https://github.com/peasy/peasy-js/wiki/Browser-sample) Version
+- [Node.js](https://github.com/peasy/peasy-js/wiki/node.js-sample) Version
