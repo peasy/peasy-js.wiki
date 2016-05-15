@@ -5,7 +5,7 @@ Next, create an example.js file and set a reference to or import it.  Alternativ
 Within example.js, create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) with the following content:
 
 ```javascript
-// example.js
+// personDataProxy.js
 
 var PersonDataProxy = function() {
 
