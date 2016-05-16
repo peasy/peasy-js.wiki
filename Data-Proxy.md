@@ -22,45 +22,26 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 
 #### [GetAll](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L17)
 
-Synchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
-
+Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
 #### [GetAllAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L17)
 
-Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
-
 #### [GetByID](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
-
-Accepts the id of the entity that you want to query and synchronously returns a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
-
-#### [GetByIDAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L22)
 
 Accepts the id of the entity that you want to query and asynchronously returns a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
 
 #### [Insert](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L27)
 
-Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
-
-#### [InsertAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L27)
-
 Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
 
 #### [Update](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L32)
-
-Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously updates it in the data store.  This method should return a new DTO instance with updated state.
-
-#### [UpdateAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L32)
 
 Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously updates it in the data store.  This method should return a new DTO instance with updated state.
 
 #### [Delete](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
 
-Accepts the id of the entity that you want deleted and synchronously deletes it from the data store.
-
-#### [DeleteAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L37)
-
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
-### Implementing IDataProxy
+### Creating a Data Proxy
 
 [IDataProxy](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, you must provide all of the [method](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
 
