@@ -20,24 +20,23 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 
 ### Public methods
 
-#### [GetAll](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L17)
+#### [getAll](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L17)
 
-Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
-#### [GetAllAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L17)
+Asynchronously returns all values from a data source in an array and is especially useful for lookup data.
 
-#### [GetByID](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
+#### [getByID](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
 
-Accepts the id of the entity that you want to query and asynchronously returns a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
+Accepts the id of the entity that you want to query and asynchronously returns an object literal.
 
-#### [Insert](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L27)
+#### [insert](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L27)
 
-Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
+Accepts an object literal and asynchronously inserts it into the data store.  This method should return a new object literal instance with updated state.
 
-#### [Update](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L32)
+#### [update](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L32)
 
-Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously updates it in the data store.  This method should return a new DTO instance with updated state.
+Accepts an object literal and asynchronously updates it in the data store.  This method should return a new object literal instance with updated state.
 
-#### [Delete](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
+#### [delete](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
