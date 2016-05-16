@@ -20,23 +20,23 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 
 ### Public methods
 
-#### [getAll](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L17)
+#### getAll(callback)
 
 Asynchronously returns all values from a data source in an array and is especially useful for lookup data.
 
-#### [getById](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
+#### getById(id, callback)
 
 Accepts the id of the entity that you want to query and asynchronously returns an object literal.
 
-#### [insert](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L27)
+#### insert(object, callback)
 
 Accepts an object literal and asynchronously inserts it into the data store.  This method should return a new object literal instance with updated state.
 
-#### [update](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L32)
+#### update(object, callback)
 
 Accepts an object literal and asynchronously updates it in the data store.  This method should return a new object literal instance with updated state.
 
-#### [remove](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
+#### remove(id, callback)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
