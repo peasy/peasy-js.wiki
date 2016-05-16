@@ -42,50 +42,60 @@ Accepts the id of the entity that you want deleted and asynchronously deletes it
 
 ### Creating a Data Proxy
 
-Creating a data proxy is simple.  Simply create an object literal with the [functions]() which you choose to support.  These functions will then be invoked by the [business service]() based on the result of [rule]() executions.
+Creating a data proxy is simple.  Create an object literal with the [functions]() which you choose to support.  These functions will then be consumed and invoked by the [business service]() based on the successful result of [rule]() executions.
 
 Below is an example of an in-memory data proxy implementation:
 
 ```javascript
 var PersonDataProxy = function() {
 
-  this.data = [];
-
-  this.getById = function(id, done) {
-    var person = this.findBy(id);
-    done(person);
+  var store = [];
+  
+  return {
+    getById: getById,
+    getAll: getAll,
+    insert: insert,
+    update: update,
+    remove: remove
   };
 
-  this.getAll = function(done) {
-    done(this.data);
-  };
+  function getById(id, done) {
+    var person = findBy(id);
+    done(Object.assign({}, person));
+  }
 
-  this.insert = function(data, done) {
-    data.id = this.data.length + 1;
-    this.data.push(data);
+  function getAll(done) {
+    var all = store.map(function(item) {
+      return Object.assign({}, item);
+    });
+    done(all);
+  }
+
+  function insert(data, done) {
+    data.id = store.length + 1;
+    store.push(Object.assign({}, data));
     done(data);
-  };
+  }
 
-  this.update = function(data, done) {
-    var person = this.findBy(data.id);
+  function update(data, done) {
+    var person = findBy(data.id);
     person.name = data.name;
-    done(person);
-  };
+    done(data);
+  }
 
-  this.delete = function(id, done) {
-    var person = this.findBy(id);
-    var index = this.data.indexOf(person);
-    this.data.splice(index, 1);
+  function remove(id, done) {
+    var person = findBy(id);
+    var index = store.indexOf(person);
+    store.splice(index, 1);
     done();
-  };
-
-  this.findBy = function(id) {
-    var person = this.data.filter((function(p) {
+  }
+  
+  function findBy(id) {
+    var person = store.filter((function(p) {
       return p.id === id;
     }))[0];
     return person;
-  };
-
+  }
 };
 ```
 ### Extending an Angular Resource or React Data Store
