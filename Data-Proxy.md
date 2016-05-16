@@ -13,7 +13,7 @@ The Data Proxy is the actor within the peasy-js framework that is responsible fo
 Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/peasy/peasy-js/wiki/business-service) to deliver solutions that are scalable and testable, and to support a [multitude of deployment scenarios](https://github.com/peasy/peasy-js/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 * [Public methods](https://github.com/peasy/peasy-js/wiki/data-proxy#public-methods)
-* [Creating a Data Proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#implementing-idataproxy)
+* [Creating a Data Proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#creating-a-data-proxy)
 * [Sample implementation using Entity Framework](https://github.com/peasy/peasy-js/wiki/data-proxy#sample-implementation-using-entity-framework)
 * [Swappable data proxies](https://github.com/peasy/peasy-js/wiki/data-proxy#swappable-data-proxies)
 * [Available concrete implementations](https://github.com/peasy/peasy-js/wiki/Data-Proxy#available-concrete-implementations)
