@@ -42,11 +42,53 @@ Accepts the id of the entity that you want deleted and asynchronously deletes it
 
 ### Creating a Data Proxy
 
-[IDataProxy](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, you must provide all of the [method](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
+Creating a data proxy is simple.  Simply create an object literal with the [functions]() which you choose to support.  These functions will then be invoked by the [business service]() based on the result of [rule]() executions.
 
-For example, you might only want to expose synchronous functionality that retrieves lookup values, but it may not make sense to provide insert, update, or delete functionality.  Further, you may want to only support synchronous behavior if your data store does not provide the means to communicate with it asynchronously.
+Below is an example of an in-memory data proxy implementation:
 
-If this seems like a code smell, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you choose this route you will have to create your own [service base](https://github.com/peasy/peasy-js/wiki/ServiceBase), [service command](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand), and/or [command](https://github.com/peasy/Peasy.NET/wiki/Command) implementations.
+```javascript
+var PersonDataProxy = function() {
+
+  this.data = [];
+
+  this.getById = function(id, done) {
+    var person = this.findBy(id);
+    done(person);
+  };
+
+  this.getAll = function(done) {
+    done(this.data);
+  };
+
+  this.insert = function(data, done) {
+    data.id = this.data.length + 1;
+    this.data.push(data);
+    done(data);
+  };
+
+  this.update = function(data, done) {
+    var person = this.findBy(data.id);
+    person.name = data.name;
+    done(person);
+  };
+
+  this.delete = function(id, done) {
+    var person = this.findBy(id);
+    var index = this.data.indexOf(person);
+    this.data.splice(index, 1);
+    done();
+  };
+
+  this.findBy = function(id) {
+    var person = this.data.filter((function(p) {
+      return p.id === id;
+    }))[0];
+    return person;
+  };
+
+};
+```
+### Extending an Angular Resource or React Data Store
 
 ### Sample implementation using Entity Framework
 
