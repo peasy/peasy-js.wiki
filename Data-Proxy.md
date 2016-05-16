@@ -24,7 +24,7 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 
 Asynchronously returns all values from a data source in an array and is especially useful for lookup data.
 
-#### [getByID](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
+#### [getById](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
 
 Accepts the id of the entity that you want to query and asynchronously returns an object literal.
 
