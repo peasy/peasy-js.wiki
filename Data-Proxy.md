@@ -36,7 +36,7 @@ Accepts an object literal and asynchronously inserts it into the data store.  Th
 
 Accepts an object literal and asynchronously updates it in the data store.  This method should return a new object literal instance with updated state.
 
-#### [delete](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
+#### [remove](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
