@@ -44,7 +44,7 @@ Accepts the id of the entity that you want deleted and asynchronously deletes it
 
 Creating a data proxy is simple.  Create an object literal with the [functions]() which you choose to support.  These functions will then be consumed and invoked by the [business service]() based on the successful result of [rule]() executions.
 
-Below is an example of an in-memory data proxy implementation:
+Below is an example of an in-memory data proxy implementation.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
 ```javascript
 var PersonDataProxy = function() {
