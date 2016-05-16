@@ -2,18 +2,18 @@ The Data Proxy is the actor within the peasy-js framework that is responsible fo
 
 #### Possible implementations
 
-* Relational Databases - SQLite, MySQL, Oracle, etc.
+* Relational Databases - SQLite, MySQL, Oracle, SQL Server, etc.
 * Document (NoSQL) Databases - MongoDB, VelocityDB, etc.
 * Services - HTTP, SOAP, etc.
-* Cache Stores - Redis, etc.
-* Queues - RabbitMQ, etc.
+* Cache Stores - Redis, Azure, etc.
+* Queues - RabbitMQ, MSMQ, etc.
 * File System
 * In-memory data stores for testing
 
 Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/peasy/peasy-js/wiki/business-service) to deliver solutions that are scalable and testable, and to support a [multitude of deployment scenarios](https://github.com/peasy/peasy-js/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 * [Public methods](https://github.com/peasy/peasy-js/wiki/data-proxy#public-methods)
-* [Implementing IDataProxy](https://github.com/peasy/peasy-js/wiki/data-proxy#implementing-idataproxy)
+* [Creating a Data Proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#implementing-idataproxy)
 * [Sample implementation using Entity Framework](https://github.com/peasy/peasy-js/wiki/data-proxy#sample-implementation-using-entity-framework)
 * [Swappable data proxies](https://github.com/peasy/peasy-js/wiki/data-proxy#swappable-data-proxies)
 * [Available concrete implementations](https://github.com/peasy/peasy-js/wiki/Data-Proxy#available-concrete-implementations)
