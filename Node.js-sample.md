@@ -4,7 +4,7 @@ Start by creating a directory to house your code.
 
 From a command line within your new directory, install **peasy-js** via ```npm install peasy-js```.
 
-Next create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) by creating a file (personDataProxy.js) with the following content:
+Next create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) by creating a file (personDataProxy.js) with the following content:
 
 ```javascript
 // personDataProxy.js
@@ -53,7 +53,7 @@ var PersonDataProxy = function() {
 module.exports = PersonDataProxy;
 ```
 
-Then, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) file (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
+Then, create a [service class](https://github.com/peasy/peasy-js/wiki/ServiceBase) file (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
 
 ```javascript
 // personService.js
@@ -86,7 +86,7 @@ command.execute(function(err, result) {
 
 Testing it out from command line:  ```node example.js```
 
-Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) file (personNameRule.js) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
+Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-Rules) file (personNameRule.js) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
 ```javascript
 // personNameRule.js
 
@@ -148,7 +148,7 @@ command.execute(function(err, result) {
 
 Testing it out from command line:  ```node example.js```
 
-Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) (validCityRule.js), just for fun:
+Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (validCityRule.js), just for fun:
 ```javascript
 // validCityRule.js
 
