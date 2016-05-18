@@ -36,22 +36,28 @@ command.execute(function(err, result) {
 ### Public methods
 
 #### [getByIdCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
-Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.  The returned command from ```getByIdCommand``` exposes the following hooks and are invoked by the command in the order specified below:
+Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.  BusinessService exposes the following hooks and are invoked by the returned command in the order specified below:
   1. **_onGetByIdCommandInitialization** for custom initialization logic
   2. **_getRulesForGetById** for business and validation rule retrieval
   3. **_getById** on successful validation of rules.
 
 #### [getAllCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L362)
-Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallcallback) function.  The returned command from ```getAllCommand``` exposes the following hooks and are invoked by the command in the order specified below:
+Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallcallback) function.  BusinessService exposes the following hooks and are invoked by the returned command in the order specified below:
   1. **_onGetAllCommandInitialization** for custom initialization logic
   2. **_getRulesForGetAll** for business and validation rule retrieval
   3. **_getAll** on successful validation of rules.
 
 #### [insertCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L379)
-Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.Insert](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insert) or [IDataProxy.InsertAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertasync).  ```InsertCommand``` invokes [GetBusinessRulesForInsert](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) or [GetBusinessRulesForInsertAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L163) for business rule retrieval.
+Accepts an object that you want inserted into a data store and returns a constructed command.  The command subjects the supplied object to validation and business rules (if any) before marshaling the call to the injected data proxy's [insert](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertcallback) function.  BusinessService exposes the following hooks and are invoked by the returned command in the order specified below:
+  1. **_onInsertCommandInitialization** for custom initialization logic
+  2. **_getRulesForInsert** for business and validation rule retrieval
+  3. **_insert** on successful validation of rules.
 
-#### [updateCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L397)
-Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that you want updated in a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.Update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#update) or [IDataProxy.UpdateAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#updateasync).  ```UpdateCommand``` invokes [GetBusinessRulesForUpdate](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) or [GetBusinessRulesForUpdateAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L179) for business rule retrieval.
+#### [updateCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L379)
+Accepts an object that you want updated in a data store and returns a constructed command.  The command subjects the supplied object to validation and business rules (if any) before marshaling the call to the injected data proxy's [update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertcallback) function.  The returned command from ```updateCommand``` invokes the following methods exposed from BusinessService in the order specified below:
+  1. **_onUpdateCommandInitialization** for custom initialization logic
+  2. **_getRulesForUpdate** for business and validation rule retrieval
+  3. **_update** on successful validation of rules.
 
 #### [deleteCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L414)
 Accepts the id of the entity that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.Delete](https://github.com/peasy/peasy-js/wiki/Data-Proxy#delete) or [IDataProxy.DeleteAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#deleteasync).  ```DeleteCommand``` invokes [GetBusinessRulesForDelete](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L187) or [GetBusinessRulesForDeleteAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L195) for business rule retrieval.
