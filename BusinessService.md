@@ -58,6 +58,7 @@ Accepts an object that you want updated within a data store and returns a constr
   1. **_onUpdateCommandInitialization** for custom initialization logic
   2. **_getRulesForUpdate** for business and validation rule retrieval
   3. **_update** on successful validation of rules.
+
 The command subjects the supplied object to validation and business rules (if any) before marshaling the call to the injected data proxy's [update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertcallback) function.
 
 #### [deleteCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L414)
