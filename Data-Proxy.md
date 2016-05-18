@@ -100,134 +100,83 @@ var PersonDataProxy = function() {
 ```
 ### Extending an Angular Resource or React Data Store
 
-### Sample implementation using Entity Framework
+### Sample implementation using MongoDB
 
-The following code sample shows what an implementation of IDataProxy serving as a customer data store might look like using [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx) 6.0 or higher.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example.
+The following code sample shows what an implementation of data proxy serving as a customer data store might look like using [MongoDB](https://msdn.microsoft.com/en-us/data/ef.aspx).  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
-Also note that because this example uses Entity Framework 6.0, we take advantage of the asynchronous support in the async methods.  Versions prior to 6.0 do not provide async support, therefore when using any prior version of Entity Framework, you might not want to [provide async functionality](https://github.com/peasy/peasy-js/wiki/Sync-or-Async%3F).
+```javascript
+var mongodb = require('mongodb').MongoClient;
+var objectId = require('mongodb').ObjectID;
 
-Lastly, this example uses [Automapper](https://github.com/AutoMapper/AutoMapper)(```Mapper.Map```) to perform mapping logic against the customer [DTOs](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) and Entity Framework Models.
+var personDataProxy = function() {
 
-```c#
-public class CustomerRepository : IDataProxy<Customer, int> 
-{
-    public IEnumerable<Customer> GetAll()
-    {
-        using (var context = new EFContext())
-        {
-            var data = context.tCustomers
-                              .Select(Mapper.Map<tCustomer, Customer>)
-                              .ToArray();
-            return data;
-        }
-    }
+  var connectionString = 'mongodb://localhost:27017/libraryApp';
 
-    public Customer GetByID(int id)
-    {
-        using (var context = new EFContext())
-        {
-            var data = context.tCustomers
-                              .Where(b => b.CustomerID == id)
-                              .ToList()
-                              .Select(Mapper.Map<tCustomer, Customer>)
-                              .FirstOrDefault();
-            return data;
-        }
-    }
+  return {
+    getAll: getAll,
+    getById: getById,
+    insert: insert,
+    update: update,
+    destroy: destroy
+  };
 
-    public Customer Insert(Customer entity)
-    {
-        using (var context = new EFContext())
-        {
-            var data = Mapper.Map(entity, new tCustomer());
-            context.Set<tCustomer>().Add(data);
-            context.SaveChanges();
-            entity.ID = data.CustomerID;
-            return entity;
-        }
-    }
+  function getAll(done) {
+    mongodb.connect(connectionString, function(err, db) {
+      if (err) { done(err); }
+      var collection = db.collection('books');
+      collection.find({}).toArray(function(err, data) {
+        db.close();
+        done(err, data);
+      });
+    });
+  };
 
-    public Customer Update(Customer entity)
-    {
-        using (var context = new EFContext())
-        {
-            var data = Mapper.Map(entity, new tCustomer());
-            context.Set<tCustomer>().Attach(data);
-            context.Entry<tCustomer>(data).State = EntityState.Modified;
-            context.SaveChanges();
-            entity = Mapper.Map(data, entity);
-            return entity;
-        }
-    }
+  function getById(id, done) {
+    mongodb.connect(connectionString, function(err, db) {
+      if (err) { done(err); }
+      var collection = db.collection('books');
+      var oId = new objectId(id);
+      collection.findOne({_id: oId}, function(err, data) {
+        db.close();
+        done(err, data);
+      });
+    });
+  };
 
-    public void Delete(int id)
-    {
-        using (var context = new EFContext())
-        {
-            var Customer = new tCustomer() { CustomerID = id };
-            context.Set<tCustomer>().Attach(Customer);
-            context.Set<tCustomer>().Remove(Customer);
-            context.SaveChanges();
-        }
-    }
+  function insert(data, done) {
+    mongodb.connect(connectionString, function(err, db) {
+      if (err) { done(err); }
+      var collection = db.collection('books');
+      collection.insert(data, function(err, data) {
+        db.close();
+        done(err, data);
+      });
+    });
+  };
 
-    public async Task<IEnumerable<Customer>> GetAllAsync()
-    {
-        using (var context = new EFContext())
-        {
-            var data = await context.tCustomers.ToListAsync();
-            return data.Select(Mapper.Map<tCustomer, Customer>).ToArray();
-        }
-    }
+  function update(data, done) {
+    mongodb.connect(connectionString, function(err, db) {
+      if (err) { done(err); }
+      var collection = db.collection('books');
+      collection.update({_id: objectId(data._id)}, data, function(err, data) {
+        db.close();
+        done(err, data);
+      });
+    });
+  };
 
-    public async Task<Customer> GetByIDAsync(int id)
-    {
-        using (var context = new EFContext())
-        {
-            var data = await context.tCustomers
-                                    .Where(b => b.CustomerID == id)
-                                    .ToListAsync();
+  function destroy(id, done) {
+    mongodb.connect(connectionString, function(err, db) {
+      if (err) { done(err); }
+      var collection = db.collection('books');
+      collection.remove({_id: objectId(id)}, function(err, data) {
+        db.close();
+        done(err, data);
+      });
+    });
+  };
 
-            return data.Select(Mapper.Map<tCustomer, Customer>).FirstOrDefault();
-        }
-    }
-
-    public async Task<Customer> InsertAsync(Customer entity)
-    {
-        using (var context = new EFContext())
-        {
-            var data = Mapper.Map(entity, new tCustomer());
-            context.Set<tCustomer>().Add(data);
-            await context.SaveChangesAsync();
-            entity.ID = data.CustomerID;
-            return entity;
-        }
-    }
-
-    public async Task<Customer> UpdateAsync(Customer entity)
-    {
-        using (var context = new EFContext())
-        {
-            var data = Mapper.Map(entity, new tCustomer());
-            context.Set<tCustomer>().Attach(data);
-            context.Entry<tCustomer>(data).State = EntityState.Modified;
-            await context.SaveChangesAsync();
-            entity = Mapper.Map(data, entity);
-            return entity;
-        }
-    }
-
-    public async Task DeleteAsync(int id)
-    {
-        using (var context = new EFContext())
-        {
-            var Customer = new tCustomer() { CustomerID = id };
-            context.Set<tCustomer>().Attach(Customer);
-            context.Set<tCustomer>().Remove(Customer);
-            await context.SaveChangesAsync();
-        }
-    }
-}
+};
 ```
 
 ### Swappable Data Proxies
