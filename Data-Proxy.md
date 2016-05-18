@@ -185,13 +185,13 @@ Because [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) ha
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
-In many production systems, in-process client applications such as WPF and Windows Forms are often configured to communicate directly with a database.  This configuration can lead to bottlenecks and poor performance over time as more clients are added to the environment.  Peasy allows you to easily remedy this type of situation by _swapping_ a data proxy that communicates directly with a database with one that scales more efficiently.  
+In many production systems, backend nodejs applications are often written to communicate directly with a database.  This configuration can lead to bottlenecks and poor performance over time as client consumption increases.  peasy-js allows you to easily remedy this type of situation by _swapping_ a data proxy that communicates directly with a database with one that scales more efficiently.  
 
-For example, instead of injecting data proxies that communicate directly with the database, you could inject data proxies that communicate with a cache or queue.  For retrieval, the cache might return cached data, and for storage, you might update the cache or a queue and have a [windows service](https://msdn.microsoft.com/en-us/library/d56de412(v=vs.110).aspx) monitoring it for changes.  The windows service would then be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
+For example, instead of injecting data proxies that communicate directly with a database, you could inject data proxies that communicate with a cache or queue.  For retrieval, the cache might return cached data, and for storage, you might update the cache or a queue and have a backend process/service monitoring it for changes.  The process/service would then be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
 
 Another possible solution would be to expose CRUD operations via HTTP services, and inject a data proxy capable of performing CRUD actions against your services into your [service class](https://github.com/peasy/peasy-js/wiki/ServiceBase).  A side benefit of having clients use HTTP services is that you could gain the benefits of [HTTP Caching](http://restcookbook.com/Basics/caching/), almost for free, which can provide scalability gains.
 
-Because service classes rely on [IDataProxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
+Because [business services]() rely on data proxy implementations for data store abstraction, introducing solutions that scale becomes trivial.
 
 #### Multiple deployment scenarios 
 
