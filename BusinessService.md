@@ -156,12 +156,12 @@ class PersonService extends BusinessService {
     super(dataProxy);
   }
   
-  __getRulesForInsert(person, context, done) {
-    done([new ValidCityRule(person.city)]);
+  _getRulesForInsert(person, context, done) {
+    done(new ValidCityRule(person.city));
   }
 
-  __getRulesForUpdate(person, context, done) {
-    done([new ValidCityRule(person.city)]);
+  _getRulesForUpdate(person, context, done) {
+    done(new ValidCityRule(person.city));
   }
 }
 ```
@@ -172,35 +172,77 @@ What we've essentially done is inject business rules into the [thread-safe](http
 
 ### Wiring up multiple business rules
 
-There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via ```yield return```, or construct an enumerable source of [```IRule```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/IRule.cs) (note that [```RuleBase```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs) implements ```IRule```) and return them all at once.
+There's really not much difference between returning one or multiple business rules.  Simply construct an array of rules to be validated and return it.
 
 Here's how that looks:
 
-```c#
-public class CustomerService : BusinessService<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
+```javascript
+var PersonService = BusinessService.extend({
+  functions: [{
+    '__getRulesForInsert': function(person, context, done) {
+      done([
+        new ValidCityRule(person.city),
+        new PersonNameRule(person.name)
+      ]);
     }
+  },{
+    '__getRulesForUpdate': function(person, context, done) {
+      done([
+        new ValidCityRule(person.city),
+        new PersonNameRule(person.name)
+      ]);
+    }
+  }]
+}).service;
+```
 
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-    {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
-        yield return new CustomerNameRule(entity.Name);
-    }
+If classical inheritance is your thing:
 
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new []
-        {
-            new CustomerAgeVerificationRule(entity.BirthDate),
-            new CustomerNameRule(entity.Name)
-        };
-    }
+###### ES5
+```javascript
+var PersonService = function(dataProxy) {
+  BusinessService.call(this, dataProxy);
+}
+
+PersonService.prototype = new BusinessService();
+PersonService.prototype.__getRulesForInsert = function(person, context, done) {
+  done([
+    new ValidCityRule(person.city),
+    new PersonNameRule(person.name)
+  ]);
+}
+PersonService.prototype.__getRulesForUpdate = function(person, context, done) {
+  done([
+    new ValidCityRule(person.city),
+    new PersonNameRule(person.name)
+  ]);
 }
 ```
+
+###### ES6
+
+```javascript
+class PersonService extends BusinessService {
+  constructor(dataProxy) {
+    super(dataProxy);
+  }
+  
+  __getRulesForInsert(person, context, done) {
+    done([
+      new ValidCityRule(person.city),
+      new PersonNameRule(person.name)
+    ]);
+  }
+
+  __getRulesForUpdate(person, context, done) {
+    done([
+      new ValidCityRule(person.city),
+      new PersonNameRule(person.name)
+    ]);
+  }
+}
+```
+
 ### Wiring up business rules that consume data proxy data
 
 Sometimes business rules require data from data proxies for validation.
