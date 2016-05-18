@@ -42,7 +42,7 @@ Accepts the id of the entity that you want to query and returns a constructed co
   3. **_getById** on successful validation of rules.
 
 #### [getAllCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L362)
-Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getall-callback) function.  The returned command from ```getAllCommand``` exposes the following hooks and are invoked by the command in the order specified below:
+Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallcallback) function.  The returned command from ```getAllCommand``` exposes the following hooks and are invoked by the command in the order specified below:
   1. **_onGetAllCommandInitialization** for custom initialization logic
   2. **_getRulesForGetAll** for business and validation rule retrieval
   3. **_getAll** on successful validation of rules.
