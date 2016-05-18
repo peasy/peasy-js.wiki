@@ -19,7 +19,7 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 ### Creating a business rule
 
 To create a business rule:
-* Import or reference peasy-js.Rule
+* Import or reference peasy-js.[Rule]()
 * Create a constructor function by invoking [```Rule.extend()```](), and supply the following configuration:
   - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a rule.
@@ -29,10 +29,9 @@ To create a business rule:
 
 Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
 
-```javascript
-var Rule = require('peasy-js').Rule; // commonjs
-var Rule = peasy-js.Rule; // browser
+#### ValidCityVerificationRule
 
+```javascript
 var ValidCityVerificationRule = Rule.extend({
   association: "city",
   params: ['city'],
@@ -44,8 +43,6 @@ var ValidCityVerificationRule = Rule.extend({
     done();
   }
 });
-
-module.exports = ValidCityVerificationRule; // commonjs
 ```
 
 If classical inheritance is your thing:
@@ -53,8 +50,6 @@ If classical inheritance is your thing:
 ###### ES5
 
 ```javascript
-var Rule = require('peasy-js').Rule;
-
 var ValidCityVerificationRule = function(city) {
   Rule.call(this, { association: "city "});
   this.city = city;
@@ -68,15 +63,11 @@ ValidCityVerificationRule.prototype.__onValidate = function(done) {
   }
   done();
 };
-
-module.exports = ValidCityVerificationRule;
 ```
 
 ###### ES6
 
 ```javascript
-var Rule = require('peasy-js').Rule;
-
 class ValidCityVerificationRule extends Rule {
   constructor(city) {
     super();
@@ -92,8 +83,6 @@ class ValidCityVerificationRule extends Rule {
     done(); 
   }
 }
-
-module.exports = ValidCityVerificationRule;
 ```
 
 ### Testing a business rule
