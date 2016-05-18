@@ -7,9 +7,9 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/BusinessService#sample-consumption-scenario)
 * [Public methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
 * [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
-* [Wiring up business rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-business-rules)
-* [Wiring up multiple business rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-multiple-business-rules)
-* [Wiring up business rules that consume data proxy data](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-business-rules-that-consume-data-proxy-data)
+* [Wiring up rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules)
+* [Wiring up multiple rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-multiple-rules)
+* [Wiring up rules that consume data proxy data](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules-that-consume-data-proxy-data)
 * [Providing initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
 * [Exposing new service command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-service-command-methods)
@@ -110,7 +110,7 @@ class PersonService extends BusinessService {
 }
 ```
 
-### Wiring up business rules
+### Wiring up rules
 
 [BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies] (https://github.com/peasy/peasy-js/wiki/Data-Proxy).  These operations ensure that all [validation and business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are valid before marshaling the call to their respective data proxy CRUD operations.
 
@@ -140,10 +140,10 @@ var PersonService = function(dataProxy) {
 }
 
 PersonService.prototype = new BusinessService();
-PersonService.prototype.__getRulesForInsert = function(person, context, done) {
+PersonService.prototype._getRulesForInsert = function(person, context, done) {
   done(new ValidCityRule(person.city));
 }
-PersonService.prototype.__getRulesForUpdate = function(person, context, done) {
+PersonService.prototype._getRulesForUpdate = function(person, context, done) {
   done(new ValidCityRule(person.city));
 }
 ```
@@ -170,7 +170,7 @@ In the following example, we simply provide override implementations for the [``
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
-### Wiring up multiple business rules
+### Wiring up multiple rules
 
 There's really not much difference between returning one or multiple business rules.  Simply construct an array of rules to be validated and return it.
 
@@ -179,14 +179,14 @@ Here's how that looks:
 ```javascript
 var PersonService = BusinessService.extend({
   functions: [{
-    '__getRulesForInsert': function(person, context, done) {
+    '_getRulesForInsert': function(person, context, done) {
       done([
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
       ]);
     }
   },{
-    '__getRulesForUpdate': function(person, context, done) {
+    '_getRulesForUpdate': function(person, context, done) {
       done([
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
@@ -205,13 +205,13 @@ var PersonService = function(dataProxy) {
 }
 
 PersonService.prototype = new BusinessService();
-PersonService.prototype.__getRulesForInsert = function(person, context, done) {
+PersonService.prototype._getRulesForInsert = function(person, context, done) {
   done([
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
   ]);
 }
-PersonService.prototype.__getRulesForUpdate = function(person, context, done) {
+PersonService.prototype._getRulesForUpdate = function(person, context, done) {
   done([
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
@@ -227,14 +227,14 @@ class PersonService extends BusinessService {
     super(dataProxy);
   }
   
-  __getRulesForInsert(person, context, done) {
+  _getRulesForInsert(person, context, done) {
     done([
       new ValidCityRule(person.city),
       new PersonNameRule(person.name)
     ]);
   }
 
-  __getRulesForUpdate(person, context, done) {
+  _getRulesForUpdate(person, context, done) {
     done([
       new ValidCityRule(person.city),
       new PersonNameRule(person.name)
@@ -243,9 +243,9 @@ class PersonService extends BusinessService {
 }
 ```
 
-### Wiring up business rules that consume data proxy data
+### Wiring up rules that consume data proxy data
 
-Sometimes business rules require data from data proxies for validation.
+Sometimes rules require data from data proxies for validation.
 
 Here's how that might look:
 
