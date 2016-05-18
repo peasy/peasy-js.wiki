@@ -110,30 +110,13 @@ class PersonService extends BusinessService {
 }
 ```
 
-To create a business service, you must inherit from the abstract classes [Peasy.Core.BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) or [Peasy.BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
-
-1. Create a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.
-2. Create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/IDataProxy.cs) or by creating a data proxy that inherits from one of [these](https://github.com/peasy/peasy-js/wiki/Data-Proxy#available-concrete-implementations) classes.
-3. Create a class that inherits BusinessService, specify the DTO (```T```) and ID (```TKey```) as the generic type arguments, respectively, and require the data proxy as a constructor argument, passing it to the base class constructor.
-
-Here's an example:
-```c#
-public class CustomerService : Peasy.Core.BusinessService<Customer, int>
-{
-    public CustomerService(Peasy.Core.IDataProxy<Customer, int> dataProxy) : base(dataProxy)
-    {
-    }
-}
-```
-The CustomerService class inherits from [Peasy.Core.BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of BusinessService.
-
 ### Wiring up business rules
 
-[Peasy.Core.BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) and [Peasy.BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies] (https://github.com/peasy/peasy-js/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
+[BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies] (https://github.com/peasy/peasy-js/wiki/Data-Proxy).  These operations ensure that all [validation and business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are valid before marshaling the call to their respective data proxy CRUD operations.
 
-For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.  
+For example, we may want to ensure that new customers and existing customers are subjected to an city verification check before successfully persisting it into our data store entity.  
 
-Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-Rules#creating-a-business-rule), here's how that looks:
+Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule), here's how that looks:
 ```c#
 public class CustomerService : BusinessService<Customer, int>
 {
