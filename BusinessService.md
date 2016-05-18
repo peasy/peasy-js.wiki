@@ -303,11 +303,11 @@ class CustomerService extends BusinessService {
 
 ### Providing initialization logic
 
-Initialization logic can be helpful when you need to initialize a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) with required values before it is subjected to validations, or when you want to provide logging at every step of a [command's](https://github.com/peasy/peasy-js/wiki/Command) execution.
+Initialization logic can be helpful when you need to initialize your data with required values before it is subjected to rule validations, or when you want to provide logging (or other [cross cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern)) at every step of a [command's](https://github.com/peasy/peasy-js/wiki/Command) execution.
 
-Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [validation](https://github.com/peasy/peasy-js/wiki/Validation-Rules) and [business](https://github.com/peasy/peasy-js/wiki/Business-Rules) rules are executed.  
+Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [business and validation rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are executed.  
 
-Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Synchronous-Pipeline) of the command returned by [BusinessService.InsertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been wired up.
+Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Synchronous-Pipeline) of the command returned by [BusinessService.insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been configured.
 
 ```c#
 protected override void OnInsertCommandInitialization(OrderItem entity, ExecutionContext<OrderItem> context)
