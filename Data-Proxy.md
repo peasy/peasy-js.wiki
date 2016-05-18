@@ -102,7 +102,7 @@ var customerDataProxy = function() {
 
 ### Sample implementation using MongoDB
 
-The following code sample shows what an implementation of data proxy serving as a customer data store might look like using [MongoDB](https://msdn.microsoft.com/en-us/data/ef.aspx).  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
+The following code sample shows what an implementation of data proxy serving as a customer data store might look like using [MongoDB](https://www.mongodb.com/).  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
 ```javascript
 var mongodb = require('mongodb').MongoClient;
