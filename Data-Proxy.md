@@ -195,13 +195,15 @@ Because [business services]() rely on data proxy implementations for data store 
 
 #### Multiple deployment scenarios 
 
-Because data proxies are _swappable_, you are able to reconfigure data storage without having to refactor your code.  Let's take a scenario where an organization has deployed a WPF application that directly communicates with a database.  As time passes, the organization receives third party pressure to expose the database to the outside world via web services (HTTP, SOAP, etc.).  
+Because data proxies are _swappable_, you are able to reconfigure data storage without having to refactor your code.  Let's take a scenario where an organization has deployed a nodejs application that directly communicates with a database.  As time passes, the organization receives third party pressure to expose the database to the outside world via web services (HTTP, SOAP, etc.).  
 
-After the web services are created, it is decided that the WPF application should [_dogfood_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the web services and no longer communicate directly with the database.  Consuming [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) that abstract data stores via IDataProxy would easily allow swapping out the database data proxies with proxies that communicate with the web services.
+After the web services are created, it is decided that the nodejs application should [_dogfood_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the web services and no longer communicate directly with the database.  Consuming [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) that abstract data stores via would easily allow swapping out the database data proxies with proxies that communicate with the web services.
+
+Another example might be supporting an online/offline mode in the client.  In this scenario, business and validation logic must always remain, however, the datastore might need to persist data to http services or a local cache, respectively.  Simply injecting the correct data proxy implementation into a [business service]() in the time of need could help to easily achieve this workflow.
 
 #### Testability
 
-Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where _swappable_ data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) and focus on testing [initialization](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic) logic, [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules) and [business rule](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) logic, and command logic.
+Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where _swappable_ data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) and focus on testing [initialization](https://github.com/Peasy/peasy-js/wiki/ServiceBase#providing-initialization-logic) logic, [validation](https://github.com/Peasy/peasy-js/wiki/Validation-Rules) and [business rule](https://github.com/Peasy/peasy-js/wiki/Business-Rules) logic, and command logic.
 
 ### Available concrete implementations
 
