@@ -82,8 +82,7 @@ To create a business service:
 * Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a service.
   - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: ```javascript 
-  [{ 'getRulesForInsert', function(person, context, done) {} }]
-```
+  [{ 'getRulesForInsert', function(person, context, done) {} }]```
 
 Here is a sample service implementation:
 
