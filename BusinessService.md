@@ -54,7 +54,7 @@ Accepts an object that you want inserted into a data store and returns a constru
   3. **_insert** on successful validation of rules.
 
 #### [updateCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L379)
-Accepts an object that you want updated within a data store and returns a constructed command.  The returned command from ```updateCommand``` invokes the following methods exposed from BusinessService in the order specified below upon execution:
+Accepts an object that you want updated within a data store and returns a constructed command.  The returned command from ```updateCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
   1. **_onUpdateCommandInitialization** for custom initialization logic
   2. **_getRulesForUpdate** for business and validation rule retrieval
   3. **_update** on successful validation of rules.
