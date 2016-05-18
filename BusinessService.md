@@ -20,25 +20,18 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 
 ### Sample consumption scenario
 
-```c#
-var service = new CustomerService(new CustomerEFDataProxy());
-var customer = new Customer() { Name = "Frank Zappa" };
+```javascript
+var service = new CustomerService(new CustomerHttpDataProxy());
+var customer = { name:  "Frank Zappa" };
+var command = service.insertCommand(customer);
 
-// Synchronous Execution
-var executionResult = service.InsertCommand(customer).Execute();
-
-// OR
-
-// Asynchronous Execution
-var executionResult = await service.InsertCommand(customer).ExecuteAsync();
-
-if (executionResult.Success)
-{
-   customer = executionResult.Value;
-   Debug.WriteLine(customer.ID.ToString());
-}
-else
-   Debug.WriteLine(String.Join(",", executionResult.Errors.Select(e => e.ErrorMessage)));
+command.execute((err, result) => {
+  if (result.success) {
+    customer = result.value;
+  } else {
+    console.log(result.errors);
+  }
+});
 ```
 
 ### Public methods
