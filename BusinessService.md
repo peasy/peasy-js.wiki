@@ -77,6 +77,87 @@ The command subjects the supplied id to validation and business rules (if any) b
 
 ### Creating a business service
 
+To create a business service:
+* Import or reference peasy-js.BusinessService
+* Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
+  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a rule.
+  - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format:
+```javascript 
+  [{ 'getRulesForInsert', function(person, context, done) { // logic to return rules to be invoked before data proxy insert } }]
+```
+                          
+  - **onValidate** (required) - represents the function that will be invoked by the rules engine. 
+    - Invoke [```__invalidate()```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
+    - Invoke the supplied ```done()``` method (required).
+
+Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
+
+```javascript
+var Rule = require('peasy-js').Rule; // commonjs
+var Rule = peasy-js.Rule; // browser
+
+var ValidCityVerificationRule = Rule.extend({
+  association: "city",
+  params: ['city'],
+  onValidate: function(done) {
+    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+    if (validCities.indexOf(this.city) === -1) {
+      this.__invalidate("The city specified is invalid.");
+    }
+    done();
+  }
+});
+
+module.exports = ValidCityVerificationRule; // commonjs
+```
+
+If classical inheritance is your thing:
+
+###### ES5
+
+```javascript
+var Rule = require('peasy-js').Rule;
+
+var ValidCityVerificationRule = function(city) {
+  Rule.call(this, { association: "city "});
+  this.city = city;
+};
+
+ValidCityVerificationRule.prototype = new Rule();
+ValidCityVerificationRule.prototype.__onValidate = function(done) {
+  var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+  if (validCities.indexOf(this.city) === -1) {
+    this.__invalidate("The city specified is invalid.");
+  }
+  done();
+};
+
+module.exports = ValidCityVerificationRule;
+```
+
+###### ES6
+
+```javascript
+var Rule = require('peasy-js').Rule;
+
+class ValidCityVerificationRule extends Rule {
+  constructor(city) {
+    super();
+    this.association = "city";
+    this.city = city;
+  }
+  
+  __onValidate(done) {
+    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+    if (validCities.indexOf(this.city) === -1) {
+      this.__invalidate("The city specified is invalid.");
+    }
+    done(); 
+  }
+}
+
+module.exports = ValidCityVerificationRule;
+
 To create a business service, you must inherit from the abstract classes [Peasy.Core.BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) or [Peasy.BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
 
 1. Create a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.
