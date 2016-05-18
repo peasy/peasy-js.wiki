@@ -29,7 +29,7 @@ To create a business rule:
 
 Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
 
-#### ValidCityVerificationRule
+##### ValidCityVerificationRule
 
 ```javascript
 var ValidCityVerificationRule = Rule.extend({
