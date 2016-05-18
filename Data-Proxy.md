@@ -37,7 +37,7 @@ Accepts an object literal and asynchronously inserts it into the data store.  Th
 
 Accepts an object literal and asynchronously updates it in the data store.  This method should return a new object literal instance with updated state.
 
-#### remove(id, callback)
+#### destroy(id, callback)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
@@ -57,7 +57,7 @@ var customerDataProxy = function() {
     getAll: getAll,
     insert: insert,
     update: update,
-    remove: remove
+    destroy: destroy
   };
 
   function getById(id, done) {
@@ -84,7 +84,7 @@ var customerDataProxy = function() {
     done(data);
   }
 
-  function remove(id, done) {
+  function destroy(id, done) {
     var person = findBy(id);
     var index = store.indexOf(person);
     store.splice(index, 1);
