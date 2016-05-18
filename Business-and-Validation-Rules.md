@@ -117,7 +117,7 @@ rule.validate(function() {
 
 ### Wiring up business rules
 
-Information regarding wiring up business rules can be found [here](https://github.com/peasy/peasy-js/wiki/ServiceBase#wiring-up-business-rules), [here](https://github.com/peasy/peasy-js/wiki/ServiceBase#wiring-up-multiple-business-rules), and [here](https://github.com/peasy/peasy-js/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data).
+Information regarding wiring up business rules can be found [here](https://github.com/peasy/peasy-js/wiki/businessservice#wiring-up-business-rules), [here](https://github.com/peasy/peasy-js/wiki/businessservice#wiring-up-multiple-business-rules), and [here](https://github.com/peasy/peasy-js/wiki/businessservice#wiring-up-business-rules-that-consume-data-proxy-data).
 
 ### Passing lookup data to a business rule
 
