@@ -86,24 +86,24 @@ To create a business service:
 Here is a sample service implementation:
 
 ```javascript
-var PersonService = BusinessService.extend({ params: ['dataProxy'] }).service;
+var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
 ```
 
 If classical inheritance is your thing:
 
 ###### ES5
 ```javascript
-var PersonService = function(dataProxy) {
+var CustomerService = function(dataProxy) {
   BusinessService.call(this, dataProxy);
 }
 
-PersonService.prototype = new BusinessService();
+CustomerService.prototype = new BusinessService();
 ```
 
 ###### ES6
 
 ```javascript
-class PersonService extends BusinessService {
+class CustomerService extends BusinessService {
   constructor(dataProxy) {
     super(dataProxy);
   }
@@ -118,7 +118,7 @@ For example, we may want to ensure that new customers and existing customers are
 
 Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule), here's how that looks:
 ```javascript
-var PersonService = BusinessService.extend({
+var CustomerService = BusinessService.extend({
   functions: [{
     '_getRulesForInsert': function(person, context, done) {
       done(new ValidCityRule(person.city));
@@ -135,15 +135,15 @@ If classical inheritance is your thing:
 
 ###### ES5
 ```javascript
-var PersonService = function(dataProxy) {
+var CustomerService = function(dataProxy) {
   BusinessService.call(this, dataProxy);
 }
 
-PersonService.prototype = new BusinessService();
-PersonService.prototype._getRulesForInsert = function(person, context, done) {
+CustomerService.prototype = new BusinessService();
+CustomerService.prototype._getRulesForInsert = function(person, context, done) {
   done(new ValidCityRule(person.city));
 }
-PersonService.prototype._getRulesForUpdate = function(person, context, done) {
+CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
   done(new ValidCityRule(person.city));
 }
 ```
@@ -151,7 +151,7 @@ PersonService.prototype._getRulesForUpdate = function(person, context, done) {
 ###### ES6
 
 ```javascript
-class PersonService extends BusinessService {
+class CustomerService extends BusinessService {
   constructor(dataProxy) {
     super(dataProxy);
   }
@@ -177,7 +177,7 @@ There's really not much difference between returning one or multiple business ru
 Here's how that looks:
 
 ```javascript
-var PersonService = BusinessService.extend({
+var CustomerService = BusinessService.extend({
   functions: [{
     '_getRulesForInsert': function(person, context, done) {
       done([
@@ -200,18 +200,18 @@ If classical inheritance is your thing:
 
 ###### ES5
 ```javascript
-var PersonService = function(dataProxy) {
+var CustomerService = function(dataProxy) {
   BusinessService.call(this, dataProxy);
 }
 
-PersonService.prototype = new BusinessService();
-PersonService.prototype._getRulesForInsert = function(person, context, done) {
+CustomerService.prototype = new BusinessService();
+CustomerService.prototype._getRulesForInsert = function(person, context, done) {
   done([
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
   ]);
 }
-PersonService.prototype._getRulesForUpdate = function(person, context, done) {
+CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
   done([
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
@@ -222,7 +222,7 @@ PersonService.prototype._getRulesForUpdate = function(person, context, done) {
 ###### ES6
 
 ```javascript
-class PersonService extends BusinessService {
+class CustomerService extends BusinessService {
   constructor(dataProxy) {
     super(dataProxy);
   }
