@@ -166,7 +166,7 @@ class PersonService extends BusinessService {
 }
 ```
 
-In the following example, we simply provide override implementations for the [```_getRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```_getRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) functions and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
+In the following example, we simply provide implementations for the [```_getRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```_getRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) functions and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
