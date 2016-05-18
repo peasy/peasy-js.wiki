@@ -223,7 +223,7 @@ Here's how that might look:
 function getRulesForInsert(data, context, done) {
   done([new SomeRule(data).IfInvalidThenExecute(function(rule) {
     this.logger.logError(rule.errors);
-  });
+  })]);
 }
 ````
 
@@ -237,6 +237,6 @@ Here's how that might look:
 function getRulesForInsert(data, context, done) {
   done([new SomeRule(data).IfValidThenExecute(function(rule) {
     this.logger.logSuccess("Your success details");
-  });
+  })]);
 }
 ````
