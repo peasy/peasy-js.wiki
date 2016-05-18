@@ -25,7 +25,7 @@ var service = new CustomerService(new CustomerHttpDataProxy());
 var customer = { name:  "Frank Zappa" };
 var command = service.insertCommand(customer);
 
-command.execute((err, result) => {
+command.execute(function(err, result) {
   if (result.success) {
     customer = result.value;
   } else {
@@ -33,7 +33,6 @@ command.execute((err, result) => {
   }
 });
 ```
-
 ### Public methods
 
 #### [GetByIDCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
