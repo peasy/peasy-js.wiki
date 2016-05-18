@@ -36,7 +36,7 @@ command.execute(function(err, result) {
 ### Public methods
 
 #### [getByIdCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
-Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.  The returned command from ```getByIdCommand``` exposes the following hooks in the order specified below:
+Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.  The returned command from ```getByIdCommand``` exposes the following hooks and are invoked by the command in the order specified below:
   1. ```_onGetAllCommandInitialization``` for custom initialization logic
   2. ```_getRulesForGetAll``` for business and validation rule retrieval
   3. ```_getAll``` on successful execution of rules.
