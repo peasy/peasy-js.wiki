@@ -35,19 +35,19 @@ command.execute(function(err, result) {
 ```
 ### Public methods
 
-#### [GetByIDCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
-Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.GetByID](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyid) or [IDataProxy.GetByIDAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidasync).  ```GetByIDCommand``` invokes [GetBusinessRulesForGetByID](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L139) or [GetBusinessRulesForGetByIDAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L147) for business rule retrieval.
+#### [getByIdCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
+Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to the inject data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.  ```getByIdCommand``` invokes [_getRulesForGetAll]() for business and validation rule retrieval.
 
-#### [GetAllCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L362)
+#### [getAllCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L362)
 Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to [IDataProxy.GetAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getall) or [IDataProxy.GetAllAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallasync).  ```GetAllCommand``` invokes [GetBusinessRulesForGetAll](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L123) or [GetBusinessRulesForGetAllAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L131) for business rule retrieval. 
 
-#### [InsertCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L379)
+#### [insertCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L379)
 Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.Insert](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insert) or [IDataProxy.InsertAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertasync).  ```InsertCommand``` invokes [GetBusinessRulesForInsert](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) or [GetBusinessRulesForInsertAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L163) for business rule retrieval.
 
-#### [UpdateCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L397)
+#### [updateCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L397)
 Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that you want updated in a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.Update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#update) or [IDataProxy.UpdateAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#updateasync).  ```UpdateCommand``` invokes [GetBusinessRulesForUpdate](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) or [GetBusinessRulesForUpdateAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L179) for business rule retrieval.
 
-#### [DeleteCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L414)
+#### [deleteCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L414)
 Accepts the id of the entity that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.Delete](https://github.com/peasy/peasy-js/wiki/Data-Proxy#delete) or [IDataProxy.DeleteAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#deleteasync).  ```DeleteCommand``` invokes [GetBusinessRulesForDelete](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L187) or [GetBusinessRulesForDeleteAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L195) for business rule retrieval.
 
 ### Creating a business service
