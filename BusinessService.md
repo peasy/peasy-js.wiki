@@ -117,44 +117,27 @@ class PersonService extends BusinessService {
 For example, we may want to ensure that new customers and existing customers are subjected to an city verification check before successfully persisting it into our data store entity.  
 
 Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule), here's how that looks:
-```c#
-public class CustomerService : BusinessService<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
+```javascript
+var PersonService = BusinessService.extend({
+  functions: [{
+    '_getRulesForInsert': function(person, context, done) {
+      done([
+        new ValidCityRule(person.city)
+      ]);
     }
-
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-    {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+  },{
+    '_getRulesForUpdate': function(person, context, done) {
+      done([
+        new ValidCityRule(person.city)
+      ]);
     }
-
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
-    {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
-    }
-
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
-    }
-
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
-    }
-}
+  }]
+}).service;
 ```
 
-In the following example, we simply override the [```GetBusinessRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```GetBusinessRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
+In the following example, we simply provide override implementations for the [```_getRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```getRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) functions and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
-What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [synchronous execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
-
-Also note that we have overridden [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L163) and [```GetBusinessRulesForUpdateAsync```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L179).  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](https://github.com/peasy/peasy-js/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data), however, it is important that these be wired up when you want your rules to be subjected to the [asynchronous pipeline](https://github.com/peasy/peasy-js/wiki/The-asynchronous-pipeline).
+What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
 ### Wiring up multiple business rules
 
