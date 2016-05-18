@@ -249,31 +249,55 @@ Sometimes rules require data from data proxies for validation.
 
 Here's how that might look:
 
-```c#
-public class CustomerService : BusinessService<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
+```javascript
+var CustomerService = BusinessService.extend({
+  functions: [{
+    '_getRulesForUpdate': function(person, context, done) {
+      this.dataProxy.getById(person.id, function(err, person) {
+        done([
+          new SomeRule(person),
+          new AnotherRule(person)
+        ]);
+      });
     }
+  }]
+}).service;
+```
+If classical inheritance is your thing:
 
-    // Synchronous Support
-    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
-    {
-        var existingCustomer = base.DataProxy.GetByID(entity.ID);
-        yield return new SomeCustomerRule(existingCustomer);
-        yield return new AnotherCustomerRule(existingCustomer);
-    }
+###### ES5
+```javascript
+var CustomerService = function(dataProxy) {
+  BusinessService.call(this, dataProxy);
+}
 
-    // Asynchronous Support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        var existingCustomer = await base.DataProxy.GetByIDAsync(entity.ID);
-        return new []
-        {
-            new SomeCustomerRule(existingCustomer),
-            new AnotherCustomerRule(existingCustomer)
-        };
-    }
+CustomerService.prototype = new BusinessService();
+CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
+  this.dataProxy.getById(person.id, function(err, person) {
+    done([
+      new SomeRule(person),
+      new AnotherRule(person)
+    ]);
+  });
+}
+```
+
+###### ES6
+```javascript
+
+class CustomerService extends BusinessService {
+  constructor(dataProxy) {
+    super(dataProxy);
+  }
+
+  _getRulesForUpdate(person, context, done) {
+    this.dataProxy.getById(person.id, (err, person) => {
+      done([
+        new SomeRule(person),
+        new AnotherRule(person)
+      ])
+    });
+  }
 }
 ```
 
