@@ -15,6 +15,7 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 * [Public methods](https://github.com/peasy/peasy-js/wiki/data-proxy#public-methods)
 * [Creating a Data Proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#creating-a-data-proxy)
 * [Sample implementation using MongoDB](https://github.com/peasy/peasy-js/wiki/Data-Proxy#sample-implementation-using-mongodb)
+* [Extending an Angular Resource or React Data Store]()
 * [Swappable data proxies](https://github.com/peasy/peasy-js/wiki/data-proxy#swappable-data-proxies)
 * [Available concrete implementations](https://github.com/peasy/peasy-js/wiki/Data-Proxy#available-concrete-implementations)
 
@@ -98,7 +99,6 @@ var customerDataProxy = function() {
   }
 };
 ```
-### Extending an Angular Resource or React Data Store
 
 ### Sample implementation using MongoDB
 
@@ -179,6 +179,10 @@ var customerDataProxy = function() {
 };
 ```
 
+### Extending an Angular Resource or React Data Store
+
+Coming soon...
+
 ### Swappable Data Proxies
 
 Because [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) have a dependency upon the data proxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/peasy/peasy-js/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
@@ -209,4 +213,4 @@ Unit testing should be fast.  Really fast.  Databases are slow and come with a s
 
 The following libraries contain base class implementations that abstract communications with varying data stores.
 
-Comming soon...
+Coming soon...
