@@ -14,7 +14,7 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 
 * [Public methods](https://github.com/peasy/peasy-js/wiki/data-proxy#public-methods)
 * [Creating a Data Proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#creating-a-data-proxy)
-* [Sample implementation using Entity Framework](https://github.com/peasy/peasy-js/wiki/data-proxy#sample-implementation-using-entity-framework)
+* [Sample implementation using MongoDB](https://github.com/peasy/peasy-js/wiki/Data-Proxy#sample-implementation-using-mongodb)
 * [Swappable data proxies](https://github.com/peasy/peasy-js/wiki/data-proxy#swappable-data-proxies)
 * [Available concrete implementations](https://github.com/peasy/peasy-js/wiki/Data-Proxy#available-concrete-implementations)
 
