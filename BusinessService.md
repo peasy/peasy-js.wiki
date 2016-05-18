@@ -121,21 +121,52 @@ Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/
 var PersonService = BusinessService.extend({
   functions: [{
     '_getRulesForInsert': function(person, context, done) {
-      done([
-        new ValidCityRule(person.city)
-      ]);
+      done(new ValidCityRule(person.city));
     }
   },{
     '_getRulesForUpdate': function(person, context, done) {
-      done([
-        new ValidCityRule(person.city)
-      ]);
+      done(new ValidCityRule(person.city));
     }
   }]
 }).service;
 ```
 
-In the following example, we simply provide override implementations for the [```_getRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```getRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) functions and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
+If classical inheritance is your thing:
+
+###### ES5
+```javascript
+var PersonService = function(dataProxy) {
+  BusinessService.call(this, dataProxy);
+}
+
+PersonService.prototype = new BusinessService();
+PersonService.prototype.__getRulesForInsert = function(person, context, done) {
+  done(new ValidCityRule(person.city));
+}
+PersonService.prototype.__getRulesForUpdate = function(person, context, done) {
+  done(new ValidCityRule(person.city));
+}
+```
+
+###### ES6
+
+```javascript
+class PersonService extends BusinessService {
+  constructor(dataProxy) {
+    super(dataProxy);
+  }
+  
+  __getRulesForInsert(person, context, done) {
+    done([new ValidCityRule(person.city)]);
+  }
+
+  __getRulesForUpdate(person, context, done) {
+    done([new ValidCityRule(person.city)]);
+  }
+}
+```
+
+In the following example, we simply provide override implementations for the [```_getRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```_getRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) functions and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
