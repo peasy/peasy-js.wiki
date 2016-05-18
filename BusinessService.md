@@ -37,12 +37,15 @@ command.execute(function(err, result) {
 
 #### [getByIdCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
 Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.  The returned command from ```getByIdCommand``` exposes the following hooks and are invoked by the command in the order specified below:
+  1. **_onGetByIdCommandInitialization** for custom initialization logic
+  2. **_getRulesForGetById** for business and validation rule retrieval
+  3. **_getById** on successful validation of rules.
+
+#### [getAllCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L362)
+Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getall-callback) function.  The returned command from ```getAllCommand``` exposes the following hooks and are invoked by the command in the order specified below:
   1. **_onGetAllCommandInitialization** for custom initialization logic
   2. **_getRulesForGetAll** for business and validation rule retrieval
   3. **_getAll** on successful validation of rules.
-
-#### [getAllCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L362)
-Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to [IDataProxy.GetAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getall) or [IDataProxy.GetAllAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallasync).  ```GetAllCommand``` invokes [GetBusinessRulesForGetAll](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L123) or [GetBusinessRulesForGetAllAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L131) for business rule retrieval. 
 
 #### [insertCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L379)
 Accepts a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.Insert](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insert) or [IDataProxy.InsertAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertasync).  ```InsertCommand``` invokes [GetBusinessRulesForInsert](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) or [GetBusinessRulesForInsertAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L163) for business rule retrieval.
