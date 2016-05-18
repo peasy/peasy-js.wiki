@@ -54,10 +54,11 @@ Accepts an object that you want inserted into a data store and returns a constru
   3. **_insert** on successful validation of rules.
 
 #### [updateCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L379)
-Accepts an object that you want updated in a data store and returns a constructed command.  The command subjects the supplied object to validation and business rules (if any) before marshaling the call to the injected data proxy's [update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertcallback) function.  The returned command from ```updateCommand``` invokes the following methods exposed from BusinessService in the order specified below:
+Accepts an object that you want updated within a data store and returns a constructed command.  The returned command from ```updateCommand``` invokes the following methods exposed from BusinessService in the order specified below upon execution:
   1. **_onUpdateCommandInitialization** for custom initialization logic
   2. **_getRulesForUpdate** for business and validation rule retrieval
   3. **_update** on successful validation of rules.
+The command subjects the supplied object to validation and business rules (if any) before marshaling the call to the injected data proxy's [update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertcallback) function.
 
 #### [deleteCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L414)
 Accepts the id of the entity that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.Delete](https://github.com/peasy/peasy-js/wiki/Data-Proxy#delete) or [IDataProxy.DeleteAsync](https://github.com/peasy/peasy-js/wiki/Data-Proxy#deleteasync).  ```DeleteCommand``` invokes [GetBusinessRulesForDelete](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L187) or [GetBusinessRulesForDeleteAsync](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L195) for business rule retrieval.
