@@ -78,7 +78,7 @@ The command subjects the supplied id to validation and business rules (if any) b
 ### Creating a business service
 
 To create a business service:
-* Import or reference peasy-js.BusinessService
+* Import or reference peasy-js.[BusinessService]()
 * Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a service.
   - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format:
@@ -89,26 +89,18 @@ To create a business service:
 Here is a sample service implementation:
 
 ```javascript
-var BusinessService = require('peasy-js').BusinessService;
-
 var PersonService = BusinessService.extend({ params: ['dataProxy'] }).service;
-
-module.exports = PersonService;
 ```
 
 If classical inheritance is your thing:
 
 ###### ES5
 ```javascript
-var BusinessService = require('peasy-js').BusinessService;
-
 var PersonService = function(dataProxy) {
   BusinessService.call(this, dataProxy);
 }
 
 PersonService.prototype = new BusinessService();
-
-module.exports = PersonService;
 ```
 
 ###### ES6
@@ -119,8 +111,6 @@ class PersonService extends BusinessService {
     super(dataProxy);
   }
 }
-
-module.exports = PersonService;
 ```
 
 To create a business service, you must inherit from the abstract classes [Peasy.Core.BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) or [Peasy.BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
