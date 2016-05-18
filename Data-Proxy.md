@@ -47,7 +47,7 @@ Creating a data proxy is simple.  Create an object literal with the [functions](
 Below is an example of an in-memory data proxy implementation.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
 ```javascript
-var PersonDataProxy = function() {
+var customerDataProxy = function() {
 
   var store = [];
   
@@ -108,9 +108,9 @@ The following code sample shows what an implementation of data proxy serving as 
 var mongodb = require('mongodb').MongoClient;
 var objectId = require('mongodb').ObjectID;
 
-var personDataProxy = function() {
+var customerDataProxy = function() {
 
-  var connectionString = 'mongodb://localhost:27017/libraryApp';
+  var connectionString = 'mongodb://localhost:12345/orderEntry';
 
   return {
     getAll: getAll,
@@ -123,7 +123,7 @@ var personDataProxy = function() {
   function getAll(done) {
     mongodb.connect(connectionString, function(err, db) {
       if (err) { done(err); }
-      var collection = db.collection('books');
+      var collection = db.collection('customers');
       collection.find({}).toArray(function(err, data) {
         db.close();
         done(err, data);
@@ -134,7 +134,7 @@ var personDataProxy = function() {
   function getById(id, done) {
     mongodb.connect(connectionString, function(err, db) {
       if (err) { done(err); }
-      var collection = db.collection('books');
+      var collection = db.collection('customers');
       var oId = new objectId(id);
       collection.findOne({_id: oId}, function(err, data) {
         db.close();
@@ -146,7 +146,7 @@ var personDataProxy = function() {
   function insert(data, done) {
     mongodb.connect(connectionString, function(err, db) {
       if (err) { done(err); }
-      var collection = db.collection('books');
+      var collection = db.collection('customers');
       collection.insert(data, function(err, data) {
         db.close();
         done(err, data);
@@ -157,7 +157,7 @@ var personDataProxy = function() {
   function update(data, done) {
     mongodb.connect(connectionString, function(err, db) {
       if (err) { done(err); }
-      var collection = db.collection('books');
+      var collection = db.collection('customers');
       collection.update({_id: objectId(data._id)}, data, function(err, data) {
         db.close();
         done(err, data);
@@ -168,7 +168,7 @@ var personDataProxy = function() {
   function destroy(id, done) {
     mongodb.connect(connectionString, function(err, db) {
       if (err) { done(err); }
-      var collection = db.collection('books');
+      var collection = db.collection('customers');
       collection.remove({_id: objectId(id)}, function(err, data) {
         db.close();
         done(err, data);
