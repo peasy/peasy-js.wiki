@@ -181,7 +181,7 @@ var customerDataProxy = function() {
 
 ### Swappable Data Proxies
 
-Because [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
+Because [service classes](https://github.com/peasy/peasy-js/wiki/ServiceBase) have a dependency upon the data proxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/peasy/peasy-js/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
@@ -207,8 +207,4 @@ Unit testing should be fast.  Really fast.  Databases are slow and come with a s
 
 The following libraries contain base class implementations that abstract communications with varying data stores.
 
-[**Peasy.DataProxy.EF6**](https://github.com/peasy/Peasy.DataProxy.EF6) - An abstract implementation of Peasy.IDataProxy that communicates with databases via Entity Framework 6.0
-
-[**Peasy.DataProxy.Http**](https://github.com/peasy/Peasy.DataProxy.Http) - An abstract implementation of Peasy.IDataProxy that communicates with HTTP services
-
-[**Peasy.DataProxy.InMemory**](https://github.com/peasy/Peasy.DataProxy.InMemory) - An in-memory implementation of Peasy.IDataProxy
+Comming soon...
