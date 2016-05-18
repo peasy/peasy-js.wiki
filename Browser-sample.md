@@ -32,7 +32,7 @@ var PersonDataProxy = function() {
     done(person);
   };
 
-  this.delete = function(id, done) {
+  this.destroy = function(id, done) {
     var person = this.findBy(id);
     var index = this.data.indexOf(person);
     this.data.splice(index, 1);
