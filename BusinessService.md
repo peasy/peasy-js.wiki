@@ -16,7 +16,6 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 * [Exposing a service command method that returns a ServiceCommand instance](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-a-service-command-method-that-returns-a-servicecommand-instance)
 * [Exposing a service command method that returns a custom ICommand implementation](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-a-service-command-method-that-returns-a-custom-icommand-implementation)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
-* [Manipulating validation and business rule execution](https://github.com/peasy/peasy-js/wiki/BusinessService#manipulating-validation-and-business-rule-execution)
 
 ### Sample consumption scenario
 
@@ -459,24 +458,3 @@ In this example, we have overridden [```BusinessService.GetBusinessRulesForUpdat
 There are two things to notice here.  First we retrieve an order item from our data proxy and assign to [```ExecutionContext.CurrentEntity```] (https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ExecutionContext.cs#L7) in our overridden ```GetBusinessRulesForUpdate``` method.  In addition, we retrieve the order item from the execution context in our overridden ```BusinessService.Update``` method.  In this example, the execution context allowed us to minimize our hits to the data store by sharing state between methods in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ExecutionContext.cs#L8) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-
-### Manipulating validation and business rule execution
-
-[Business rule](https://github.com/peasy/peasy-js/wiki/Business-Rules) execution can be expensive, especially when rules rely on querying [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy) for validation.  BusinessService command methods are configured to execute validation and business rules before the request is marshaled to their respective data proxy methods.  However, you might want skip validation of business rules altogether in the event that one or more validation rules fails.
-
-Here's how you might do that in a CustomersService:
-
-```c#
-protected override IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> GetAllErrorsForInsert(Customer entity, ExecutionContext<Customer> context)
-{
-    var validationErrors = GetValidationResultsForInsert(entity, context);
-    if (!validationErrors.Any())
-    {
-        var businessRuleErrors = GetBusinessRulesForInsert(entity, context).GetValidationResults();
-        validationErrors.Concat(businessRuleErrors);
-    }
-    return validationErrors;
-}
-```
-
-In this example, we have overridden [```BusinessService.GetAllErrorsForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L288), which is the method that executes both validation and business rules when [```BusinessService.InsertCommand```](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) is executed.  But instead of always invoking all rules, we first invoke the validation rules, and if any of them fail validation, we simply return them without invoking the potentially expensive business rules.
