@@ -309,6 +309,7 @@ Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/C
 
 Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Synchronous-Pipeline) of the command returned by [BusinessService.insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been configured.
 
+###### Provide defaults example
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: [{
@@ -320,7 +321,19 @@ var OrderItemService = BusinessService.extend({
 }).service;
 ```
 
-In this example we simply provide an implementation for [```BusinessService._onInsertCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  
+In this example we provide an implementation for [```BusinessService._onInsertCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  
+
+###### Whitelist fields example
+```javascript
+var OrderItemService = BusinessService.extend({
+  functions: [{
+    '_onInsertCommandInitialization': function(orderItem, context, done) {
+      orderItem.status =  STATUS.pending;
+      done();
+    }
+  }]
+}).service;
+```
 
 ### Overriding default command logic
 
