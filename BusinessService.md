@@ -327,8 +327,13 @@ In this example we provide an implementation for [```BusinessService._onInsertCo
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: [{
-    '_onInsertCommandInitialization': function(orderItem, context, done) {
-      orderItem.status =  STATUS.pending;
+    '_onUpdateCommandInitialization': function(orderItem, context, done) {
+      var allowableFields = ['id', 'quantity'];
+      Object.keys(orderItem).forEach(function(field) {
+        if (allowableFields.indexOf(field) === -1) {
+          delete orderItem[field];
+        }
+      });
       done();
     }
   }]
