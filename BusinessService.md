@@ -303,7 +303,7 @@ class CustomerService extends BusinessService {
 
 ### Providing initialization logic
 
-Initialization logic can be helpful when you need to initialize your data with required values before it is subjected to rule validations, or when you want to provide logging (or other [cross cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern)) at every step of a [command's](https://github.com/peasy/peasy-js/wiki/Command) execution.
+Initialization logic can be helpful when you need to initialize your data with required values before it is subjected to rule validations, remove(delete) non-updatable fields, or to provide [cross cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern).
 
 Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [business and validation rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are executed.  
 
