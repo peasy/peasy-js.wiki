@@ -309,14 +309,18 @@ Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/C
 
 Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Synchronous-Pipeline) of the command returned by [BusinessService.insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been configured.
 
-```c#
-protected override void OnInsertCommandInitialization(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    entity.StatusID = STATUS.Pending;
-}
+```javascript
+var OrderItemService = BusinessService.extend({
+  functions: [{
+    '_onInsertCommandInitialization': function(orderItem, context, done) {
+      orderItem.status =  STATUS.pending;
+      done();
+    }
+  }]
+}).service;
 ```
 
-In this example we simply override [```BusinessService.OnInsertCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  Note that to subject this logic to the [asynchronous command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Asynchronous-Pipeline), we would also have to override [```BusinessService.OnInsertCommandInitializationAsync```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L78) and provide the same logic.
+In this example we simply provide an implementation for [```BusinessService._onInsertCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  
 
 ### Overriding default command logic
 
