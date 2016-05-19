@@ -62,33 +62,33 @@ var customerDataProxy = function() {
 
   function getById(id, done) {
     var person = findBy(id);
-    done(Object.assign({}, person));
+    done(null, Object.assign({}, person));
   }
 
   function getAll(done) {
     var all = store.map(function(item) {
       return Object.assign({}, item);
     });
-    done(all);
+    done(null, all);
   }
 
   function insert(data, done) {
     data.id = store.length + 1;
     store.push(Object.assign({}, data));
-    done(data);
+    done(null, data);
   }
 
   function update(data, done) {
     var person = findBy(data.id);
     person.name = data.name;
-    done(data);
+    done(null, data);
   }
 
   function destroy(id, done) {
     var person = findBy(id);
     var index = store.indexOf(person);
     store.splice(index, 1);
-    done();
+    done(null);
   }
   
   function findBy(id) {
