@@ -307,23 +307,24 @@ Initialization logic can be helpful when you need to initialize your data with r
 
 Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [business and validation rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are executed.  
 
-Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Synchronous-Pipeline) of the command returned by [BusinessService.insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been configured.
+Below are examples that inject initialization behavior into the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Synchronous-Pipeline) of the command returned by [BusinessService.insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) and [BusinessService.updateCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand) in an OrderItemService, respectively.
 
-###### Provide defaults example
+###### Providing defaults example
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: [{
     '_onInsertCommandInitialization': function(orderItem, context, done) {
-      orderItem.status =  STATUS.pending;
+      orderItem.status = STATUS.pending;
+      orderItem.createdDate = new Date();
       done();
     }
   }]
 }).service;
 ```
 
-In this example we provide an implementation for [```BusinessService._onInsertCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  
+In this example we provide an implementation for [```BusinessService._onInsertCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and set some default values to satisfy  required fields that may not have been set by the consumer of the application.  
 
-###### Whitelist fields example
+###### Whitelisting fields example
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: [{
@@ -339,6 +340,8 @@ var OrderItemService = BusinessService.extend({
   }]
 }).service;
 ```
+
+In this example we provide an implementation for [```BusinessService._onUpdateCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and remove any fields that exist on the supplied orderItem that don't belong to the whitelist.
 
 ### Overriding default command logic
 
