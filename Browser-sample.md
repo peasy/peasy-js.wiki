@@ -13,23 +13,23 @@ var PersonDataProxy = function() {
 
   this.getById = function(id, done) {
     var person = this.findBy(id);
-    done(person);
+    done(null, person);
   };
 
   this.getAll = function(done) {
-    done(this.data);
+    done(null, this.data);
   };
 
   this.insert = function(data, done) {
     data.id = this.data.length + 1;
     this.data.push(data);
-    done(data);
+    done(null, data);
   };
 
   this.update = function(data, done) {
     var person = this.findBy(data.id);
     person.name = data.name;
-    done(person);
+    done(null, person);
   };
 
   this.destroy = function(id, done) {
@@ -83,7 +83,7 @@ var PersonNameRule = peasy.Rule.extend({
   params: ['name'],
   onValidate: function(done) {
     if (this.name === "Fred Jones") {
-      this.__invalidate("Name cannot be Fred Jones");
+      this._invalidate("Name cannot be Fred Jones");
     }
     done();
   }
@@ -95,8 +95,8 @@ And wire it up in our PersonService to ensure that it gets fired before inserts:
 
 var PersonService = peasy.BusinessService.extend({
   functions: [{
-    '__getRulesForInsert': function(person, context, done) {
-      done([ new PersonNameRule(person.name) ]);
+    '_getRulesForInsert': function(person, context, done) {
+      done(new PersonNameRule(person.name));
     }
   }]
 }).service;
@@ -130,7 +130,7 @@ var ValidCityRule = peasy.Rule.extend({
   params: ['city'],
   onValidate: function(done) {
     if (this.city === "Nowhere") {
-      this.__invalidate("Nowhere is not a city");
+      this._invalidate("Nowhere is not a city");
     }
     done();
   }
@@ -143,7 +143,7 @@ We'll associate this one with inserts too:
 
 var PersonService = peasy.BusinessService.extend({
   functions: [{
-    '__getRulesForInsert': function(person, context, done) {
+    '_getRulesForInsert': function(person, context, done) {
       done([
         new PersonNameRule(person.name),
         new ValidCityRule(person.city)
