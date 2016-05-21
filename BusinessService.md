@@ -12,9 +12,7 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 * [Wiring up rules that consume data proxy data](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules-that-consume-data-proxy-data)
 * [Providing initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
-* [Exposing new service command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-service-command-methods)
-* [Exposing a service command method that returns a ServiceCommand instance](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-a-service-command-method-that-returns-a-servicecommand-instance)
-* [Exposing a service command method that returns a custom ICommand implementation](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-a-service-command-method-that-returns-a-custom-icommand-implementation)
+* [Exposing new command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
 
 ### Sample consumption scenario
@@ -399,13 +397,13 @@ class CustomerService extends BusinessService {
   }
 }
 ```
-### Exposing new service command methods
+### Exposing new command methods
 
-There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
+There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
 
-There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/peasy/peasy-js/wiki/Data-Transfer-Object-(DTO)) in [UpdateCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand), however, you still need to provide a way to update the field within a different context.  
+There will also be times when you want to disallow updates to certain fields on your data in [updateCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand), however, you still need to provide a way to update the field within a different context.  
 
-For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field that you don't want updated via ```UpdateCommand``` for security or special auditing purposes, but you still need to allow Order Items to progress through states (Pending, Submitted, Shipped, etc.)
+For example, let's suppose your ```orderItem``` data exposes a ```status``` field that you don't want updated via ```updateCommand``` for security or special auditing purposes, but you still need to allow order items to progress through states (Pending, Submitted, Shipped, etc.)
 
 Below is how you might expose a new service command method to expose this functionality:
 
