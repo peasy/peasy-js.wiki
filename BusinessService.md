@@ -357,14 +357,48 @@ var CustomerService = BusinessService.extend({
         console.log("DELETE COMPLETE");
       }
       console.log("DELETING...");
-      this.dataProxy.insert(id, onComplete);
+      this.dataProxy.destroy(id, onComplete);
     }
   }]
 }).service;
 ```
 
-In this example we override [```BusinessService.Insert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L447) and [```BusinessService.InsertAsync```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L487) to subject logging functionality to the [synchronous](https://github.com/peasy/peasy-js/wiki/The-synchronous-Pipeline) and [asynchronous](https://github.com/peasy/peasy-js/wiki/The-Asynchronous-Pipeline) execution pipelines for [BusinessService.InsertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand).
+If classical inheritance is your thing:
 
+###### ES5
+```javascript
+var CustomerService = function(dataProxy) {
+  BusinessService.call(this, dataProxy);
+}
+
+CustomerService.prototype = new BusinessService();
+CustomerService.prototype._destroy = function(id, context, done) {
+  var onComplete = function(err, result) {
+    done(err, result);
+    console.log("DELETE COMPLETE");
+  }
+  console.log("DELETING...");
+  this.dataProxy.destroy(id, onComplete);
+};
+```
+
+###### ES6
+```javascript
+class CustomerService extends BusinessService {
+  constructor(dataProxy) {
+    super(dataProxy);
+  }
+
+  _destroy(id, context, done) {
+    var onComplete = function(err, result) {
+      done(err, result);
+      console.log("DELETE COMPLETE");
+    }
+    console.log("DELETING...");
+    this.dataProxy.destroy(id, onComplete);
+  }
+}
+```
 ### Exposing new service command methods
 
 There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
