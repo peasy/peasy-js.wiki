@@ -348,22 +348,19 @@ By default, all service command [methods](https://github.com/peasy/peasy-js/wiki
 
 Here is an example that allows you to achieve this behavior:
 
-```c#
-protected override OrderItem Insert(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    _logger.LogStartTime();
-    var orderItem = base.Insert(entity, context);
-    _logger.LogEndTime();
-    return orderItem;
-}
-
-protected async override Task<OrderItem> InsertAsync(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    await _logger.LogStartTimeAsync();
-    var orderItem = await base.InsertAsync(entity, context);
-    await _logger.LogEndTimeAsync();
-    return orderItem;
-}
+```javascript
+var CustomerService = BusinessService.extend({
+  functions: [{
+    '_insert': function(person, context, done) {
+      var onComplete = function(err, result) {
+        done(err, result);
+        console.log("INSERT COMPLETE!");
+      }
+      console.log("INSERTING...");
+      this.dataProxy.insert(person, onComplete);
+    }
+  }]
+}).service;
 ```
 
 In this example we override [```BusinessService.Insert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L447) and [```BusinessService.InsertAsync```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L487) to subject logging functionality to the [synchronous](https://github.com/peasy/peasy-js/wiki/The-synchronous-Pipeline) and [asynchronous](https://github.com/peasy/peasy-js/wiki/The-Asynchronous-Pipeline) execution pipelines for [BusinessService.InsertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand).
