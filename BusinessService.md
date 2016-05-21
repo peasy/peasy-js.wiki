@@ -351,13 +351,13 @@ Here is an example that allows you to achieve this behavior:
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: [{
-    '_insert': function(person, context, done) {
+    '_destroy': function(id, context, done) {
       var onComplete = function(err, result) {
         done(err, result);
-        console.log("INSERT COMPLETE!");
+        console.log("DELETE COMPLETE");
       }
-      console.log("INSERTING...");
-      this.dataProxy.insert(person, onComplete);
+      console.log("DELETING...");
+      this.dataProxy.insert(id, onComplete);
     }
   }]
 }).service;
