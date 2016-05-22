@@ -5,9 +5,6 @@ BusinessSerice is responsible for exposing [commands] (https://github.com/peasy/
 The commands returned by the methods can be asynchronously consumed in a [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) manner by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/BusinessService#sample-consumption-scenario)
-* Public methods
-  * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
-  * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
 * [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
 * [Wiring up rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules)
 * [Wiring up multiple rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-multiple-rules)
@@ -16,6 +13,9 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
 * [Exposing new command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
+* Public methods
+  * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
+  * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
 
 ### Sample consumption scenario
 
@@ -32,7 +32,7 @@ command.execute(function(err, result) {
   }
 });
 ```
-### Public methods
+### Public methods (Instance)
 
 #### [getByIdCommand](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
 Accepts the id of the entity that you want to query and returns a constructed command.  The returned command from ```getByIdCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
@@ -73,6 +73,12 @@ Accepts the id of the entity that you want to delete from the data store and ret
   3. **_destroy** on successful validation of rules.
 
 The command subjects the supplied id to validation and business rules (if any) before marshaling the call to the injected data proxy's [destroy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#destroyid-callback) function.
+
+### Public methods (Static)
+
+#### [extend]()
+
+#### [createCommand]()
 
 ### Creating a business service
 
