@@ -5,7 +5,9 @@ BusinessSerice is responsible for exposing [commands] (https://github.com/peasy/
 The commands returned by the methods can be asynchronously consumed in a [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) manner by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/BusinessService#sample-consumption-scenario)
-* [Public methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
+* Public methods
+  * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
+  * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods)
 * [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
 * [Wiring up rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules)
 * [Wiring up multiple rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-multiple-rules)
