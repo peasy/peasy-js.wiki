@@ -113,11 +113,11 @@ var BusinessService = require('peasy-js').BusinessService;
 var PersonNameRule = require('./personNameRule');
 
 var PersonService = BusinessService.extend({
-  functions: [{
+  functions: {
     _getRulesForInsert: function(person, context, done) {
       done(new PersonNameRule(person.name));
     }
-  }]
+  }
 }).service;
 
 module.exports = PersonService;
@@ -177,14 +177,14 @@ var PersonNameRule = require('./personNameRule');
 var ValidCityRule = require('./validCityRule');
 
 var PersonService = BusinessService.extend({
-  functions: [{
+  functions: {
     _getRulesForInsert: function(person, context, done) {
       done([
         new PersonNameRule(person.name),
         new ValidCityRule(person.city)
       ]);
     }
-  }]
+  }
 }).service;
 
 module.exports = PersonService;
