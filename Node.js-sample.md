@@ -86,7 +86,7 @@ command.execute(function(err, result) {
 
 Testing it out from command line:  ```node example.js```
 
-Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-Rules) file (personNameRule.js) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
+Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) file (personNameRule.js) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
 ```javascript
 // personNameRule.js
 
