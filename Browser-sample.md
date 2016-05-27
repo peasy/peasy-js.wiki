@@ -49,7 +49,7 @@ var PersonDataProxy = function() {
 };
 ```
 
-Next create a [service class](https://github.com/peasy/peasy-js/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
+Next create a [business service](https://github.com/peasy/peasy-js/wiki/BusinessService), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
 
 ```javascript
 // personService.js
@@ -95,7 +95,7 @@ And wire it up in our PersonService to ensure that it gets fired before inserts:
 
 var PersonService = peasy.BusinessService.extend({
   functions: [{
-    '_getRulesForInsert': function(person, context, done) {
+    _getRulesForInsert: function(person, context, done) {
       done(new PersonNameRule(person.name));
     }
   }]
@@ -143,7 +143,7 @@ We'll associate this one with inserts too:
 
 var PersonService = peasy.BusinessService.extend({
   functions: [{
-    '_getRulesForInsert': function(person, context, done) {
+    _getRulesForInsert: function(person, context, done) {
       done([
         new PersonNameRule(person.name),
         new ValidCityRule(person.city)
