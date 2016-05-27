@@ -79,6 +79,12 @@ The command subjects the supplied id to validation and business rules (if any) b
 #### [extend]()
 
 #### [createCommand]()
+Creates a command function that is exposed via the supplied business service.  Accepts the following parameters of the object literal object:
+  1. **name** for custom initialization logic
+  2. **functions** for business and validation rule retrieval
+  3. **service** on successful validation of rules.
+  4. **params** 
+
 
 ### Creating a business service
 
