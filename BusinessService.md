@@ -87,7 +87,7 @@ To create a business service:
 * Import or reference peasy-js.[BusinessService]()
 * Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a service.
-  - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: ```[{ 'getRulesForInsert', function(person, context, done) {} }]```
+  - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: ```[{ _getRulesForInsert: function(person, context, done) {} }]```
 
 Here is a sample service implementation:
 
@@ -126,11 +126,11 @@ Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: [{
-    '_getRulesForInsert': function(person, context, done) {
+    _getRulesForInsert: function(person, context, done) {
       done(new ValidCityRule(person.city));
     }
   },{
-    '_getRulesForUpdate': function(person, context, done) {
+    _getRulesForUpdate: function(person, context, done) {
       done(new ValidCityRule(person.city));
     }
   }]
@@ -185,14 +185,14 @@ Here's how that looks:
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: [{
-    '_getRulesForInsert': function(person, context, done) {
+    _getRulesForInsert: function(person, context, done) {
       done([
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
       ]);
     }
   },{
-    '_getRulesForUpdate': function(person, context, done) {
+    _getRulesForUpdate: function(person, context, done) {
       done([
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
@@ -258,7 +258,7 @@ Here's how that might look:
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: [{
-    '_getRulesForUpdate': function(person, context, done) {
+    _getRulesForUpdate: function(person, context, done) {
       this.dataProxy.getById(person.id, function(err, person) {
         done([
           new SomeRule(person),
@@ -319,7 +319,7 @@ Below are examples that inject initialization behavior into the [command executi
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: [{
-    '_onInsertCommandInitialization': function(orderItem, context, done) {
+    _onInsertCommandInitialization: function(orderItem, context, done) {
       orderItem.status = STATUS.pending;
       orderItem.createdDate = new Date();
       done();
@@ -334,7 +334,7 @@ In this example we provide an implementation for [```BusinessService._onInsertCo
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: [{
-    '_onUpdateCommandInitialization': function(orderItem, context, done) {
+    _onUpdateCommandInitialization: function(orderItem, context, done) {
       var allowableFields = ['id', 'quantity'];
       Object.keys(orderItem).forEach(function(field) {
         if (allowableFields.indexOf(field) === -1) {
@@ -358,7 +358,7 @@ Here is an example that allows you to achieve this behavior:
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: [{
-    '_destroy': function(id, context, done) {
+    _destroy: function(id, context, done) {
       var onComplete = function(err, result) {
         done(err, result);
         console.log("DELETE COMPLETE");
