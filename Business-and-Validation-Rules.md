@@ -87,7 +87,7 @@ class ValidCityVerificationRule extends Rule {
 
 ### Testing a business rule
 
-Here is how we can easily test the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule):
+Here is how we can easily test the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule):
 
 ```javascript
 var rule = new ValidCityVerificationRule('Neeww Yorck');
