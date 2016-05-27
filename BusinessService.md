@@ -38,7 +38,7 @@ command.execute(function(err, result) {
 ### Creating a business service
 
 To create a business service:
-* Import or reference peasy-js.[BusinessService]()
+* Import or reference peasy-js.BusinessService
 * Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a service.
   - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: ```[{ _getRulesForInsert: function(person, context, done) {} }]```
