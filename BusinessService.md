@@ -416,33 +416,26 @@ For example, let's suppose your ```orderItem``` data exposes a ```status``` fiel
 
 Below is how you might expose a new service command method to expose this functionality:
 
-### Exposing a service command method that returns a ServiceCommand instance
-
-```c#
-public ICommand<OrderItem> SubmitCommand(long orderItemID)
-{
-    var proxy = DataProxy as IOrderItemDataProxy;
-    return new ServiceCommand<OrderItem>
-    (
-        executeMethod: () => proxy.Submit(orderItemID, DateTime.Now),
-        executeAsyncMethod: () => proxy.SubmitAsync(orderItemID, DateTime.Now),
-        getBusinessRulesMethod: () => GetBusinessRulesForSubmit(orderItemID),
-        getBusinessRulesAsyncMethod: () => GetBusinessRulesForSubmitAsync(orderItemID)
-    );
-}
-
-private IEnumerable<IRule> GetBusinessRulesForSubmit(long orderItemID)
-{
-    var orderItem = DataProxy.GetByID(orderItemID);
-    yield return new CanSubmitOrderItemRule(orderItem);
-}
-
-private async Task<IEnumerable<IRule>> GetBusinessRulesForSubmitAsync(long orderItemID)
-{
-    var orderItem = await DataProxy.GetByIDAsync(orderItemID);
-    return new CanSubmitOrderItemRule(orderItem).ToArray();
-}
-
+```javascript
+var OrderItemService = BusinessService
+  .extend()
+  .createCommand({
+    name: 'submitCommand',
+    params: ['id'],
+    functions:
+    {
+      getRules: function(context, done) {
+        this.dataProxy.getById(this.id, function(err, item) {
+          done(new CanSubmitOrderItemRule(item));
+        });
+      },
+      onValidationSuccess: function(context, done) {
+        this.dataProxy.submit(this.id, function(err) {
+          done(null, 'hello');
+        });
+      }
+    }
+  }).service;
 ```
 
 Here we publicly expose a SubmitCommand method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/peasy/peasy-js/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.  
