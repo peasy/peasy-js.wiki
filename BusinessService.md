@@ -17,7 +17,6 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 * [Exposing new command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
 
-
 ### Sample consumption scenario
 
 ```javascript
@@ -437,6 +436,24 @@ var OrderItemService = BusinessService
     }
   }).service;
 ```
+
+Here we invoke [BusinessService.createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand), which will create a command method exposed via the service on our behalf.
+
+An important thing to note is that the ```this``` references are actually a reference to an instance of the business service that creates it, which gives you access to instance members that you might need during command execution, such as data proxies.
+
+Below is how you can consume your command:
+
+```javascript```
+var orderItemService = new OrderItemService(new OrderItemDataProxy());
+var command = orderItemService.submitCommand(123);
+command.execute((err, result) => {
+  // do something here
+});
+```
+
+
+
+
 
 Here we publicly expose a ```submitCommand``` method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/peasy/peasy-js/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.  
 
