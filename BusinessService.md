@@ -13,6 +13,8 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 * [Wiring up multiple rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-multiple-rules)
 * [Wiring up rules that consume data proxy data](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules-that-consume-data-proxy-data)
 * [Providing initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic)
+  * [Providing defaults example](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-defaults-example)
+  * [Whitelisting fields example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
 * [Exposing new command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
