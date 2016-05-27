@@ -5,10 +5,10 @@ BusinessSerice is responsible for exposing [commands] (https://github.com/peasy/
 The commands returned by the methods can be asynchronously consumed in a [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) manner by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/BusinessService#sample-consumption-scenario)
+* [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
 * Public methods
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods-static)
-* [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
 * [Wiring up rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules)
 * [Wiring up multiple rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-multiple-rules)
 * [Wiring up rules that consume data proxy data](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules-that-consume-data-proxy-data)
@@ -31,6 +31,41 @@ command.execute(function(err, result) {
     console.log(result.errors);
   }
 });
+```
+
+### Creating a business service
+
+To create a business service:
+* Import or reference peasy-js.[BusinessService]()
+* Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
+  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a service.
+  - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: ```[{ _getRulesForInsert: function(person, context, done) {} }]```
+
+Here is a sample service implementation:
+
+```javascript
+var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
+```
+
+If classical inheritance is your thing:
+
+###### ES5
+```javascript
+var CustomerService = function(dataProxy) {
+  BusinessService.call(this, dataProxy);
+}
+
+CustomerService.prototype = new BusinessService();
+```
+
+###### ES6
+
+```javascript
+class CustomerService extends BusinessService {
+  constructor(dataProxy) {
+    super(dataProxy);
+  }
+}
 ```
 ### Public methods (Instance)
 
@@ -84,42 +119,6 @@ Creates a command function that is exposed via the supplied business service.  A
   2. **functions** for business and validation rule retrieval
   3. **service** on successful validation of rules.
   4. **params** 
-
-
-### Creating a business service
-
-To create a business service:
-* Import or reference peasy-js.[BusinessService]()
-* Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
-  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a service.
-  - **functions** (optional) - represents an array of object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: ```[{ _getRulesForInsert: function(person, context, done) {} }]```
-
-Here is a sample service implementation:
-
-```javascript
-var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
-```
-
-If classical inheritance is your thing:
-
-###### ES5
-```javascript
-var CustomerService = function(dataProxy) {
-  BusinessService.call(this, dataProxy);
-}
-
-CustomerService.prototype = new BusinessService();
-```
-
-###### ES6
-
-```javascript
-class CustomerService extends BusinessService {
-  constructor(dataProxy) {
-    super(dataProxy);
-  }
-}
-```
 
 ### Wiring up rules
 
