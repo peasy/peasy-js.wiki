@@ -53,7 +53,7 @@ var PersonDataProxy = function() {
 module.exports = PersonDataProxy;
 ```
 
-Then, create a [service class](https://github.com/peasy/peasy-js/wiki/ServiceBase) file (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
+Then, create a [business service](https://github.com/peasy/peasy-js/wiki/BusinessService) file (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
 
 ```javascript
 // personService.js
@@ -114,7 +114,7 @@ var PersonNameRule = require('./personNameRule');
 
 var PersonService = BusinessService.extend({
   functions: [{
-    '__getRulesForInsert': function(person, context, done) {
+    _getRulesForInsert: function(person, context, done) {
       done(new PersonNameRule(person.name));
     }
   }]
@@ -178,7 +178,7 @@ var ValidCityRule = require('./validCityRule');
 
 var PersonService = BusinessService.extend({
   functions: [{
-    '_getRulesForInsert': function(person, context, done) {
+    _getRulesForInsert: function(person, context, done) {
       done([
         new PersonNameRule(person.name),
         new ValidCityRule(person.city)
