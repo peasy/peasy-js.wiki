@@ -130,7 +130,7 @@ For example, we may want to ensure that new customers and existing customers are
 Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule), here's how that looks:
 ```javascript
 var CustomerService = BusinessService.extend({
-  functions: [{
+  functions: {
     _getRulesForInsert: function(person, context, done) {
       done(new ValidCityRule(person.city));
     }
@@ -138,7 +138,7 @@ var CustomerService = BusinessService.extend({
     _getRulesForUpdate: function(person, context, done) {
       done(new ValidCityRule(person.city));
     }
-  }]
+  }
 }).service;
 ```
 
@@ -189,7 +189,7 @@ Here's how that looks:
 
 ```javascript
 var CustomerService = BusinessService.extend({
-  functions: [{
+  functions: {
     _getRulesForInsert: function(person, context, done) {
       done([
         new ValidCityRule(person.city),
@@ -203,7 +203,7 @@ var CustomerService = BusinessService.extend({
         new PersonNameRule(person.name)
       ]);
     }
-  }]
+  }
 }).service;
 ```
 
@@ -262,7 +262,7 @@ Here's how that might look:
 
 ```javascript
 var CustomerService = BusinessService.extend({
-  functions: [{
+  functions: {
     _getRulesForUpdate: function(person, context, done) {
       this.dataProxy.getById(person.id, function(err, person) {
         done([
@@ -271,7 +271,7 @@ var CustomerService = BusinessService.extend({
         ]);
       });
     }
-  }]
+  }
 }).service;
 ```
 If classical inheritance is your thing:
@@ -323,13 +323,13 @@ Below are examples that inject initialization behavior into the [command executi
 ###### Providing defaults example
 ```javascript
 var OrderItemService = BusinessService.extend({
-  functions: [{
+  functions: {
     _onInsertCommandInitialization: function(orderItem, context, done) {
       orderItem.status = STATUS.pending;
       orderItem.createdDate = new Date();
       done();
     }
-  }]
+  }
 }).service;
 ```
 
@@ -338,7 +338,7 @@ In this example we provide an implementation for [```BusinessService._onInsertCo
 ###### Whitelisting fields example
 ```javascript
 var OrderItemService = BusinessService.extend({
-  functions: [{
+  functions: {
     _onUpdateCommandInitialization: function(orderItem, context, done) {
       var allowableFields = ['id', 'quantity'];
       Object.keys(orderItem).forEach(function(field) {
@@ -348,7 +348,7 @@ var OrderItemService = BusinessService.extend({
       });
       done();
     }
-  }]
+  }
 }).service;
 ```
 
@@ -362,7 +362,7 @@ Here is an example that allows you to achieve this behavior:
 
 ```javascript
 var CustomerService = BusinessService.extend({
-  functions: [{
+  functions: {
     _destroy: function(id, context, done) {
       var onComplete = function(err, result) {
         done(err, result);
@@ -371,7 +371,7 @@ var CustomerService = BusinessService.extend({
       console.log("DELETING...");
       this.dataProxy.destroy(id, onComplete);
     }
-  }]
+  }
 }).service;
 ```
 
@@ -449,7 +449,7 @@ An important thing to note is that the ```this``` references are actually a refe
 
 Below is how you can consume your command:
 
-```javascript```
+```javascript
 var orderItemService = new OrderItemService(new OrderItemDataProxy());
 var command = orderItemService.submitCommand(123);
 command.execute((err, result) => {
