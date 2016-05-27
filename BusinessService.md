@@ -431,14 +431,14 @@ var OrderItemService = BusinessService
       },
       onValidationSuccess: function(context, done) {
         this.dataProxy.submit(this.id, function(err) {
-          done(null, 'hello');
+          done();
         });
       }
     }
   }).service;
 ```
 
-Here we publicly expose a SubmitCommand method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/peasy/peasy-js/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.  
+Here we publicly expose a ```submitCommand``` method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/peasy/peasy-js/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.  
 
 In this scenario, we use a particular ```ServiceCommand``` constructor overload that requires pointers to methods that will execute upon synchronous and asynchronous execution of the returned command.  These methods are ```proxy.Submit``` and ```proxy.SubmitAsync```, respectively.
 
