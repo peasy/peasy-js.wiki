@@ -408,7 +408,7 @@ class CustomerService extends BusinessService {
 ```
 ### Exposing new command methods
 
-There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
+There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
 
 There will also be times when you want to disallow updates to certain fields on your data in [updateCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand), however, you still need to provide a way to update the field within a different context.  
 
