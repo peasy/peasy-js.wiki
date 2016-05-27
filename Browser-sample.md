@@ -74,7 +74,7 @@ command.execute(function(err, result) {
 
 Take a moment and run the application to view the output in your browser console.
 
-Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-Rules) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
+Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
 ```javascript
 // personNameRule.js
 
@@ -121,7 +121,7 @@ command.execute(function(err, result) {
 
 Take a moment and run the application to view the output in your browser console.
 
-Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-Rules), just for fun:
+Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules), just for fun:
 ```javascript
 // validCityRule.js
 
