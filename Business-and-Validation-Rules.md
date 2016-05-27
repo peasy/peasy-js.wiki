@@ -94,7 +94,7 @@ var rule = new ValidCityVerificationRule('Neeww Yorck');
 rule.validate(function() {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
-  expect(error.association).toEqual("foo");
+  expect(error.association).toEqual("city");
   expect(error.error).toEqual("The city specified is invalid.");
 });
 
