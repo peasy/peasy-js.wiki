@@ -17,8 +17,8 @@ The commands returned by the methods can be asynchronously consumed in a [thread
   * [Whitelisting fields example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
 * [Exposing new command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions)
-  * [createCommand() example](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-defaults-example)
-  * [returning new command example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
+  * [createCommand() example](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-example)
+  * [Returning new command example](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
 * [Chaining the creation of command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#chaining-the-creation-of-command-functions)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
 
