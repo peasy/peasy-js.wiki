@@ -150,6 +150,16 @@ In the above example, an invocation of BusinessService.```extend``` accepts an o
 
 By specifying params, you can access constructor arguments passed into your business service instance from within your functions.  For example, notice that ```dataProxy``` is specified as a parameter.  Doing this allows access via the instance (```this```), as is displayed via the console.log line outputting ```this.dataProxy```.
 
+Below illustrates consuming the service by instantiating it and supplying it a data proxy:
+
+```javascript
+var personDataProxy = new PersonDataProxy();
+var service = new result.service(personDataProxy);
+
+var command = service.insertCommand({name: "Django Reinhardt"});
+command.execute(function...
+```
+
 Also notice that the result from the invocation of BusinessService.```extend``` returns an object literal containing two functions; ```createCommand()``` and ```service()```, respectively.  
 
 ```createCommand()``` allows you to easily extend your business services and allows you to chain many invocations.  More can be read about that [here]().
@@ -158,13 +168,6 @@ Also notice that the result from the invocation of BusinessService.```extend``` 
 
 Here is how to consume your business service:
 
-```javascript
-var personDataProxy = new PersonDataProxy();
-var service = new result.service(personDataProxy);
-
-var command = service.insertCommand({name: "Django Reinhardt"});
-...
-```
 
 
 #### createCommand(options)
