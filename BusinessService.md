@@ -124,11 +124,10 @@ The command subjects the supplied id to validation and business rules (if any) b
 ### Public methods (static)
 
 #### extend(options)
-Creates a constructor function that extends BusinessService functionality.  Accepts an object literal containing the following members:
+Accepts an object literal containing the members outlined below and returns an object literal containing the service implementation as well as a [createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) function:
   1. **functions** (optional) an object literal containing the function implementations for BusinessBase that you choose to supply functionality for.
   2. **params** (optional) represents the names of the parameters which are expected to be received as arguments to a new instance of the business service (constructor function).
 
-Returns an object literal containing the service implementation as well as a createCommand function.
 
 ```javascript
 var result = BusinessService.extend({
@@ -146,6 +145,27 @@ var result = BusinessService.extend({
 
 console.log(result); // prints -> { createCommand: [Function], service: [Function] }
 ```
+
+In the above example, an invocation of BusinessService.```extend``` accepts an object literal containing ```params``` and ```functions```.  
+
+By specifying params, you can access constructor arguments passed into your business service instance from within your functions.  For example, notice that ```dataProxy``` is specified as a parameter.  Doing this allows access via the instance (```this```), as is displayed via the console.log line outputting ```this.dataProxy```.
+
+Also notice that the result from the invocation of BusinessService.```extend``` returns an object literal containing two functions; ```createCommand()``` and ```service()```, respectively.  
+
+```createCommand()``` allows you to easily extend your business services and allows you to chain many invocations.  More can be read about that [here]().
+
+```service()``` is the actual business service implementation.
+
+Here is how to consume your business service:
+
+```javascript
+var personDataProxy = new PersonDataProxy();
+var service = new result.service(personDataProxy);
+
+var command = service.insertCommand({name: "Django Reinhardt"});
+...
+```
+
 
 #### createCommand(options)
 Creates a command function that is exposed via the supplied business service.  Accepts an object literal containing the following members:
