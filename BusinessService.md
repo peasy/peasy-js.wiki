@@ -122,8 +122,25 @@ The command subjects the supplied id to validation and business rules (if any) b
 
 #### extend
 Creates a constructor function that extends BusinessService functionality.  Accepts an object literal containing the following members:
-  1. **functions** (optional) an object literal containing the function implementations for BusinessBase.
+  1. **functions** (optional) an object literal containing the function implementations for BusinessBase that you choose to override.
   2. **params** (optional) represents the names of the parameters which are expected to be received as arguments a new instance of a business service.
+
+Returns an object literal containing the service implementation as well as a createCommand function.
+
+```javascript
+var OrderItemService = BusinessService.extend({
+  params: ['dataProxy'],
+  functions: {
+    _getRulesForInsert: function(data, context, done) {
+      console.log("PROXY", this.dataProxy);
+      done(new FalseRule());
+    },
+    _getRulesForUpdate: function(data, context, done) {
+      done(new FalseRule());
+    }
+  }
+}).service;
+```
 
 #### createCommand
 Creates a command function that is exposed via the supplied business service.  Accepts an object literal containing the following members:
