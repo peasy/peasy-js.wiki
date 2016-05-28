@@ -39,7 +39,7 @@ command.execute(function(err, result) {
 
 To create a business service:
 * Import or reference peasy-js.BusinessService
-* Create a constructor function by invoking [```BusinessService.extend()```](), and supply the following configuration:
+* Create a constructor function by invoking [```BusinessService.extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions), and supply the following configuration:
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a service.
   - **functions** (optional) - represents an object literals containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: 
 
