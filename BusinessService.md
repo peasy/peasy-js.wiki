@@ -16,7 +16,8 @@ The commands returned by the methods can be asynchronously consumed in a [thread
   * [Providing defaults example](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-defaults-example)
   * [Whitelisting fields example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
-* [Exposing new command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods)
+* [Exposing new command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions)
+* [Chaining the creation of command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#chaining-the-creation-of-command-functions)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
 
 ### Sample consumption scenario
@@ -465,7 +466,7 @@ class CustomerService extends BusinessService {
   }
 }
 ```
-### Exposing new command methods
+### Exposing new command functions
 
 There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
 
@@ -513,7 +514,7 @@ command.execute(function(err, result) {
 });
 ```
 
-### Chaining the creation of command methods
+### Chaining the creation of command functions
 
 ```javascript
 var OrderItemService = BusinessService
