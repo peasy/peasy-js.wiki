@@ -37,7 +37,7 @@ command.execute(function(err, result) {
 
 In the above example, an instance of a customer service is created, supplied with a required [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
-Next, a command responsible for performing an insert against the supplied data proxy in the event of successful [validation rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
+Next, an insert command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [validation rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
 
 Finally, the command is executed and returns a ```result``` in the callback.  It should be noted the callback required by ```execute()``` returns ```err``` and ```result```.  ```err``` represents handled exceptions, whereas ```result``` may contain errors that were produced as a result of validation rule executions.
 
