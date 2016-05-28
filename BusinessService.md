@@ -120,14 +120,17 @@ The command subjects the supplied id to validation and business rules (if any) b
 
 ### Public methods (Static)
 
-#### [extend]()
+#### extend
+Creates a constructor function that extends BusinessService functionality.  Accepts an object literal containing the following members:
+  1. **functions** (optional) an object literal containing the function implementations for BusinessBase.
+  2. **params** (optional) represents the names of the parameters which are expected to be received as arguments a new instance of a business service.
 
-#### [createCommand]()
-Creates a command function that is exposed via the supplied business service.  Accepts the following parameters of the object literal object:
-  1. **name** for custom initialization logic
-  2. **functions** for business and validation rule retrieval
-  3. **service** on successful validation of rules.
-  4. **params** 
+#### createCommand
+Creates a command function that is exposed via the supplied business service.  Accepts an object literal containing the following members:
+  1. **name** (required) specifies the name of the command function that will be exposed from the business service.
+  2. **functions** (optional) an object literal containing the function implementations for [command](https://github.com/peasy/peasy-js/wiki/Command) hooks.
+  3. **service** (required) represents a constructor function that will house the dynamically created command function.
+  4. **params** (optional) represents the names of the parameters which are expected to be received as arguments to the invocation of the dynamically created command.
 
 ### Wiring up rules
 
