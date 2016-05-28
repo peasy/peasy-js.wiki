@@ -17,7 +17,7 @@ The commands returned by the methods can be asynchronously consumed in a [thread
   * [Whitelisting fields example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
 * [Exposing new command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions)
-  * [createCommand example()](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-defaults-example)
+  * [createCommand() example](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-defaults-example)
   * [returning new command example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Chaining the creation of command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#chaining-the-creation-of-command-functions)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
@@ -478,7 +478,7 @@ For example, let's suppose your ```orderItem``` data exposes a ```status``` fiel
 
 Below is how you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) method to expose this functionality:
 
-###### Providing defaults example
+###### createCommand() example
 
 ```javascript
 var OrderItemService = BusinessService
@@ -501,6 +501,8 @@ var OrderItemService = BusinessService
     }
   }).service;
 ```
+
+###### returning new command example
 
 Here we invoke [BusinessService.createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed via the order item service on our behalf.
 
