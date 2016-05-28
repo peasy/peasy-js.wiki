@@ -233,7 +233,7 @@ class CustomerService extends BusinessService {
 
 In the following example, we simply provide implementations for the [```_getRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```_getRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) functions and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
-What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
+What we've essentially done is inject business rules into the [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
 ### Wiring up multiple rules
 
@@ -473,7 +473,7 @@ There will also be times when you want to disallow updates to certain fields on 
 
 For example, let's suppose your ```orderItem``` data exposes a ```status``` field that you don't want updated via ```updateCommand``` for security or special auditing purposes, but you still need to allow order items to progress through states (Pending, Submitted, Shipped, etc.)
 
-Below is how you might expose a new service command method to expose this functionality:
+Below is how you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) method to expose this functionality:
 
 ```javascript
 var OrderItemService = BusinessService
@@ -497,33 +497,65 @@ var OrderItemService = BusinessService
   }).service;
 ```
 
-Here we invoke [BusinessService.createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand), which will create a command method exposed via the service on our behalf.
+Here we invoke [BusinessService.createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed via the order item service on our behalf.
 
-An important thing to note is that the ```this``` references are actually a reference to an instance of the business service that creates it, which gives you access to instance members that you might need during command execution, such as data proxies.
+An important thing to note is that the ```this``` references in the above function declarations are actually a reference to an instance of the business service that creates it, which gives you access to instance members that you might need during command execution, such as data proxies and other instance state.
+
+One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
 Below is how you can consume your command:
 
 ```javascript
 var orderItemService = new OrderItemService(new OrderItemDataProxy());
 var command = orderItemService.submitCommand(123);
-command.execute((err, result) => {
+command.execute(function(err, result) {
   // do something here
 });
 ```
 
+### Chaining the creation of command methods
+
+```javascript
+var OrderItemService = BusinessService
+  .extend()
+  .createCommand({
+    name: 'submitCommand',
+    params: ['id'],
+    functions:
+    {
+      getRules: function(context, done) {
+        this.dataProxy.getById(this.id, function(err, item) {
+          done(new CanSubmitOrderItemRule(item));
+        });
+      },
+      onValidationSuccess: function(context, done) {
+        this.dataProxy.submit(this.id, function(err) {
+          done();
+        });
+      }
+    }
+  })
+  .createCommand({
+    name: 'shipCommand',
+    params: ['id'],
+    functions:
+    {
+      getRules: function(context, done) {
+        this.dataProxy.getById(this.id, function(err, item) {
+          done(new CanShipOrderItemRule(item));
+        });
+      },
+      onValidationSuccess: function(context, done) {
+        this.dataProxy.ship(this.id, function(err) {
+          done();
+        });
+      }
+    }
+  }).service;
+```
 
 
 
-
-Here we publicly expose a ```submitCommand``` method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/peasy/peasy-js/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.  
-
-In this scenario, we use a particular ```ServiceCommand``` constructor overload that requires pointers to methods that will execute upon synchronous and asynchronous execution of the returned command.  These methods are ```proxy.Submit``` and ```proxy.SubmitAsync```, respectively.
-
-For brevity, the proxy.Submit methods have been left out, however you can imagine that the proxy will update the status for the supplied orderItemID in the backing data store. 
-
-One final note is that we have wired up business rule methods for the submit command.  This means that the call to ```proxy.Submit``` and ```proxy.SubmitAsync``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
-
-### Exposing a service command method that returns a custom ICommand implementation
 
 While you can always return a [```ServiceCommand```](https://github.com/peasy/peasy-js/wiki/ServiceCommand) instance your service methods, sometimes you might want a command class that encapsulates the orchestration of objects that are subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/peasy/peasy-js/wiki/command#creating-a-command-derived-from-command) and return it from your new service command method.
 
