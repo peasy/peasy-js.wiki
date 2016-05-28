@@ -128,7 +128,6 @@ Accepts an object literal containing the members outlined below and returns an o
   1. **params** (optional) represents the names of the parameters which are expected to be received as arguments to a new instance of the business service (constructor function).
   2. **functions** (optional) an object literal containing the function implementations for BusinessBase that you choose to supply functionality for.
  
-
 ```javascript
 var result = BusinessService.extend({
   params: ['dataProxy'],
@@ -149,10 +148,10 @@ console.log(result); // prints -> { createCommand: [Function], service: [Functio
 In the above example, an invocation of BusinessService.```extend``` accepts an object literal containing ```params``` and ```functions```. 
 
 Notice that the result from the invocation results in an object literal containing the following functions:
-  1. [createCommand]() - allows you to easily extend your business services by dynamically exposing [custom command](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods) functions on your behalf in a [chainable]() fashion.
+  1. [createCommand()]() - allows you to easily extend your business services by dynamically exposing [custom command](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods) functions on your behalf in a [chainable]() fashion.
   2. service() - the actual business service implementation (constructor function). 
 
-Below illustrates consuming the created service by instantiating it and supplying it with a data proxy.  It should be noted that personDataProxy is supplied as an argument to the instantiation of the PersonService.  Because a param of ```dataProxy``` was specified, it will be accessible from within your function implementations via the instance (```this```):
+Below illustrates consuming the created service by instantiating it and supplying it with the personDataProxy.  Because a param of ```dataProxy``` was specified, the personDataProxy will be accessible from within your function implementations via the dataProxy member of the business service instance (```this.dataProxy```):
 
 ```javascript
 var personDataProxy = new PersonDataProxy();
