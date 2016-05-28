@@ -17,6 +17,8 @@ The commands returned by the methods can be asynchronously consumed in a [thread
   * [Whitelisting fields example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
 * [Exposing new command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions)
+  * [createCommand example()](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-defaults-example)
+  * [returning new command example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Chaining the creation of command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#chaining-the-creation-of-command-functions)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
 
@@ -475,6 +477,8 @@ There will also be times when you want to disallow updates to certain fields on 
 For example, let's suppose your ```orderItem``` data exposes a ```status``` field that you don't want updated via ```updateCommand``` for security or special auditing purposes, but you still need to allow order items to progress through states (Pending, Submitted, Shipped, etc.)
 
 Below is how you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) method to expose this functionality:
+
+###### Providing defaults example
 
 ```javascript
 var OrderItemService = BusinessService
