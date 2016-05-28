@@ -39,7 +39,7 @@ In the above example, an instance of a customer service is created, supplied wit
 
 Next, an insert command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [validation rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
 
-Finally, the command is executed and returns a ```result``` in the callback.  It should be noted the callback required by ```execute()``` returns ```err``` and ```result```.  ```err``` represents handled exceptions, whereas ```result``` may contain errors that were produced as a result of validation rule executions.
+Finally, the command is executed via the ```execute()``` method, which requires a callback function that accepts the ```err``` and ```result``` parameters.  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
 
 ### Creating a business service
 
