@@ -642,7 +642,7 @@ OrderItemService.prototype.submitCommand = function(id) {
   return new SubmitCommand(id, this.dataProxy);
 };
 ```
-In this example, we consume Command.[extend()]() to create a reusable command.
+In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
 
