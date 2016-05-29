@@ -33,7 +33,7 @@ command.execute(function(err, result) {
 
 ### Public functions (static)
 
-#### extend(options)
+#### extend(options [object literal])
 Accepts an object literal containing the members outlined below and returns a command implementation function:
   1. **params** (optional) represents the names of the parameters which are expected to be received as arguments to a new instance of the command (constructor function).
   2. **functions** (optional) an object literal containing the function implementations for Command that you choose to supply functionality for.
