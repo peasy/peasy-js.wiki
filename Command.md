@@ -103,15 +103,6 @@ var SubmitCommand = Command.extend({
 In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
-
-Below is how you can consume your command:
-
-```javascript
-var orderItemService = new OrderItemService(new OrderItemDataProxy());
-var command = orderItemService.submitCommand(123);
-command.execute(function(err, result) {
-  // do something here
-});
 ```
 
 If classical inheritance is your thing:
@@ -226,11 +217,11 @@ OrderItemService.prototype.submitCommand = function(id) {
 
 ### Protected functions
 
-#### onInitialization(done [function])
+#### _onInitialization(done [function])
 
-#### getRules(done [function])
+#### _getRules(done [function])
 
-#### onValidationSuccess(done [function])
+#### _onValidationSuccess(done [function])
 
 ### Command execution pipeline
 
