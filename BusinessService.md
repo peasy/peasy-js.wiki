@@ -501,14 +501,34 @@ var OrderItemService = BusinessService
     }
   }).service;
 ```
-
-###### returning new command example
-
 Here we invoke [BusinessService.createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed via the order item service on our behalf.
 
 An important thing to note is that the ```this``` references in the above function declarations are actually a reference to an instance of the business service that creates it, which gives you access to instance members that you might need during command execution, such as data proxies and other instance state.
 
 One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
+
+###### returning new command example
+
+```javascript
+
+var OrderItemService = BusinessService.extend().service;
+OrderItemService.prototype.submitCommand = function(id) {
+  var self = this;
+  return new Command({
+    getRules: function(context, done) {
+     self.dataProxy.getById(id, function(err, item) {
+       done(new CanSubmitOrderItemRule(item));
+     });
+   },
+   onValidationSuccess: function(context, done) {
+     self.dataProxy.submit(id, function(err) {
+       done(null, 'hello');
+     });
+   }
+  });
+}
+```
+
 
 Below is how you can consume your command:
 
