@@ -1,6 +1,6 @@
 [BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) is the main actor within the  peasy-js framework.  A concrete implementation becomes what is called a _service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/peasy-js/wiki/Command) methods (defined by you).
 
-BusinessSerice is responsible for exposing [commands] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.  
+BusinessService is responsible for exposing [commands] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.  
 
 The commands returned by the methods can be asynchronously consumed in a [thread-safe](https://github.com/peasy/peasy-js/wiki/Thread-Safety) manner by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
 
@@ -19,10 +19,11 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 * [Exposing new command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions)
   * [Solutions that favor convenience](https://github.com/peasy/peasy-js/wiki/BusinessService#solutions-that-favor-convenience)
     * [createCommand() example](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-example)
+    * [createCommand() chaining example(https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-chaining-example)
     * [Returning new command example](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
   * [Solutions that favor reusability](https://github.com/peasy/peasy-js/wiki/BusinessService#solutions-that-favor-reusability)
 * [Chaining the creation of command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#chaining-the-creation-of-command-functions)
-* [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
+* [Execution Context](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
 
 ### Sample consumption scenario
 
