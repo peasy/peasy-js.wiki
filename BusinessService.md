@@ -522,6 +522,62 @@ command.execute(function(err, result) {
   // do something here
 });
 ```
+###### createCommand() chaining example
+
+This example extends the [createCommand() example](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-example) by chaining createCommand() functions. 
+
+```javascript
+var OrderItemService = BusinessService
+  .extend()
+  .createCommand({
+    name: 'submitCommand',
+    params: ['id'],
+    functions:
+    {
+      getRules: function(context, done) {
+        this.dataProxy.getById(this.id, function(err, item) {
+          done(new CanSubmitOrderItemRule(item));
+        });
+      },
+      onValidationSuccess: function(context, done) {
+        this.dataProxy.submit(this.id, function(err) {
+          done();
+        });
+      }
+    }
+  })
+  .createCommand({
+    name: 'shipCommand',
+    params: ['id'],
+    functions:
+    {
+      getRules: function(context, done) {
+        this.dataProxy.getById(this.id, function(err, item) {
+          done(new CanShipOrderItemRule(item));
+        });
+      },
+      onValidationSuccess: function(context, done) {
+        this.dataProxy.ship(this.id, function(err) {
+          done();
+        });
+      }
+    }
+  }).service;
+```
+
+Below is how you can consume your commands:
+
+```javascript
+var orderItemService = new OrderItemService(new OrderItemDataProxy());
+var command = orderItemService.submitCommand(123);
+command.execute(function(err, result) {
+  // do something here
+});
+command = orderItemService.shipCommand(123);
+command.execute(function(err, result) {
+  // do something here
+});
+```
 
 ###### Returning new command example
 
@@ -563,6 +619,8 @@ command.execute(function(err, result) {
 
 #### Solutions that favor reusability
 
+The following example illustrates creating a reusable command that can be defined elsewhere and easily consumed by multiple business services:
+
 ```javascript
 var SubmitCommand = Command.extend({
   params: ['id', 'dataProxy'],
@@ -585,9 +643,19 @@ OrderItemService.prototype.submitCommand = function(id) {
   return new SubmitCommand(id, this.dataProxy);
 };
 ```
-In this example, we consume Command.[extend()]() to create a reusable command that can be defined elsewhere and be easily consumed by multiple business services.
+In this example, we consume Command.[extend()]() to create a reusable command.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
+
+Below is how you can consume your command:
+
+```javascript
+var orderItemService = new OrderItemService(new OrderItemDataProxy());
+var command = orderItemService.submitCommand(123);
+command.execute(function(err, result) {
+  // do something here
+});
+```
 
 If classical inheritance is your thing:
 
@@ -646,67 +714,9 @@ OrderItemService.prototype.submitCommand = function(id) {
 };
 ```
 
-### Chaining the creation of command functions
+### Execution Context
 
-```javascript
-var OrderItemService = BusinessService
-  .extend()
-  .createCommand({
-    name: 'submitCommand',
-    params: ['id'],
-    functions:
-    {
-      getRules: function(context, done) {
-        this.dataProxy.getById(this.id, function(err, item) {
-          done(new CanSubmitOrderItemRule(item));
-        });
-      },
-      onValidationSuccess: function(context, done) {
-        this.dataProxy.submit(this.id, function(err) {
-          done();
-        });
-      }
-    }
-  })
-  .createCommand({
-    name: 'shipCommand',
-    params: ['id'],
-    functions:
-    {
-      getRules: function(context, done) {
-        this.dataProxy.getById(this.id, function(err, item) {
-          done(new CanShipOrderItemRule(item));
-        });
-      },
-      onValidationSuccess: function(context, done) {
-        this.dataProxy.ship(this.id, function(err) {
-          done();
-        });
-      }
-    }
-  }).service;
-```
-
-
-
-
-While you can always return a [```ServiceCommand```](https://github.com/peasy/peasy-js/wiki/ServiceCommand) instance your service methods, sometimes you might want a command class that encapsulates the orchestration of objects that are subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/peasy/peasy-js/wiki/command#creating-a-command-derived-from-command) and return it from your new service command method.
-
-Here’s an example:
-
-```c#
-public ICommand<OrderItem> ShipCommand(long orderItemID)
-{
-    var proxy = DataProxy as IOrderItemDataProxy;
-    return new ShipOrderItemCommand(orderItemID, proxy, _inventoryService, _transactionContext);
-}
-```
-
-In this example, we are simply returning ```ShipOrderItemCommand``` from the method.  A full implementation for this command can be found [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs), but it should be understood that ```ShipOrderItemCommand``` implements ```ICommand<OrderItem>```.
-
-### ExecutionContext
-
-Often times you will need to obtain data that [rules](https://github.com/peasy/peasy-js/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) via [BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService), and can carry with it data to be shared between functions throughout the command execution workflow.
+Often times you will need to obtain data that [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  The execution context is passed through the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) and can carry data with it to be shared between functions throughout the command execution workflow.
 
 Here's what this might look like in an OrderItemService:
 
