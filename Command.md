@@ -7,14 +7,29 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-static)
+* Protected functions
+  * _onInitialization
+  * _getRules
+  * _onValidationSuccess   
 * [Command execution pipeline](https://github.com/Peasy/Peasy.NET/wiki/command#command-execution-pipeline)
 * [Creating a command derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
 
 ### Public functions (instance)
 
-#### execute(done)
+#### execute(done [function])
 
-Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic), [validation and business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution, and command logic ([data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) invocations, workflow logic, etc.).
+Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic), [validation and business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution, and command logic ([data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) invocations, workflow logic, etc.).  Accepts a callback function that supplies an [ExecutionResult]().
+
+```javascript
+var command = new SubmitCommand(123);
+command.execute(function(err, result) {
+  if (result.success) {
+    console.log(result.value);
+  } else {
+    console.log(result.errors);
+  }
+});
+```
 
 ### Public functions (static)
 
@@ -24,39 +39,43 @@ Accepts an object literal containing the members outlined below and returns a co
   2. **functions** (optional) an object literal containing the function implementations for Command that you choose to supply functionality for.
  
 ```javascript
-var result = BusinessService.extend({
-  params: ['dataProxy'],
+var SubmitCommand = Command.extend({
+  params: ['id', 'dataProxy'],
   functions: {
-    _getRulesForInsert: function(data, context, done) {
-      console.log("DATA PROXY", this.dataProxy);
-      done(new SomeRuleForInsertValidation(data));
-    },
-    _getRulesForInsert: function(data, context, done) {
-      done(new SomeRuleForUpdateValidation(data, this.dataProxy));
-    }
+    getRules: function(context, done) {
+     this.dataProxy.getById(this.id, function(err, item) {
+       done(new CanSubmitOrderItemRule(item));
+     });
+   },
+   onValidationSuccess: function(context, done) {
+     this.dataProxy.submit(this.id, function(err) {
+       done();
+     });
+   }
   }
 });
-
-console.log(result); // prints -> { createCommand: [Function], service: [Function] }
 ```
+In this example, we consume Command.[extend()]() to create a reusable command.
 
-In the above example, an invocation of BusinessService.```extend``` accepts an object literal containing ```params``` and ```functions```. 
+It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
 
-Notice that the result from the invocation results in an object literal containing the following functions:
-  1. [createCommand()]() - allows you to easily extend your business services by dynamically exposing [custom command](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-methods) functions on your behalf in a [chainable]() fashion.
-  2. service() - the actual business service implementation (constructor function). 
-
-Below illustrates consuming the created service by instantiating it and supplying it with the personDataProxy.  Because a param of ```dataProxy``` was specified, the personDataProxy will be accessible from within your function implementations via the dataProxy member of the business service instance (```this.dataProxy```):
+Below is how you can consume your command:
 
 ```javascript
-var personDataProxy = new PersonDataProxy();
-var PersonService = result.service;
-var personService = new PersonService(personDataProxy);
-
-var command = personService.insertCommand({name: "Django Reinhardt"});
-command.execute(function...
+var command = new SubmitCommand(123);
+command.execute(function(err, result) {
+  // do something here
+});
 ```
 
+If you'd like to expose your command from a business service, here's how that might look:
+
+```javascript
+var OrderItemService = BusinessService.extend().service;
+OrderItemService.prototype.submitCommand = function(id) {
+  return new SubmitCommand(id, this.dataProxy);
+};
+```
 
 ### Command execution pipeline
 
@@ -150,34 +169,3 @@ Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](
 While this example is a bit _busy_, hopefully it provides a better picture of when you'd want to create your own custom command over using the more convenient [ServiceCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand).
 
 As stated previously, Command has a very specific orchestration workflow with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that provides more granular orchestration steps.  In this case, you can create a custom command that implements [Peasy.Core.ICommand](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ICommand.cs) directly.
-
-
-* [Execution Context](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
-
-### Execution Context
-
-Often times you will need to obtain data that [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  The execution context is passed through the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) and can carry data with it to be shared between functions throughout the command execution workflow.
-
-Here's what this might look like in an OrderItemService:
-
-```c#
-protected override IEnumerable<IRule> GetBusinessRulesForUpdate(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    var item = base.DataProxy.GetByID(entity.ID);
-    context.CurrentEntity = item;
-    yield return new ValidOrderItemStatusForUpdateRule(item);
-}
-
-protected override OrderItem Update(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    var current = context.CurrentEntity;
-    entity.RevertNonEditableValues(current);
-    return base.DataProxy.Update(entity);
-}
-```
-
-In this example, we have overridden [```BusinessService.GetBusinessRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) to subject a rule to our [synchronous command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline).  We can see that the rule requires the current state of the requested order item.  We also have overridden  [```BusinessService.Update```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L455) (invoked by [```BusinessService.UpdateCommand```](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand) to supply additional functionality that occurs on update).  
-
-There are two things to notice here.  First we retrieve an order item from our data proxy and assign to [```ExecutionContext.CurrentEntity```] (https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ExecutionContext.cs#L7) in our overridden ```GetBusinessRulesForUpdate``` method.  In addition, we retrieve the order item from the execution context in our overridden ```BusinessService.Update``` method.  In this example, the execution context allowed us to minimize our hits to the data store by sharing state between methods in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-
-In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/ExecutionContext.cs#L8) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
