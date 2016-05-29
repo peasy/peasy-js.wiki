@@ -507,7 +507,7 @@ var OrderItemService = BusinessService
 ```
 Here we invoke [BusinessService.createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed via the order item service on our behalf.
 
-An important thing to note is that the ```this``` references in the above function declarations are actually a reference to an instance of the business service that creates it, which gives you access to instance members of the hosting business service that you might need during command execution, such as data proxies and other instance state.
+An important thing to note is that the ```this``` references in the above function declarations are actually a reference to an instance of the business service that creates it, which gives you access to instance members that you might need during command execution, such as data proxies and other instance state.
 
 One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
@@ -550,8 +550,8 @@ Notice that within the submitCommand method, we capture a self reference that ca
 One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
 It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
-
 Below is how you can consume your command:
+
 
 ```javascript
 var orderItemService = new OrderItemService(new OrderItemDataProxy());
@@ -562,38 +562,6 @@ command.execute(function(err, result) {
 ```
 
 #### Solutions that favor reusability
-
-```javascript
-var SubmitCommand = Command.extend({
-  params: ['id', 'dataProxy'],
-  functions: {
-    getRules: function(context, done) {
-     this.dataProxy.getById(this.id, function(err, item) {
-       done(new CanSubmitOrderItemRule(item));
-     });
-   },
-   onValidationSuccess: function(context, done) {
-     this.dataProxy.submit(this.id, function(err) {
-       done();
-     });
-   }
-  }
-});
-
-var OrderItemService = BusinessService.extend().service;
-OrderItemService.prototype.submitCommand = function(id) {
-  return new SubmitCommand(id, this.dataProxy);
-};
-```
-In this example, we consume Command.[extend()]() to create a reusable command that can be defined elsewhere and be easily consumed by multiple business services.
-
-It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
-
-If classical inheritance is your thing:
-
-###### ES5
-
-
 
 ### Chaining the creation of command functions
 
