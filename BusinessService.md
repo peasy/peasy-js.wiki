@@ -478,7 +478,7 @@ For example, let's suppose your ```orderItem``` data exposes a ```status``` fiel
 
 Below is how you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) function to expose this functionality from a business service:
 
-##### Solutions that favor convenience
+#### Solutions that favor convenience
 
 ###### createCommand() example
 
@@ -559,7 +559,7 @@ command.execute(function(err, result) {
 });
 ```
 
-###### Solutions that favor reusability
+#### Solutions that favor reusability
 
 ### Chaining the creation of command functions
 
