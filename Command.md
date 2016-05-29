@@ -6,8 +6,8 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
 
 * Sample consumption scenario
 * Creating a command
-       * [Consuming the Command constructor](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
-       * [Creating a command derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
+       * [Via Command constructor](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
+       * [Derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-static)
@@ -99,11 +99,6 @@ var SubmitCommand = Command.extend({
    }
   }
 });
-
-var OrderItemService = BusinessService.extend().service;
-OrderItemService.prototype.submitCommand = function(id) {
-  return new SubmitCommand(id, this.dataProxy);
-};
 ```
 In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.
 
@@ -140,11 +135,6 @@ SubmitCommand.prototype.onValidationSuccess = function(context, done) {
     done();
   });
 };
-
-var OrderItemService = BusinessService.extend().service;
-OrderItemService.prototype.submitCommand = function(id) {
-  return new SubmitCommand(id, this.dataProxy);
-};
 ```
 
 ###### ES6
@@ -169,11 +159,6 @@ class SubmitCommand extends Command {
     });
   };
 }
-
-var OrderItemService = BusinessService.extend().service;
-OrderItemService.prototype.submitCommand = function(id) {
-  return new SubmitCommand(id, this.dataProxy);
-};
 ```
 
 ### Public functions (instance)
@@ -238,6 +223,14 @@ OrderItemService.prototype.submitCommand = function(id) {
   return new SubmitCommand(id, this.dataProxy);
 };
 ```
+
+### Protected functions
+
+#### onInitialization(done [function])
+
+#### getRules(done [function])
+
+#### onValidationSuccess(done [function])
 
 ### Command execution pipeline
 
