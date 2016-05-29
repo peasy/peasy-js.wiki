@@ -4,6 +4,10 @@ Command implementations can be consumed directly or exposed via [command functio
 
 A command is executed asynchronously and accepts a callback that supplies an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
+* Sample consumption scenario
+* Creating a command
+       * [Consuming the Command constructor](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
+       * [Creating a command derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-static)
@@ -12,7 +16,165 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
   * _getRules
   * _onValidationSuccess   
 * [Command execution pipeline](https://github.com/Peasy/Peasy.NET/wiki/command#command-execution-pipeline)
-* [Creating a command derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
+
+* [Using Command as a convenience method]()
+* [ExecutionContext]()
+
+### Sample consumption scenario
+```javascript
+var customer = { name:  "Frank Zappa" };
+var dataProxy = new CustomerDataProxy();
+var command = new InsertCustomerCommand(customer, dataProxy);
+
+command.execute(function(err, result) {
+  if (result.success) {
+    customer = result.value;
+  } else {
+    console.log(result.errors);
+  }
+});
+```
+In the above example, an instance of an insert customer command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [validation rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
+
+Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executedone-function) function, which requires a callback function that accepts the ```err``` and ```result``` parameters.  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
+
+### Creating a command
+
+#### Consuming the Command constructor
+
+```javascript
+var self = this;
+return new Command({
+  onInitialization: function(context, done) {
+    // Do something here
+  },
+  getRules: function(context, done) {
+    self.dataProxy.getById(id, function(err, item) {
+      done(new CanSubmitOrderItemRule(item));
+    });
+  },
+  onValidationSuccess: function(context, done) {
+    self.dataProxy.submit(id, function(err) {
+      done();
+    });
+  }
+});
+
+```
+In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the convenient [Command]() constructor, in which we specify a couple of function implementations for (getRules and onValidationSuccess).
+
+Notice that within the submitCommand method, we capture a self reference that can later be consumed by the returned command, as the command methods require access to the business service's data proxy.
+
+One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
+
+It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
+
+Below is how you can consume your command:
+
+```javascript
+var orderItemService = new OrderItemService(new OrderItemDataProxy());
+var command = orderItemService.submitCommand(123);
+command.execute(function(err, result) {
+  // do something here
+});
+```
+
+#### Creating a command derived from Command
+
+The following example illustrates creating a reusable command that can be defined elsewhere and easily consumed by multiple business services:
+
+```javascript
+var SubmitCommand = Command.extend({
+  params: ['id', 'dataProxy'],
+  functions: {
+    getRules: function(context, done) {
+     this.dataProxy.getById(this.id, function(err, item) {
+       done(new CanSubmitOrderItemRule(item));
+     });
+   },
+   onValidationSuccess: function(context, done) {
+     this.dataProxy.submit(this.id, function(err) {
+       done();
+     });
+   }
+  }
+});
+
+var OrderItemService = BusinessService.extend().service;
+OrderItemService.prototype.submitCommand = function(id) {
+  return new SubmitCommand(id, this.dataProxy);
+};
+```
+In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.
+
+It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
+
+Below is how you can consume your command:
+
+```javascript
+var orderItemService = new OrderItemService(new OrderItemDataProxy());
+var command = orderItemService.submitCommand(123);
+command.execute(function(err, result) {
+  // do something here
+});
+```
+
+If classical inheritance is your thing:
+
+###### ES5
+
+```javascript
+var SubmitCommand = function(id, dataProxy) {
+  this.id = id;
+  this.dataProxy = dataProxy;
+}
+
+SubmitCommand.prototype = new Command();
+SubmitCommand.prototype.getRules = function(context, done) {
+  this.dataProxy.getById(this.id, function(err, item) {
+    done(new CanSubmitOrderItemRule(item));
+  });
+};
+SubmitCommand.prototype.onValidationSuccess = function(context, done) {
+  this.dataProxy.submit(this.id, function(err) {
+    done();
+  });
+};
+
+var OrderItemService = BusinessService.extend().service;
+OrderItemService.prototype.submitCommand = function(id) {
+  return new SubmitCommand(id, this.dataProxy);
+};
+```
+
+###### ES6
+
+```javascript
+class SubmitCommand extends Command {
+  constructor(id, dataProxy) {
+    super();
+    this.id = id;
+    this.dataProxy = dataProxy;
+  }
+
+  getRules(context, done) {
+    this.dataProxy.getById(this.id, function(err, item) {
+      done(new CanSubmitOrderItemRule(item));
+    });
+  };
+
+  onValidationSuccess(context, done) {
+    this.dataProxy.submit(this.id, function(err) {
+      done();
+    });
+  };
+}
+
+var OrderItemService = BusinessService.extend().service;
+OrderItemService.prototype.submitCommand = function(id) {
+  return new SubmitCommand(id, this.dataProxy);
+};
+```
 
 ### Public functions (instance)
 
@@ -55,7 +217,7 @@ var SubmitCommand = Command.extend({
   }
 });
 ```
-In this example, we consume Command.[extend()]() to create a reusable command.
+In this example, we consume Command.```extend()``` to create a reusable command.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
 
@@ -81,7 +243,7 @@ OrderItemService.prototype.submitCommand = function(id) {
 
 During command execution, initialization logic, validation and business rules, and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.) is executed in a specific order (or sometimes not at all).  Through protected members of [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), and [overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic).  
 
-This execution can occur synchronously or asynchronously.  Viewing the sequences for the [synchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-synchronous-pipeline) and [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize all of this.
+This execution can occur synchronously or asynchronously.  Viewing the sequences for the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize all of this.
 
 ### Creating a command derived from Command
 
