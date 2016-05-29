@@ -169,3 +169,31 @@ Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](
 While this example is a bit _busy_, hopefully it provides a better picture of when you'd want to create your own custom command over using the more convenient [ServiceCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand).
 
 As stated previously, Command has a very specific orchestration workflow with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that provides more granular orchestration steps.  In this case, you can create a custom command that implements [Peasy.Core.ICommand](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ICommand.cs) directly.
+
+### ExecutionContext
+
+Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline) via [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), and can carry with it data to be shared between functions throughout the command execution workflow.
+
+Here's what this might look like in an OrderItemService:
+
+```c#
+protected override IEnumerable<IRule> GetBusinessRulesForUpdate(OrderItem entity, ExecutionContext<OrderItem> context)
+{
+    var item = base.DataProxy.GetByID(entity.ID);
+    context.CurrentEntity = item;
+    yield return new ValidOrderItemStatusForUpdateRule(item);
+}
+
+protected override OrderItem Update(OrderItem entity, ExecutionContext<OrderItem> context)
+{
+    var current = context.CurrentEntity;
+    entity.RevertNonEditableValues(current);
+    return base.DataProxy.Update(entity);
+}
+```
+
+In this example, we have overridden [```ServiceBase.GetBusinessRulesForUpdate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L171) to subject a rule to our [synchronous command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-synchronous-pipeline).  We can see that the rule requires the current state of the requested order item.  We also have overridden  [```ServiceBase.Update```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L455) (invoked by [```ServiceBase.UpdateCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#updatecommand) to supply additional functionality that occurs on update).  
+
+There are two things to notice here.  First we retrieve an order item from our data proxy and assign to [```ExecutionContext.CurrentEntity```] (https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L7) in our overridden ```GetBusinessRulesForUpdate``` method.  In addition, we retrieve the order item from the execution context in our overridden ```ServiceBase.Update``` method.  In this example, the execution context allowed us to minimize our hits to the data store by sharing state between methods in the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
+
+In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L8) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
