@@ -617,6 +617,34 @@ OrderItemService.prototype.submitCommand = function(id) {
 };
 ```
 
+###### ES6
+
+```javascript
+class SubmitCommand extends Command {
+  constructor(id, dataProxy) {
+    super();
+    this.id = id;
+    this.dataProxy = dataProxy;
+  }
+
+  getRules(context, done) {
+    this.dataProxy.getById(this.id, function(err, item) {
+      done(new CanSubmitOrderItemRule(item));
+    });
+  };
+
+  onValidationSuccess(context, done) {
+    this.dataProxy.submit(this.id, function(err) {
+      done();
+    });
+  };
+}
+
+var OrderItemService = BusinessService.extend().service;
+OrderItemService.prototype.submitCommand = function(id) {
+  return new SubmitCommand(id, this.dataProxy);
+};
+```
 
 ### Chaining the creation of command functions
 
