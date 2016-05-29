@@ -17,8 +17,8 @@ The commands returned by the methods can be asynchronously consumed in a [thread
   * [Whitelisting fields example](https://github.com/peasy/peasy-js/wiki/BusinessService#whitelisting-fields-example)
 * [Overriding default command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#overriding-default-command-logic)
 * [Exposing new command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions)
-  * [createCommand() example](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-example)
-  * [Returning new command example](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
+  * [Solutions that favor convenience](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-example)
+  * [Solutions that favor reusability](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
 * [Chaining the creation of command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#chaining-the-creation-of-command-functions)
 * [ExecutionContext](https://github.com/peasy/peasy-js/wiki/BusinessService#executioncontext)
 
@@ -476,7 +476,9 @@ There will also be times when you want to disallow updates to certain fields on 
 
 For example, let's suppose your ```orderItem``` data exposes a ```status``` field that you don't want updated via ```updateCommand``` for security or special auditing purposes, but you still need to allow order items to progress through states (Pending, Submitted, Shipped, etc.)
 
-Below are a few ways you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) function to expose this functionality from a business service:
+Below is how you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) function to expose this functionality from a business service:
+
+##### Solutions that favor convenience
 
 ###### createCommand() example
 
@@ -507,10 +509,21 @@ An important thing to note is that the ```this``` references in the above functi
 
 One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
-###### returning new command example
+It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
+
+Below is how you can consume your command:
 
 ```javascript
+var orderItemService = new OrderItemService(new OrderItemDataProxy());
+var command = orderItemService.submitCommand(123);
+command.execute(function(err, result) {
+  // do something here
+});
+```
 
+###### Returning new command example
+
+```javascript
 var OrderItemService = BusinessService.extend().service;
 OrderItemService.prototype.submitCommand = function(id) {
   var self = this;
@@ -522,15 +535,21 @@ OrderItemService.prototype.submitCommand = function(id) {
    },
    onValidationSuccess: function(context, done) {
      self.dataProxy.submit(id, function(err) {
-       done(null, 'hello');
+       done();
      });
    }
   });
 }
 ```
+In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the convenient [Command]() constructor, in which we specify a couple of function implementations for (getRules and onValidationSuccess).
 
+Notice that within the submitCommand method, we capture a self reference that can later be consumed by the returned command, as the command methods require access to the business service's data proxy.
 
+One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
+
+It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
 Below is how you can consume your command:
+
 
 ```javascript
 var orderItemService = new OrderItemService(new OrderItemDataProxy());
@@ -539,6 +558,8 @@ command.execute(function(err, result) {
   // do something here
 });
 ```
+
+###### Solutions that favor reusability
 
 ### Chaining the creation of command functions
 
