@@ -550,6 +550,7 @@ Notice that within the submitCommand method, we capture a self reference that ca
 One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
 It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
+
 Below is how you can consume your command:
 
 ```javascript
@@ -584,10 +585,15 @@ OrderItemService.prototype.submitCommand = function(id) {
   return new SubmitCommand(id, this.dataProxy);
 };
 ```
-
 In this example, we consume Command.[extend()]() to create a reusable command that can be defined elsewhere and be easily consumed by multiple business services.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
+
+If classical inheritance is your thing:
+
+###### ES5
+
+
 
 ### Chaining the creation of command functions
 
