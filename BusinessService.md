@@ -22,7 +22,6 @@ The commands returned by the methods can be asynchronously consumed in a [thread
     * [createCommand() chaining example](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-chaining-example)
     * [Returning new command example](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
   * [Solutions that favor reusability](https://github.com/peasy/peasy-js/wiki/BusinessService#solutions-that-favor-reusability)
-* [Chaining the creation of command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#chaining-the-creation-of-command-functions)
 
 ### Sample consumption scenario
 
