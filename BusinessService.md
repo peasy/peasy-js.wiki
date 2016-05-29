@@ -6,9 +6,9 @@ The commands returned by the methods can be asynchronously consumed in a [thread
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/BusinessService#sample-consumption-scenario)
 * [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
-* Public methods
-  * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods-instance)
-  * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods-static)
+* Public functions
+  * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
+  * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-static)
 * [Wiring up rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules)
 * [Wiring up multiple rules](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-multiple-rules)
 * [Wiring up rules that consume data proxy data](https://github.com/peasy/peasy-js/wiki/BusinessService#wiring-up-rules-that-consume-data-proxy-data)
@@ -88,7 +88,7 @@ class CustomerService extends BusinessService {
   }
 }
 ```
-### Public methods (instance)
+### Public functions (instance)
 
 #### [getByIdCommand(id)](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L345)
 Accepts the id of the entity that you want to query and returns a constructed command.  The returned command from ```getByIdCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
@@ -130,7 +130,7 @@ Accepts the id of the entity that you want to delete from the data store and ret
 
 The command subjects the supplied id to validation and business rules (if any) before marshaling the call to the injected data proxy's [destroy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#destroyid-callback) function.
 
-### Public methods (static)
+### Public functions (static)
 
 #### extend(options)
 Accepts an object literal containing the members outlined below and returns an object literal containing the service implementation as well as a [createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) function:
@@ -470,13 +470,13 @@ class CustomerService extends BusinessService {
 ```
 ### Exposing new command functions
 
-There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
+There will be cases when you want to create new command function in addition to the [default command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
 
 There will also be times when you want to disallow updates to certain fields on your data in [updateCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand), however, you still need to provide a way to update the field within a different context.  
 
 For example, let's suppose your ```orderItem``` data exposes a ```status``` field that you don't want updated via ```updateCommand``` for security or special auditing purposes, but you still need to allow order items to progress through states (Pending, Submitted, Shipped, etc.)
 
-Below is how you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) method to expose this functionality:
+Below are a few ways you might expose a new service [command](https://github.com/peasy/peasy-js/wiki/Command) function to expose this functionality from a business service:
 
 ###### createCommand() example
 
