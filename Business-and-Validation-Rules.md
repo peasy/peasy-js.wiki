@@ -24,7 +24,7 @@ To create a business rule:
   - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a rule.
   - **onValidate** (required) - represents the function that will be invoked by the rules engine. 
-    - Invoke [```__invalidate()```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
+    - Invoke [```_invalidate()```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
     - Invoke the supplied ```done()``` method (required).
 
 Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
@@ -38,7 +38,7 @@ var ValidCityVerificationRule = Rule.extend({
   onValidate: function(done) {
     var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
     if (validCities.indexOf(this.city) === -1) {
-      this.__invalidate("The city specified is invalid.");
+      this._invalidate("The city specified is invalid.");
     }
     done();
   }
@@ -56,10 +56,10 @@ var ValidCityVerificationRule = function(city) {
 };
 
 ValidCityVerificationRule.prototype = new Rule();
-ValidCityVerificationRule.prototype.__onValidate = function(done) {
+ValidCityVerificationRule.prototype._onValidate = function(done) {
   var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
   if (validCities.indexOf(this.city) === -1) {
-    this.__invalidate("The city specified is invalid.");
+    this._invalidate("The city specified is invalid.");
   }
   done();
 };
@@ -75,10 +75,10 @@ class ValidCityVerificationRule extends Rule {
     this.city = city;
   }
   
-  __onValidate(done) {
+  _onValidate(done) {
     var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
     if (validCities.indexOf(this.city) === -1) {
-      this.__invalidate("The city specified is invalid.");
+      this._invalidate("The city specified is invalid.");
     }
     done(); 
   }
@@ -123,7 +123,7 @@ var CanDeleteOrderItemRule = Rule.extend({
     var self = this;
     this.orderItemDataProxy.getById(this.itemId, function(err, result) {
       if (result.status === 'Shipped') {
-        self.__invalidate("This item has been shipped and cannot be deleted");
+        self._invalidate("This item has been shipped and cannot be deleted");
       }
       done();
     });
