@@ -6,7 +6,7 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
 
 * Sample consumption scenario
 * Creating a command
-       * [Via Command constructor](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
+       * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
        * [Derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
@@ -40,48 +40,31 @@ Finally, the command is executed via the [```execute()```](https://github.com/pe
 
 ### Creating a command
 
-#### Consuming the Command constructor
+#### Via the Command constructor
 
 ```javascript
-var self = this;
-return new Command({
+var command = new Command({
   onInitialization: function(context, done) {
-    // Do something here
+    context.initialized = new Date();
+    done();
   },
   getRules: function(context, done) {
-    self.dataProxy.getById(id, function(err, item) {
+    dataProxy.getById(id, function(err, item) {
       done(new CanSubmitOrderItemRule(item));
     });
   },
   onValidationSuccess: function(context, done) {
-    self.dataProxy.submit(id, function(err) {
+    dataProxy.submit(id, function(err) {
       done();
     });
   }
 });
-
 ```
-In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the convenient [Command]() constructor, in which we specify a couple of function implementations for (getRules and onValidationSuccess).
+In this example, we take advantage of the convenient [Command]() constructor, in which we specify function implementations for [onInitialization](), [getRules](), and [onValidationSuccess](), respectively.
 
-Notice that within the submitCommand method, we capture a self reference that can later be consumed by the returned command, as the command methods require access to the business service's data proxy.
-
-One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
-
-It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
-
-Below is how you can consume your command:
-
-```javascript
-var orderItemService = new OrderItemService(new OrderItemDataProxy());
-var command = orderItemService.submitCommand(123);
-command.execute(function(err, result) {
-  // do something here
-});
-```
+Note that we have wired up a business rule method for the command.  This means that the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
 #### Creating a command derived from Command
-
-The following example illustrates creating a reusable command that can be defined elsewhere and easily consumed by multiple business services:
 
 ```javascript
 var SubmitCommand = Command.extend({
