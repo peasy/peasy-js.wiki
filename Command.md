@@ -16,8 +16,6 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
   * _getRules
   * _onValidationSuccess   
 * [Command execution pipeline](https://github.com/Peasy/Peasy.NET/wiki/command#command-execution-pipeline)
-
-* [Using Command as a convenience method]()
 * [ExecutionContext]()
 
 ### Sample consumption scenario
@@ -98,12 +96,12 @@ var SubmitCommand = function(id, dataProxy) {
 }
 
 SubmitCommand.prototype = new Command();
-SubmitCommand.prototype.getRules = function(context, done) {
+SubmitCommand.prototype._getRules = function(context, done) {
   this.dataProxy.getById(this.id, function(err, item) {
     done(new CanSubmitOrderItemRule(item));
   });
 };
-SubmitCommand.prototype.onValidationSuccess = function(context, done) {
+SubmitCommand.prototype._onValidationSuccess = function(context, done) {
   this.dataProxy.submit(this.id, function(err) {
     done();
   });
@@ -120,13 +118,13 @@ class SubmitCommand extends Command {
     this.dataProxy = dataProxy;
   }
 
-  getRules(context, done) {
+  _getRules(context, done) {
     this.dataProxy.getById(this.id, function(err, item) {
       done(new CanSubmitOrderItemRule(item));
     });
   };
 
-  onValidationSuccess(context, done) {
+  _onValidationSuccess(context, done) {
     this.dataProxy.submit(this.id, function(err) {
       done();
     });
