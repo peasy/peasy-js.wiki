@@ -92,14 +92,17 @@ Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-a
 
 var Rule = require('peasy-js').Rule;
 
-var PersonNameRule = Rule.extend({
+var PersonNameRule = peasy.Rule.extend({
   association: "name",
   params: ['name'],
-  onValidate: function(done) {
-    if (this.name === "Fred Jones") {
-      this._invalidate("Name cannot be Fred Jones");
+  functions: {
+    _onValidate: function(done) {
+      if (this.name === "Fred Jones") {
+        this._invalidate("Name cannot be Fred Jones");
+      }
+      done();
+     }
     }
-    done();
   }
 });
 
@@ -140,7 +143,7 @@ command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors); // prints the errors as a result of the failed PersonNameRule
+    console.log(result.errors[0]); // prints {association: "name", error: "Name cannot be Fred Jones"}
   }
 });
 
@@ -154,14 +157,16 @@ Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-and
 
 var Rule = require('peasy-js').Rule;
 
-var ValidCityRule = Rule.extend({
+var ValidCityRule = peasy.Rule.extend({
   association: "city",
   params: ['city'],
-  onValidate: function(done) {
-    if (this.city === "Nowhere") {
-      this._invalidate("Nowhere is not a city");
+  functions: {
+    _onValidate: function(done) {
+      if (this.city === "Nowhere") {
+        this._invalidate("Nowhere is not a city");
+      }
+      done();
     }
-    done();
   }
 });
 
@@ -206,7 +211,8 @@ command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors); // prints the errors as a result of the failed PersonNameRule and ValidCityRule rules
+    console.log(result.errors[0]); // prints {association: "name", error: "Name cannot be Fred Jones"}
+    console.log(result.errors[1]); // prints {association: "city", error: "Nowhere is not a city"}
   }
 });
 
