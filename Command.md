@@ -8,6 +8,7 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
 * Creating a command
   * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
   * [Derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
+* [Testing a command]()
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-static)
@@ -37,6 +38,21 @@ In the above example, an instance of an insert customer command is created that 
 Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executedone-function) function, which requires a callback function that accepts the ```err``` and ```result``` parameters.  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
 
 ### Creating a command
+
+To create a command:
+* Import or reference peasy-js.[Command]()
+* Create a constructor function by invoking [```Command.extend()```](), and supply the following configuration:
+  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a command.
+  - **functions** - an object literal containing the functions below
+    - **_onInitialization** (optional) - represents the function that will be invoked before rule evaluations
+    - **_getRules** (optional) - represents the function that returns rule(s) for rule evaluations
+    - **_onValidationSuccess** (optional) - represents the function that will be invoked upon successful execution of rules
+    
+Here is a sample command implementation.  The submit command .. simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
+
+There are two common ways to create commands and are described below:
+
+##### SubmitCommand
 
 #### Via the Command constructor
 
@@ -131,6 +147,8 @@ class SubmitCommand extends Command {
   };
 }
 ```
+
+### Testing a command
 
 ### Public functions (instance)
 
