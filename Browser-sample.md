@@ -81,11 +81,14 @@ Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-a
 var PersonNameRule = peasy.Rule.extend({
   association: "name",
   params: ['name'],
-  onValidate: function(done) {
-    if (this.name === "Fred Jones") {
-      this._invalidate("Name cannot be Fred Jones");
+  functions: {
+    _onValidate: function(done) {
+      if (this.name === "Fred Jones") {
+        this._invalidate("Name cannot be Fred Jones");
+      }
+      done();
+     }
     }
-    done();
   }
 });
 ``` 
@@ -128,11 +131,13 @@ Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-and
 var ValidCityRule = peasy.Rule.extend({
   association: "city",
   params: ['city'],
-  onValidate: function(done) {
-    if (this.city === "Nowhere") {
-      this._invalidate("Nowhere is not a city");
+  functions: {
+    onValidate: function(done) {
+      if (this.city === "Nowhere") {
+        this._invalidate("Nowhere is not a city");
+      }
+      done();
     }
-    done();
   }
 });
 ```
