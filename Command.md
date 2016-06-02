@@ -68,16 +68,16 @@ Note that we have wired up a business rule method for the command.  This means t
 var SubmitCommand = Command.extend({
   params: ['id', 'dataProxy'],
   functions: {
-    getRules: function(context, done) {
-     this.dataProxy.getById(this.id, function(err, item) {
-       done(new CanSubmitOrderItemRule(item));
-     });
-   },
-   onValidationSuccess: function(context, done) {
-     this.dataProxy.submit(this.id, function(err) {
-       done();
-     });
-   }
+    _getRules: function(context, done) {
+      this.dataProxy.getById(this.id, function(err, item) {
+        done(new CanSubmitOrderItemRule(item));
+      });
+    },
+    _onValidationSuccess: function(context, done) {
+      this.dataProxy.submit(this.id, function(err) {
+        done();
+      });
+    }
   }
 });
 ```
