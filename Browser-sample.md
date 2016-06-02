@@ -77,7 +77,6 @@ Take a moment and run the application to view the output in your browser console
 Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
 ```javascript
 // personNameRule.js
-
 var PersonNameRule = peasy.Rule.extend({
   association: "name",
   params: ['name'],
@@ -87,7 +86,6 @@ var PersonNameRule = peasy.Rule.extend({
         this._invalidate("Name cannot be Fred Jones");
       }
       done();
-     }
     }
   }
 });
@@ -117,7 +115,7 @@ command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors); // prints the errors as a result of the failed PersonNameRule
+    console.log(result.errors[0]); // prints {association: "name", error: "Name cannot be Fred Jones"}
   }
 });
 ```
@@ -132,7 +130,7 @@ var ValidCityRule = peasy.Rule.extend({
   association: "city",
   params: ['city'],
   functions: {
-    onValidate: function(done) {
+    _onValidate: function(done) {
       if (this.city === "Nowhere") {
         this._invalidate("Nowhere is not a city");
       }
@@ -170,7 +168,8 @@ command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors); // prints the errors as a result of the failed PersonNameRule and ValidCityRule rules
+    console.log(result.errors[0]); // prints {association: "name", error: "Name cannot be Fred Jones"}
+    console.log(result.errors[1]); // prints {association: "city", error: "Nowhere is not a city"}
   }
 });
 
