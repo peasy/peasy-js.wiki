@@ -35,12 +35,14 @@ Here is a sample rule implementation.  The ValidCityVerificationRule simply chec
 var ValidCityVerificationRule = Rule.extend({
   association: "city",
   params: ['city'],
-  _onValidate: function(done) {
-    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-    if (validCities.indexOf(this.city) === -1) {
-      this._invalidate("The city specified is invalid.");
+  functions: {
+    _onValidate: function(done) {
+      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+      if (validCities.indexOf(this.city) === -1) {
+        this._invalidate("The city specified is invalid.");
+      }
+      done();
     }
-    done();
   }
 });
 ```
@@ -119,14 +121,16 @@ var Rule = require('peasy-js').Rule;
 
 var CanDeleteOrderItemRule = Rule.extend({
   params: ['itemId', 'orderItemDataProxy'],
-  _onValidate: function(done) {
-    var self = this;
-    this.orderItemDataProxy.getById(this.itemId, function(err, result) {
-      if (result.status === 'Shipped') {
-        self._invalidate("This item has been shipped and cannot be deleted");
-      }
-      done();
-    });
+  functions: {
+    _onValidate: function(done) {
+      var self = this;
+      this.orderItemDataProxy.getById(this.itemId, function(err, result) {
+        if (result.status === 'Shipped') {
+          self._invalidate("This item has been shipped and cannot be deleted");
+        }
+        done();
+      });
+    }
   }
 });
 
