@@ -4,10 +4,10 @@ Command implementations can be consumed directly or exposed via [command functio
 
 A command is executed asynchronously and accepts a callback that supplies an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
-* Sample consumption scenario
-* Creating a command
-  * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/BusinessService#returning-new-command-example)
-  * [Derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
+* [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
+* [Creating a command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command)
+  * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/Command#via-the-command-constructor)
+  * [Derived from Command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
 * [Testing a command]()
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
