@@ -6,9 +6,9 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
 * [Creating a command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command)
-* [Consuming a command](https://github.com/peasy/peasy-js/wiki/Command#consuming-a-command)
   * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/Command#via-the-command-constructor)
   * [Derived from Command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
+* [Consuming a command](https://github.com/peasy/peasy-js/wiki/Command#consuming-a-command)
 * [Testing a command](https://github.com/peasy/peasy-js/wiki/Command#testing-a-command)
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/Command#public-functions-instance)
@@ -75,7 +75,7 @@ In this example, we take advantage of the Command ```constructor```, in which we
 
 Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
-You can view how to consume the command [here]().
+You can view how to consume the SubmitCommand [here](https://github.com/peasy/peasy-js/wiki/Command#consuming-a-command).
 
 #### Creating a command derived from Command
 
@@ -111,7 +111,6 @@ In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js
 It should be noted that the ```this``` reference within the function implementations refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array (ex. ```id```, ```dataProxy```).
 
 Also note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
-
 
 If classical inheritance is your thing:
 
@@ -160,7 +159,9 @@ class SubmitCommand extends Command {
 }
 ```
 
-##### Consuming the SubmitCommand
+You can view how to consume the SubmitCommand [here](https://github.com/peasy/peasy-js/wiki/Command#consuming-a-command).
+
+##### Consuming a command
 
 ```javascript
 var itemId = 5;
@@ -176,7 +177,7 @@ command.execute(function(err, result) {
 }
 ```
 
-In this example, we instantiate the SubmitCommand, supplying it with an id and [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).
+In this example, we instantiate the SubmitCommand, supplying it with an id and [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  We then execute it, and consume the returned result.
 
 
 ### Testing a command
@@ -222,7 +223,9 @@ Here is how you might test the [SubmitCommand](https://github.com/peasy/peasy-js
   });
 ```
 
-The above code tests how to make the command execution pass and fail by manipulating the configured [rule]().  Notice that we simply stubbed the ```_onValidate()``` function of the CanSubmitOrderItemRule in each test to manipulate the execution flow.
+The above code tests how to make the command execution pass and fail by manipulating the configured [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).  
+
+Notice that we simply stubbed the ```_onValidate()``` function of the ```CanSubmitOrderItemRule``` in each test to manipulate the execution flow.
 
 ### Public functions (instance)
 
