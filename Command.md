@@ -53,7 +53,7 @@ To create a command:
     - **onValidationSuccess** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.
 
 ```javascript
-var SubmitCommand = new Command({
+var submitCommand = new Command({
   onInitialization: function(context, done) {
     // do something
     done();
@@ -78,13 +78,13 @@ Note that we have wired up a business rule method for the command.  As a result,
 
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
-* Create a constructor function by invoking [```Command.extend()```](), and supply the following configuration:
+* Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal), and supply the following configuration:
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a command.
   - **functions** - an object literal containing the functions below
-    - **_onInitialization** (optional) - represents the function that will be invoked before rule evaluations
-    - **_getRules** (optional) - represents the function that returns rule(s) for rule evaluations
-    - **_onValidationSuccess** (optional) - represents the function that will be invoked upon successful execution of rules
-    - 
+    - **_onInitialization** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked before rule evaluations.
+    - **_getRules** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.
+    - **_onValidationSuccess** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.
+   
 ```javascript
 var SubmitCommand = Command.extend({
   params: ['id', 'dataProxy'],
@@ -103,6 +103,8 @@ var SubmitCommand = Command.extend({
 });
 ```
 In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
+
+Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
 
