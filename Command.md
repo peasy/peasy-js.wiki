@@ -49,7 +49,7 @@ Creating a command via the Command constructor is a simple way to [expose comman
 
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
-* Create an instance of a command by invoking the Command constructor and supply an object literal containing the following functions:
+* Create an instance of a command by invoking the Command constructor and supply an object  containing the following functions:
     - **onInitialization** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked before rule evaluations.  This function allows you to initialize your data with required fields, timestamps, etc.  You can also inject cross cutting concerns such as logging and instrumentation here as well.
     - **getRules** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.  This function allows you to supply a single or multiple [rules]() either via an array of rules or [rule chaining](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-business-rules).
     - **onValidationSuccess** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.  This function allows you to perform workflow logic, [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) communications, or any other business logic that you have to perform as a functional unit of work.
@@ -82,9 +82,9 @@ You can view how to consume the SubmitCommand [here](https://github.com/peasy/pe
 
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
-* Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal), and supply an object literal containing the following configuration:
+* Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object), and supply an object containing the following configuration:
   - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a command.
-  - **functions** (optional) - an object literal containing the functions below
+  - **functions** (optional) - an object  containing the functions below
     - **_onInitialization** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked before rule evaluations.
     - **_getRules** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.
     - **_onValidationSuccess** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.
@@ -107,7 +107,7 @@ var SubmitCommand = Command.extend({
 });
 ```
 
-In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
+In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
 
 It should be noted that the ```this``` reference within the function implementations refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array (ex. ```id```, ```dataProxy```).
 
@@ -237,38 +237,19 @@ Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js
 
 ### Public functions (static)
 
-#### extend(options [object literal])
-Accepts an object literal containing the members outlined below and returns a command implementation function:
-  1. **params** (optional) represents the names of the parameters which are expected to be received as arguments to a new instance of the command (constructor function).
-  2. **functions** (optional) an object literal containing the function implementations for Command that you choose to supply functionality for.
+#### extend(options [object])
+Accepts an object  containing the members outlined below and returns a command implementation function:
+- **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a command.
+  - **functions** (optional) - an object  containing the functions below
+    - **_onInitialization** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked before rule evaluations.
+    - **_getRules** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.
+    - **_onValidationSuccess** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.
 
 You can view how to use Command.extend() [here](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
 
-### Protected functions
-
-#### _onInitialization(done [function])
-
-
-To obtain a hook to this function by:
-  1. Supplying a function implementation for ```onInitialization``` in the functions if using the [Command constructor]().
-	  2. Supplying a function implementation for ```_onInitialization``` in the functions if using [Command.extend()]().
-	  3. Overriding the existing function
-
-You can obtain a hook to this function by 
-
-You can also 
-
-#### _getRules(done [function])
-
-Returns rule(s) for rule evaluations, which must be successful before an invocation to _onValidationSuccess occurs.
-
-#### _onValidationSuccess(done [function])
-
-Invoked after all configured [rules] have been successfully executed.
-
 ### Command execution pipeline
 
-During command execution, initialization logic, validation and business rules, and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.) is executed in a specific order (or sometimes not at all).  
+During command execution, initialization logic, [validation and business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules), and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.) is executed in a specific order (or sometimes not at all).  
 
 Through protected members of [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), and [overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic).  
 
