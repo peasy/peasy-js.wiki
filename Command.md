@@ -16,7 +16,7 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
   * _onInitialization
   * _getRules
   * _onValidationSuccess   
-* [Command execution pipeline](https://github.com/Peasy/Peasy.NET/wiki/command#command-execution-pipeline)
+* [Command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline)
 * [ExecutionContext]()
 
 ### Sample consumption scenario
@@ -35,7 +35,7 @@ command.execute(function(err, result) {
 ```
 In the above example, an instance of an insert customer command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [validation rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
 
-Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executedone-function) function, which requires a callback function that accepts the ```err``` and ```result``` parameters.  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
+Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executedone-function) function, which requires a callback function that accepts the ```err``` and ```result``` parameters.  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
 
 ### Creating a command
 
@@ -48,8 +48,6 @@ To create a command:
     - **_getRules** (optional) - represents the function that returns rule(s) for rule evaluations
     - **_onValidationSuccess** (optional) - represents the function that will be invoked upon successful execution of rules
     
-Here is a sample command implementation.  The submit command .. simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
-
 There are two common ways to create commands and are described below:
 
 ##### SubmitCommand
@@ -57,9 +55,9 @@ There are two common ways to create commands and are described below:
 #### Via the Command constructor
 
 ```javascript
-var command = new Command({
+var SubmitCommand = new Command({
   onInitialization: function(context, done) {
-    context.initialized = new Date();
+    // do something
     done();
   },
   getRules: function(context, done) {
@@ -74,7 +72,7 @@ var command = new Command({
   }
 });
 ```
-In this example, we take advantage of the convenient [Command]() constructor, in which we specify function implementations for [onInitialization](), [getRules](), and [onValidationSuccess](), respectively.
+In this example, we take advantage of the [Command]() constructor, in which we provide function implementations for [onInitialization](), [getRules](), and [onValidationSuccess](), respectively.  It should be noted that providing function implementations for each of these functions is optional.
 
 Note that we have wired up a business rule method for the command.  This means that the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
@@ -97,7 +95,7 @@ var SubmitCommand = Command.extend({
   }
 });
 ```
-In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if they aren't in your comfort zone.
+In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
 
@@ -191,7 +189,7 @@ Here is how you might test the [SubmitCommand](https://github.com/peasy/peasy-js
   });
 ```
 
-The above code tests how to make the command execution pass and fail by manipulating the configured [rule]().  Notice that we simply stubbed the ```_onValidate()``` function for the CanSubmitOrderItemRule in each test to manipulate the execution flow.
+The above code tests how to make the command execution pass and fail by manipulating the configured [rule]().  Notice that we simply stubbed the ```_onValidate()``` function of the CanSubmitOrderItemRule in each test to manipulate the execution flow.
 
 ### Public functions (instance)
 
@@ -259,20 +257,36 @@ OrderItemService.prototype.submitCommand = function(id) {
 ### Protected functions
 
 #### _onInitialization(done [function])
+Invoked before rule evaluations.  This function allows you to initialize your data with required fields, timestamps, etc.  You can also inject cross cutting concerns such as logging and instrumentation here as well.
+
+To obtain a hook to this function by:
+  1. Supplying a function implementation for ```onInitialization``` in the functions if using the [Command constructor]().
+	  2. Supplying a function implementation for ```_onInitialization``` in the functions if using [Command.extend()]().
+	  3. Overriding the existing function
+
+You can obtain a hook to this function by 
+
+You can also 
 
 #### _getRules(done [function])
 
+Returns rule(s) for rule evaluations, which must be successful before an invocation to _onValidationSuccess occurs.
+
 #### _onValidationSuccess(done [function])
+
+Invoked after all configured [rules] have been successfully executed.
 
 ### Command execution pipeline
 
-During command execution, initialization logic, validation and business rules, and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.) is executed in a specific order (or sometimes not at all).  Through protected members of [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), and [overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic).  
+During command execution, initialization logic, validation and business rules, and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.) is executed in a specific order (or sometimes not at all).  
 
-This execution can occur synchronously or asynchronously.  Viewing the sequences for the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize all of this.
+Through protected members of [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), and [overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic).  
+
+Viewing the sequence for the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize this.
 
 ### ExecutionContext
 
-Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline) via [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), and can carry with it data to be shared between functions throughout the command execution workflow.
+Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) via [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), and can carry with it data to be shared between functions throughout the command execution workflow.
 
 Here's what this might look like in an OrderItemService:
 
