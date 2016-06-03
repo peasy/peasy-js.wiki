@@ -8,7 +8,7 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
 * [Creating a command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command)
   * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/Command#via-the-command-constructor)
   * [Derived from Command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
-* [Testing a command]()
+* [Testing a command](https://github.com/peasy/peasy-js/wiki/Command#testing-a-command)
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-static)
@@ -150,13 +150,11 @@ class SubmitCommand extends Command {
 
 ### Testing a command
 
-Here is how you might test the [SubmitCommand]() using [Jasmine]():
+Here is how you might test the [SubmitCommand](https://github.com/peasy/peasy-js/wiki/Command#submitcommand) using [Jasmine](https://jasmine.github.io/):
 
 ```javascript
   describe("SubmitCommand", function() {
-
     var orderItem = { id: 1, itemId: 1234, quantity: 4 };
-
     var dataProxy = {
       getById: function(id, done) {
         done(null, orderItem);
@@ -167,7 +165,6 @@ Here is how you might test the [SubmitCommand]() using [Jasmine]():
     }
 
     it("submits the order item when the configured rule evaluates to true", function() {
-
       CanSubmitOrderItemRule.prototype._onValidate = function(done) {
         done();
       };
@@ -177,11 +174,9 @@ Here is how you might test the [SubmitCommand]() using [Jasmine]():
       command.execute((err, result) => {
         expect(result.success).toEqual(true);
       });
-
     });
 
     it("does not submit the order item when the configured rule evaluates to false", function() {
-
       CanSubmitOrderItemRule.prototype._onValidate = function(done) {
         this._invalidate('cannot submit order item');
         done();
@@ -192,7 +187,6 @@ Here is how you might test the [SubmitCommand]() using [Jasmine]():
       command.execute((err, result) => {
         expect(result.success).toEqual(false);
       });
-
     });
   });
 ```
