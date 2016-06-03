@@ -150,6 +150,55 @@ class SubmitCommand extends Command {
 
 ### Testing a command
 
+Here is how you might test the [SubmitCommand]() using [Jasmine]():
+
+```javascript
+  describe("SubmitCommand", function() {
+
+    var orderItem = { id: 1, itemId: 1234, quantity: 4 };
+
+    var dataProxy = {
+      getById: function(id, done) {
+        done(null, orderItem);
+      },
+      submit: function(id, done) {
+        done();
+      }
+    }
+
+    it("submits the order item when the configured rule evaluates to true", function() {
+
+      CanSubmitOrderItemRule.prototype._onValidate = function(done) {
+        done();
+      };
+
+      var command = new SubmitCommand(1, dataProxy);
+
+      command.execute((err, result) => {
+        expect(result.success).toEqual(true);
+      });
+
+    });
+
+    it("does not submit the order item when the configured rule evaluates to false", function() {
+
+      CanSubmitOrderItemRule.prototype._onValidate = function(done) {
+        this._invalidate('cannot submit order item');
+        done();
+      };
+
+      var command = new SubmitCommand(1, dataProxy);
+
+      command.execute((err, result) => {
+        expect(result.success).toEqual(false);
+      });
+
+    });
+  });
+```
+
+The above code tests how to make the command execution pass and fail by manipulating the configured [rule]().  Notice that we simply stubbed the ```_onValidate()``` function for the CanSubmitOrderItemRule in each test to manipulate the execution flow.
+
 ### Public functions (instance)
 
 #### execute(done [function])
