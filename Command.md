@@ -37,7 +37,7 @@ Finally, the command is executed via the [```execute()```](https://github.com/pe
 
 ### Creating a command
   
-Below are two common ways to create commands:
+Below are common ways to create commands:
 
 ##### SubmitCommand
 
@@ -78,7 +78,7 @@ Note that we have wired up a business rule method for the command.  As a result,
 
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
-* Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal), and supply the following configuration:
+* Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal), and supply an object literal containing the following configuration:
   - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a command.
   - **functions** - an object literal containing the functions below
     - **_onInitialization** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked before rule evaluations.
