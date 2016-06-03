@@ -6,6 +6,7 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
 * [Creating a command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command)
+* [Consuming a command](https://github.com/peasy/peasy-js/wiki/Command#consuming-a-command)
   * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/Command#via-the-command-constructor)
   * [Derived from Command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
 * [Testing a command](https://github.com/peasy/peasy-js/wiki/Command#testing-a-command)
@@ -74,13 +75,15 @@ In this example, we take advantage of the Command ```constructor```, in which we
 
 Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
+You can view how to consume the command [here]().
+
 #### Creating a command derived from Command
 
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
 * Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal), and supply an object literal containing the following configuration:
-  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a command.
-  - **functions** - an object literal containing the functions below
+  - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a command.
+  - **functions** (optional) - an object literal containing the functions below
     - **_onInitialization** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked before rule evaluations.
     - **_getRules** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.
     - **_onValidationSuccess** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.
@@ -102,11 +105,13 @@ var SubmitCommand = Command.extend({
   }
 });
 ```
+
 In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
 
-Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
+It should be noted that the ```this``` reference within the function implementations refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array (ex. ```id```, ```dataProxy```).
 
-It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
+Also note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
+
 
 If classical inheritance is your thing:
 
@@ -154,6 +159,25 @@ class SubmitCommand extends Command {
   };
 }
 ```
+
+##### Consuming the SubmitCommand
+
+```javascript
+var itemId = 5;
+var dataProxy = new OrderItemDatabaseProxy();
+var command = new SubmitCommand(itemId, dataProxy);
+
+command.execute(function(err, result) {
+  if (result.success) {
+    console.log(result.value);
+  } else {
+    console.log(result.errors);
+  }
+}
+```
+
+In this example, we instantiate the SubmitCommand, supplying it with an id and [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).
+
 
 ### Testing a command
 
