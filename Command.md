@@ -2,7 +2,7 @@
 
 Command implementations can be consumed directly or exposed via [command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) of your [business service](https://github.com/peasy/peasy-js/wiki/BusinessService) implementations.  
 
-A command is executed asynchronously and accepts a callback that supplies an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
+A command is executed asynchronously and accepts a callback that supplies an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/ExecutionResult).  The ExecutionResult contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
 * [Creating a command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command)
@@ -10,14 +10,10 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
   * [Derived from Command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
 * [Testing a command](https://github.com/peasy/peasy-js/wiki/Command#testing-a-command)
 * Public functions
-  * [Instance](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance)
-  * [Static](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-static)
-* Protected functions
-  * _onInitialization
-  * _getRules
-  * _onValidationSuccess   
+  * [Instance](https://github.com/peasy/peasy-js/wiki/Command#public-functions-instance)
+  * [Static](https://github.com/peasy/peasy-js/wiki/Command#public-functions-static)
 * [Command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline)
-* [ExecutionContext]()
+* [ExecutionContext](https://github.com/peasy/peasy-js/wiki/Command#executioncontext)
 
 ### Sample consumption scenario
 ```javascript
@@ -35,24 +31,26 @@ command.execute(function(err, result) {
 ```
 In the above example, an instance of an insert customer command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [validation rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
 
-Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executedone-function) function, which requires a callback function that accepts the ```err``` and ```result``` parameters.  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
+Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executedone-function) function, which requires a callback function that accepts the ```err``` and ```result``` parameters. 
+
+ ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
 
 ### Creating a command
-
-To create a command:
-* Import or reference peasy-js.[Command]()
-* Create a constructor function by invoking [```Command.extend()```](), and supply the following configuration:
-  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a command.
-  - **functions** - an object literal containing the functions below
-    - **_onInitialization** (optional) - represents the function that will be invoked before rule evaluations
-    - **_getRules** (optional) - represents the function that returns rule(s) for rule evaluations
-    - **_onValidationSuccess** (optional) - represents the function that will be invoked upon successful execution of rules
-    
-There are two common ways to create commands and are described below:
+  
+Below are two common ways to create commands:
 
 ##### SubmitCommand
 
 #### Via the Command constructor
+
+Creating a command via the Command constructor is a simple way to [expose command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) from your business services.  Creating a command in this fashion typically favors convenience over reusability.
+
+To create a command:
+* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
+* Create an instance of a command by invoking the Command constructor and supply an object literal containing the following functions:
+    - **onInitialization** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked before rule evaluations.
+    - **getRules** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.
+    - **onValidationSuccess** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.
 
 ```javascript
 var SubmitCommand = new Command({
@@ -72,12 +70,21 @@ var SubmitCommand = new Command({
   }
 });
 ```
-In this example, we take advantage of the [Command]() constructor, in which we provide function implementations for [onInitialization](), [getRules](), and [onValidationSuccess](), respectively.  It should be noted that providing function implementations for each of these functions is optional.
+In this example, we take advantage of the Command ```constructor```, in which we provide function implementations for ```onInitialization```, ```getRules```, and ```onValidationSuccess```, respectively.  It should be noted that providing function implementations for each of these functions is optional.
 
-Note that we have wired up a business rule method for the command.  This means that the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
+Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
 #### Creating a command derived from Command
 
+To create a command:
+* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
+* Create a constructor function by invoking [```Command.extend()```](), and supply the following configuration:
+  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a command.
+  - **functions** - an object literal containing the functions below
+    - **_onInitialization** (optional) - represents the function that will be invoked before rule evaluations
+    - **_getRules** (optional) - represents the function that returns rule(s) for rule evaluations
+    - **_onValidationSuccess** (optional) - represents the function that will be invoked upon successful execution of rules
+    - 
 ```javascript
 var SubmitCommand = Command.extend({
   params: ['id', 'dataProxy'],
