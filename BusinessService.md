@@ -48,7 +48,7 @@ Finally, the command is executed via the Command.[```execute()```](https://githu
 ### Creating a business service
 
 To create a business service:
-* Import or reference peasy-js.BusinessService
+* Import or reference peasy-js.[BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js).
 * Create a constructor function by invoking BusinessService[.```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions), and supply an object containing the following configuration:
   - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a service.
   - **functions** (optional) - represents an object containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: 
