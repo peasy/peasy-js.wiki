@@ -10,7 +10,6 @@ With regards to state-based testing, you can easily create an in-memory [data pr
 
 * [Testing Rules](https://github.com/peasy/peasy-js/wiki/Testing#testing-rules)
 * [Testing Commands](https://github.com/peasy/peasy-js/wiki/Testing#testing-commands)
-* [Testing Business Services](https://github.com/peasy/peasy-js/wiki/Testing#testing-business-services)
 
 ### Testing Rules
 
@@ -118,5 +117,3 @@ And testing it out...
 The above code tests how to make the command execution pass and fail by manipulating the configured [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).  
 
 Notice that we simply stubbed the ```_onValidate()``` function of the ```CanSubmitOrderItemRule``` in each test to manipulate the execution flow.
-
-### Testing business services
