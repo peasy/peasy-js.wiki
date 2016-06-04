@@ -44,7 +44,7 @@ describe("CanSubmitOrderItemRule", function() {
     var rule = new CanSubmitOrderItemRule({ id: 0 });
     rule.validate(function() {
       expect(rule.valid).toBe(false);
-      expect(rule.errors[0].error).toEqual("invalid id!");
+      expect(rule.errors[0].message).toEqual("invalid id!");
     });
   });
 });
