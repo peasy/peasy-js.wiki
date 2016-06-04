@@ -83,7 +83,7 @@ You can view how to consume the SubmitCommand [here](https://github.com/peasy/pe
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
 * Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object) and supply an object containing the following configuration:
-  - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a command.
+  - **params** (optional) - represents an array of strings representing the arguments expected to be passed to the constructor of a command.
   - **functions** (optional) - an object  containing the functions below
     - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
@@ -239,7 +239,7 @@ Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js
 
 #### extend(callback)
 Accepts an object  containing the members outlined below and returns a command implementation function:
-- **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a command.
+- **params** (optional) - represents an array of strings representing the arguments expected to be passed to the constructor of a command.
 - **functions** (optional) - an object  containing the functions below
   - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
   - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
