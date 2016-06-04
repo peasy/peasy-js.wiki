@@ -286,8 +286,8 @@ var UpdateCustomerCommand = Command.extend({
     },
     _onValidationSuccess: function(context, done) {
       var customer = context.currentCustomer;
-      this.dataProxy.update(customer, function(err, customer) {
-        done(null, customer);
+      this.dataProxy.update(customer, function(err, updatedCustomer) {
+        done(null, updatedCustomer);
       });
     }
   }
