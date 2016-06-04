@@ -47,6 +47,8 @@ Creating a data proxy is simple.  Create an object with the [functions](https://
 
 Below is an example of an in-memory data proxy implementation.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
+###### In-memory data proxy sample
+
 ```javascript
 var customerDataProxy = function() {
 
