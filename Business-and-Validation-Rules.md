@@ -178,10 +178,10 @@ Let's look at another example and introduce another rule that's really expensive
 ```javascript
 function getRulesForInsert(data, context, done) {
   done(new SomeRule(data)
-              .ifValidThenValidate([
-                new ExpensiveRule(data, this.someDataProxy),
-                new TerriblyExpensiveRule(data, this.anotherDataProxy, this.yetAnotherDataProxy)
-              ])
+             .ifValidThenValidate([
+               new ExpensiveRule(data, this.someDataProxy),
+               new TerriblyExpensiveRule(data, this.anotherDataProxy, this.yetAnotherDataProxy)
+             ])
       );
 }
 ```
@@ -192,8 +192,8 @@ Here's how that would look:
 ```javascript
 function getRulesForInsert(data, context, done) {
   done(new someRule(data)
-              .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)
-                                         .ifValidThenValidate(new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy))));
+             .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)
+                                        .ifValidThenValidate(new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy))));
 }
 ```
 or alternatively ...
