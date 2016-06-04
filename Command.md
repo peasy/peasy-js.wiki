@@ -14,7 +14,7 @@ A command is executed asynchronously and accepts a callback that supplies an [Ex
   * [Instance](https://github.com/peasy/peasy-js/wiki/Command#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/Command#public-functions-static)
 * [Command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline)
-* [ExecutionContext](https://github.com/peasy/peasy-js/wiki/Command#executioncontext)
+* [Execution Context](https://github.com/peasy/peasy-js/wiki/Command#execution-context)
 * [Exposing commands from a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions)
 
 ### Sample consumption scenario
