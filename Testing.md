@@ -6,7 +6,7 @@ This document provides guidance and examples of how to test your concrete implem
 
 There is much debate around which stylistic unit tests are best, and essentially boils down to state-based vs. behavior-based unit tests.  There are pros and cons to each approach and these will not be covered in this documentation. 
 
-With regards to state-based testing, you can easily create an in-memory [data proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#creating-a-data-proxy) for use in your unit tests.
+With regards to state-based testing, you can easily create an in-memory [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#in-memory-data-proxy-sample) for use in your unit tests.
 
 * [Testing Rules](https://github.com/peasy/peasy-js/wiki/Testing#testing-rules)
 * [Testing Commands](https://github.com/peasy/peasy-js/wiki/Testing#testing-commands)
