@@ -22,7 +22,7 @@ To create a business rule:
 * Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js)
 * Create a constructor function by invoking Rule.```extend()```, and supply an object with the following configuration:
   - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
-  - **params** (optional) - represents an array of strings of the named arguments expected to be passed to the constructor of a rule.
+  - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
   - **functions** - an object literal containing the functions below
     - **_onValidate** (required) - represents the function that will be invoked by the rules engine. 
       - Invoke [```_invalidate()```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
