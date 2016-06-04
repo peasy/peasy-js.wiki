@@ -115,7 +115,7 @@ command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors[0]); // prints {association: "name", error: "Name cannot be Fred Jones"}
+    console.log(result.errors[0]); // prints {association: "name", message: "Name cannot be Fred Jones"}
   }
 });
 ```
@@ -168,8 +168,8 @@ command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors[0]); // prints {association: "name", error: "Name cannot be Fred Jones"}
-    console.log(result.errors[1]); // prints {association: "city", error: "Nowhere is not a city"}
+    console.log(result.errors[0]); // prints {association: "name", message: "Name cannot be Fred Jones"}
+    console.log(result.errors[1]); // prints {association: "city", message: "Nowhere is not a city"}
   }
 });
 
