@@ -8,6 +8,10 @@ There is much debate around which stylistic unit tests are best, and essentially
 
 With regards to state-based testing, you can easily create an in-memory [data proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#creating-a-data-proxy) for use in your unit tests.
 
+* [Testing Rules](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
+* [Testing Commands](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
+* [Testing Business Services](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
+
 ### Testing Rules
 
 Given the following business rule ...
@@ -48,7 +52,7 @@ describe("CanSubmitOrderItemRule", function() {
 
 ```
 
-### Testing a command
+### Testing commands
 
 Given the following command...
 
@@ -114,3 +118,4 @@ The above code tests how to make the command execution pass and fail by manipula
 
 Notice that we simply stubbed the ```_onValidate()``` function of the ```CanSubmitOrderItemRule``` in each test to manipulate the execution flow.
 
+### Testing business services
