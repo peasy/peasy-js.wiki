@@ -1,0 +1,3 @@
+[ExecutionResult](https://github.com/peasy/peasy-js/blob/master/src/executionResult.js) is an actor within the peasy-js framework that serves as the result of [command](https://github.com/peasy/peasy-js/wiki/Command) execution.   Upon completion of command execution, an instance of ExecutionResult is returned, which contains a _success_ status, an errors list, and object state (optionally).  
+
+Based on the successful validation of rules, the success status of execution result will be ```true```, potentially containing object state from the result of the command operation.  When the validation of rules fail, the success status of execution result will be ```false```, and the errors list will be populated.
