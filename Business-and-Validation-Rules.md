@@ -234,4 +234,4 @@ function getRulesForInsert(data, context, done) {
     this.logger.logSuccess("Your success details");
   }));
 }
-````
+```
