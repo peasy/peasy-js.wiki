@@ -48,7 +48,7 @@ Below are common ways to create commands:
 Creating a command via the Command constructor is a simple way to [expose command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) from your business services.  Creating a command in this fashion typically favors convenience over reusability.
 
 To create a command:
-* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
+* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js).
 * Create an instance of a command by invoking the Command constructor and supply an object  containing the following functions:
     - **[onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
@@ -81,7 +81,7 @@ You can view how to consume the SubmitCommand [here](https://github.com/peasy/pe
 #### Creating a command derived from Command
 
 To create a command:
-* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
+* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js).
 * Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object) and supply an object containing the following configuration:
   - **params** (optional) - represents an array of strings representing the arguments expected to be passed to the constructor of a command.
   - **functions** (optional) - an object  containing the functions below
@@ -202,9 +202,7 @@ Here is how you might test the [SubmitCommand](https://github.com/peasy/peasy-js
       CanSubmitOrderItemRule.prototype._onValidate = function(done) {
         done();
       };
-
       var command = new SubmitCommand(1, dataProxy);
-
       command.execute((err, result) => {
         expect(result.success).toEqual(true);
       });
@@ -215,9 +213,7 @@ Here is how you might test the [SubmitCommand](https://github.com/peasy/peasy-js
         this._invalidate('cannot submit order item');
         done();
       };
-
       var command = new SubmitCommand(1, dataProxy);
-
       command.execute((err, result) => {
         expect(result.success).toEqual(false);
       });
