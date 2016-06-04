@@ -172,7 +172,7 @@ command.execute(function...
 ```
 
 #### createCommand(options)
-Creates a command function that is exposed via the supplied business service.  Accepts an object literal containing the following members:
+Creates a command function that is exposed via the supplied business service.  Accepts an object containing the following members:
   1. **name** (required) specifies the name of the command function that will be exposed from the business service.
   2. **functions** (optional) an object literal containing the function implementations for [command](https://github.com/peasy/peasy-js/wiki/Command) hooks.
   3. **service** (required) represents a constructor function that will house the dynamically created command function.
@@ -202,7 +202,7 @@ BusinessService.createCommand({
 });
 ```
 
-Here is how you might consume the testCommand function exposed from as a result of the BusinessService.```createCommand()``` invocation.
+Here is how you might consume the testCommand function exposed from as a result of the above BusinessService.```createCommand()``` invocation.
 
 ```javascript
 var dataProxy = new CustomerFileProxy();
@@ -216,9 +216,9 @@ command.execute(function(err, result) {
 
 ### Wiring up rules
 
-[BusinessService](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies] (https://github.com/peasy/peasy-js/wiki/Data-Proxy).  These operations ensure that all [validation and business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are valid before marshaling the call to their respective data proxy CRUD operations.
+BusinessService exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against its injected [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  These operations ensure that all validation and business [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are valid before marshaling the call to their respective data proxy CRUD operations.
 
-For example, we may want to ensure that new customers and existing customers are subjected to an city verification check before successfully persisting it into our data store entity.  
+For example, we may want to ensure that new customers and existing customers are subjected to a city verification check before successfully persisting them into our data store.  
 
 Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule), here's how that looks:
 ```javascript
@@ -270,13 +270,13 @@ class CustomerService extends BusinessService {
 }
 ```
 
-In the following example, we simply provide implementations for the [```_getRulesForInsert```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L155) and [```_getRulesForUpdate```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L171) functions and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
+In the following example, we simply provide implementations for the ```_getRulesForInsert()``` and ```_getRulesForUpdate()``` functions and provide the rule that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
-What we've essentially done is inject business rules into the [service command] (https://github.com/peasy/peasy-js/wiki/ServiceCommand) [execution pipeline](https://github.com/peasy/peasy-js/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
+What we've essentially done is inject business rules into the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
 ### Wiring up multiple rules
 
-There's really not much difference between returning one or multiple business rules.  Simply construct an array of rules to be validated and return it.
+There's really not much difference between returning one or multiple business rules.  Simply construct an ```array``` of rules to be validated and return it.
 
 Here's how that looks:
 
@@ -407,11 +407,11 @@ class CustomerService extends BusinessService {
 
 ### Providing initialization logic
 
-Initialization logic can be helpful when you need to initialize your data with required values before it is subjected to rule validations, remove(delete) non-updatable fields, or to provide [cross cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern).
+Initialization logic can be helpful when you need to initialize your data with required values before it is subjected to rule validations, remove(delete) non-updatable fields, or to provide other [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern).
 
-Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [business and validation rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are executed.  
+Within the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are executed.  
 
-Below are examples that inject initialization behavior into the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/The-Synchronous-Pipeline) of the command returned by [BusinessService.insertCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommand) and [BusinessService.updateCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand) in an OrderItemService, respectively.
+Below are examples that inject initialization behavior into the command execution pipeline of the command returned by [BusinessService.insertCommand()](https://github.com/peasy/peasy-js/wiki/BusinessService#insertcommanddata) and [BusinessService.updateCommand()](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommanddata) in an OrderItemService, respectively.
 
 ###### Providing defaults example
 ```javascript
@@ -426,7 +426,7 @@ var OrderItemService = BusinessService.extend({
 }).service;
 ```
 
-In this example we provide an implementation for [```BusinessService._onInsertCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and set some default values to satisfy  required fields that may not have been set by the consumer of the application.  
+In this example we provide an implementation for BusinessService.```_onInsertCommandInitialization()``` and set some default values to satisfy  required fields that may not have been set by the consumer of the application.  
 
 ###### Whitelisting fields example
 ```javascript
@@ -445,11 +445,11 @@ var OrderItemService = BusinessService.extend({
 }).service;
 ```
 
-In this example we provide an implementation for [```BusinessService._onUpdateCommandInitialization```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/BusinessService.cs#L68) and remove any fields that exist on the supplied orderItem that don't belong to the whitelist.
+In this example we provide an implementation for BusinessService.```_onUpdateCommandInitialization``` and remove any fields that exist on the supplied orderItem that don't belong to the whitelist.
 
 ### Overriding default command logic
 
-By default, all service command [methods](https://github.com/peasy/peasy-js/wiki/BusinessService#public-methods) of a default implementation of BusinessService are wired up to invoke data proxy [methods](https://github.com/peasy/peasy-js/wiki/data-proxy#public-methods).  There will be times when you need to invoke extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
+By default, all [service command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance) of a default implementation of BusinessService are wired up to invoke [data proxy functions](https://github.com/peasy/peasy-js/wiki/data-proxy#public-functions).  There will be times when you need to invoke extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
 
 Here is an example that allows you to achieve this behavior:
 
