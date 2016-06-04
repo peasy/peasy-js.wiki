@@ -143,10 +143,10 @@ var result = BusinessService.extend({
   params: ['dataProxy'],
   functions: {
     _getRulesForInsert: function(data, context, done) {
-      done(new SomeRuleForInsertValidation(data));
+      done(null, new SomeRuleForInsertValidation(data));
     },
     _getRulesForInsert: function(data, context, done) {
-      done(new SomeRuleForUpdateValidation(data, this.dataProxy));
+      done(null, new SomeRuleForUpdateValidation(data, this.dataProxy));
     }
   }
 });
@@ -192,7 +192,7 @@ BusinessService.createCommand({
     },
     getRules: function(context, done) {
       context.testValue += "2";
-      done([]);
+      done(null, []);
     },
     onValidationSuccess: function(context, done) {
       done(null, context.testValue + this.incoming);
@@ -225,11 +225,11 @@ Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/
 var CustomerService = BusinessService.extend({
   functions: {
     _getRulesForInsert: function(person, context, done) {
-      done(new ValidCityRule(person.city));
+      done(null, new ValidCityRule(person.city));
     }
   },{
     _getRulesForUpdate: function(person, context, done) {
-      done(new ValidCityRule(person.city));
+      done(null, new ValidCityRule(person.city));
     }
   }
 }).service;
@@ -245,10 +245,10 @@ var CustomerService = function(dataProxy) {
 
 CustomerService.prototype = new BusinessService();
 CustomerService.prototype._getRulesForInsert = function(person, context, done) {
-  done(new ValidCityRule(person.city));
+  done(null, new ValidCityRule(person.city));
 }
 CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
-  done(new ValidCityRule(person.city));
+  done(null, new ValidCityRule(person.city));
 }
 ```
 
@@ -261,11 +261,11 @@ class CustomerService extends BusinessService {
   }
   
   _getRulesForInsert(person, context, done) {
-    done(new ValidCityRule(person.city));
+    done(null, new ValidCityRule(person.city));
   }
 
   _getRulesForUpdate(person, context, done) {
-    done(new ValidCityRule(person.city));
+    done(null, new ValidCityRule(person.city));
   }
 }
 ```
@@ -284,14 +284,14 @@ Here's how that looks:
 var CustomerService = BusinessService.extend({
   functions: {
     _getRulesForInsert: function(person, context, done) {
-      done([
+      done(null, [
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
       ]);
     }
   },{
     _getRulesForUpdate: function(person, context, done) {
-      done([
+      done(null, [
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
       ]);
@@ -310,13 +310,13 @@ var CustomerService = function(dataProxy) {
 
 CustomerService.prototype = new BusinessService();
 CustomerService.prototype._getRulesForInsert = function(person, context, done) {
-  done([
+  done(null, [
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
   ]);
 }
 CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
-  done([
+  done(null, [
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
   ]);
@@ -332,14 +332,14 @@ class CustomerService extends BusinessService {
   }
   
   _getRulesForInsert(person, context, done) {
-    done([
+    done(null, [
       new ValidCityRule(person.city),
       new PersonNameRule(person.name)
     ]);
   }
 
   _getRulesForUpdate(person, context, done) {
-    done([
+    done(null, [
       new ValidCityRule(person.city),
       new PersonNameRule(person.name)
     ]);
@@ -358,7 +358,7 @@ var CustomerService = BusinessService.extend({
   functions: {
     _getRulesForUpdate: function(person, context, done) {
       this.dataProxy.getById(person.id, function(err, person) {
-        done([
+        done(null, [
           new SomeRule(person),
           new AnotherRule(person)
         ]);
@@ -378,7 +378,7 @@ var CustomerService = function(dataProxy) {
 CustomerService.prototype = new BusinessService();
 CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
   this.dataProxy.getById(person.id, function(err, person) {
-    done([
+    done(null, [
       new SomeRule(person),
       new AnotherRule(person)
     ]);
@@ -396,7 +396,7 @@ class CustomerService extends BusinessService {
 
   _getRulesForUpdate(person, context, done) {
     this.dataProxy.getById(person.id, (err, person) => {
-      done([
+      done(null, [
         new SomeRule(person),
         new AnotherRule(person)
       ])
@@ -528,7 +528,7 @@ var OrderItemService = BusinessService
     {
       getRules: function(context, done) {
         this.dataProxy.getById(this.id, function(err, item) {
-          done(new CanSubmitOrderItemRule(item));
+          done(null, new CanSubmitOrderItemRule(item));
         });
       },
       onValidationSuccess: function(context, done) {
@@ -570,7 +570,7 @@ var OrderItemService = BusinessService
     {
       getRules: function(context, done) {
         this.dataProxy.getById(this.id, function(err, item) {
-          done(new CanSubmitOrderItemRule(item));
+          done(null, new CanSubmitOrderItemRule(item));
         });
       },
       onValidationSuccess: function(context, done) {
@@ -587,7 +587,7 @@ var OrderItemService = BusinessService
     {
       getRules: function(context, done) {
         this.dataProxy.getById(this.id, function(err, item) {
-          done(new CanShipOrderItemRule(item));
+          done(null, new CanShipOrderItemRule(item));
         });
       },
       onValidationSuccess: function(context, done) {
@@ -622,7 +622,7 @@ OrderItemService.prototype.submitCommand = function(id) {
   return new Command({
     getRules: function(context, done) {
       self.dataProxy.getById(id, function(err, item) {
-        done(new CanSubmitOrderItemRule(item));
+        done(null, new CanSubmitOrderItemRule(item));
       });
     },
     onValidationSuccess: function(context, done) {
@@ -661,7 +661,7 @@ var SubmitCommand = Command.extend({
   functions: {
     _getRules: function(context, done) {
      this.dataProxy.getById(this.id, function(err, item) {
-       done(new CanSubmitOrderItemRule(item));
+       done(null, new CanSubmitOrderItemRule(item));
      });
    },
    _onValidationSuccess: function(context, done) {
@@ -704,7 +704,7 @@ var SubmitCommand = function(id, dataProxy) {
 SubmitCommand.prototype = new Command();
 SubmitCommand.prototype._getRules = function(context, done) {
   this.dataProxy.getById(this.id, function(err, item) {
-    done(new CanSubmitOrderItemRule(item));
+    done(null, new CanSubmitOrderItemRule(item));
   });
 };
 SubmitCommand.prototype._onValidationSuccess = function(context, done) {
@@ -731,7 +731,7 @@ class SubmitCommand extends Command {
 
   _getRules(context, done) {
     this.dataProxy.getById(this.id, function(err, item) {
-      done(new CanSubmitOrderItemRule(item));
+      done(null, new CanSubmitOrderItemRule(item));
     });
   };
 
