@@ -8,9 +8,9 @@ There is much debate around which stylistic unit tests are best, and essentially
 
 With regards to state-based testing, you can easily create an in-memory [data proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#creating-a-data-proxy) for use in your unit tests.
 
-* [Testing Rules](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
-* [Testing Commands](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
-* [Testing Business Services](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
+* [Testing Rules](https://github.com/peasy/peasy-js/wiki/Testing#testing-rules)
+* [Testing Commands](https://github.com/peasy/peasy-js/wiki/Testing#testing-commands)
+* [Testing Business Services](https://github.com/peasy/peasy-js/wiki/Testing#testing-business-services)
 
 ### Testing Rules
 
@@ -72,6 +72,7 @@ var SubmitCommand = Command.extend({
     }
   }
 });
+```
 
 And testing it out...
 
