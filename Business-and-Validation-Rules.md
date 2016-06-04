@@ -175,8 +175,8 @@ Let's take a look at an example:
 
 ```javascript
 function getRulesForInsert(data, context, done) {
-  done(new SomeRule(data)
-             .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)));
+  done(null, new SomeRule(data)
+               .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)));
 }
 ```
 
@@ -188,11 +188,11 @@ Let's look at another example and introduce another rule that's really expensive
 
 ```javascript
 function getRulesForInsert(data, context, done) {
-  done(new SomeRule(data)
-             .ifValidThenValidate([
-               new ExpensiveRule(data, this.someDataProxy),
-               new TerriblyExpensiveRule(data, this.anotherDataProxy, this.yetAnotherDataProxy)
-             ])
+  done(null, new SomeRule(data)
+               .ifValidThenValidate([
+                 new ExpensiveRule(data, this.someDataProxy),
+                 new TerriblyExpensiveRule(data, this.anotherDataProxy, this.yetAnotherDataProxy)
+               ])
       );
 }
 ```
@@ -202,7 +202,7 @@ In this example, both ExpensiveRule and TerriblyExpensiveRule will only be valid
 Here's how that would look:
 ```javascript
 function getRulesForInsert(data, context, done) {
-  done(new someRule(data)
+  done(null, new someRule(data)
              .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)
                                         .ifValidThenValidate(new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy))));
 }
@@ -227,7 +227,7 @@ Here's how that might look:
 
 ```javascript
 function getRulesForInsert(data, context, done) {
-  done(new SomeRule(data).IfInvalidThenExecute(function(rule) {
+  done(null, new SomeRule(data).IfInvalidThenExecute(function(rule) {
     this.logger.logError(rule.errors);
   }));
 }
@@ -241,7 +241,7 @@ Here's how that might look:
 
 ```javascript
 function getRulesForInsert(data, context, done) {
-  done(new SomeRule(data).IfValidThenExecute(function(rule) {
+  done(null, new SomeRule(data).IfValidThenExecute(function(rule) {
     this.logger.logSuccess("Your success details");
   }));
 }
