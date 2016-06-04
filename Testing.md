@@ -30,7 +30,7 @@ var CanSubmitOrderItemRule = Rule.extend({
 
 ```
 
-And testing it out...
+Here's how you might test it:
 
 ```javascript
 describe("CanSubmitOrderItemRule", function() {
@@ -73,7 +73,7 @@ var SubmitCommand = Command.extend({
 });
 ```
 
-And testing it out...
+Here's how you might test it:
 
 ```javascript
   describe("SubmitCommand", function() {
