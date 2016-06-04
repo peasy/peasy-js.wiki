@@ -240,10 +240,10 @@ Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js
 #### extend(callback)
 Accepts an object  containing the members outlined below and returns a command implementation function:
 - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a command.
-  - **functions** (optional) - an object  containing the functions below
-    - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationdone-function)** (optional) - The 1st function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulesdone-function)** (optional) - The 2nd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccessdone-function)** (optional) - The 3rd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+- **functions** (optional) - an object  containing the functions below
+  - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationdone-function)** (optional) - The 1st function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+  - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulesdone-function)** (optional) - The 2nd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+  - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccessdone-function)** (optional) - The 3rd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 You can view how to use Command.extend() [here](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
 
@@ -258,7 +258,7 @@ The following functions all participate in the command execution pipeline, and o
 The first function to execute in the command execution pipeline, represents the function that will be invoked before rule evaluations.  This function allows you to initialize your data with required fields, timestamps, etc.  You can also inject cross cutting concerns such as logging and instrumentation here as well.
 
 ##### _getRules(callback)
-The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.  This function allows you to supply a single or multiple [rules]() either via an array of rules or [rule chaining](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-business-rules).
+The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.  This function allows you to supply a single or multiple [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) either via an array of rules or [rule chaining](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-business-rules).
 
 ##### _onValidationSuccess(callback)
 The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.  This function allows you to perform workflow logic, [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) communications, or any other business logic that you have to perform as a functional unit of work.
