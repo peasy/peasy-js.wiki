@@ -50,9 +50,9 @@ Creating a command via the Command constructor is a simple way to [expose comman
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js)
 * Create an instance of a command by invoking the Command constructor and supply an object  containing the following functions:
-    - [onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationdone-function) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - [getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulesdone-function) (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - [onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccessdone-function) (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - [onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationdone-function) (optional) - The 1st function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - [getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulesdone-function) (optional) - The 2nd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - [onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccessdone-function) (optional) - The 3rd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 ```javascript
 var submitCommand = new Command({
@@ -85,9 +85,9 @@ To create a command:
 * Create a constructor function by invoking [```Command.extend()```](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object), and supply an object containing the following configuration:
   - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a command.
   - **functions** (optional) - an object  containing the functions below
-    - [_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationdone-function) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - [_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulesdone-function) (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - [_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccessdone-function) (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - [_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationdone-function) - The 1st function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - [_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulesdone-function) (optional) - The 2nd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - [_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccessdone-function) (optional) - The 3rd function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
    
 ```javascript
 var SubmitCommand = Command.extend({
