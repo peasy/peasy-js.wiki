@@ -1,4 +1,4 @@
-Designing and developing your middle tier with peasy-js offers the beneficial side effect of being able to consume your code from any client (browser) or server (node.js) application.
+Designing and developing your middle tier with peasy-js offers the beneficial side effect of being able to consume your code from any client (browser) or server (node.js) javascript application.
 
 Because [BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService) implementations require the injection of [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy), your middle tier can live in different environments, with the only difference being data store implementations.
 
