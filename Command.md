@@ -234,7 +234,7 @@ Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js
 ### Public functions (static)
 
 #### extend(callback)
-Accepts an object  containing the members outlined below and returns a command implementation function:
+Accepts an object  containing the members outlined below and returns a command constructor function:
 - **params** (optional) - represents an array of strings representing the arguments expected to be passed to the constructor of a command.
 - **functions** (optional) - an object  containing the functions below
   - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
