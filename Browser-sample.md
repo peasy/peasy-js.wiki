@@ -97,7 +97,7 @@ And wire it up in our PersonService to ensure that it gets fired before inserts:
 var PersonService = peasy.BusinessService.extend({
   functions: {
     _getRulesForInsert: function(person, context, done) {
-      done(new PersonNameRule(person.name));
+      done(null, new PersonNameRule(person.name));
     }
   }
 }).service;
@@ -147,7 +147,7 @@ We'll associate this one with inserts too:
 var PersonService = peasy.BusinessService.extend({
   functions: {
     _getRulesForInsert: function(person, context, done) {
-      done([
+      done(null, [
         new PersonNameRule(person.name),
         new ValidCityRule(person.city)
       ]);
