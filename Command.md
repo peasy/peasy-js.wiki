@@ -265,9 +265,11 @@ The third function to execute in the [command execution pipeline](https://github
 
 Viewing the sequence for the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize this.
 
-### ExecutionContext
+### Execution Context
 
-Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) via [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), and can carry with it data to be shared between functions throughout the command execution workflow.
+Often times you will need to obtain data that [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rely on for validation.  This same data is often needed for functions that participate in the [command  execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) for various reasons.  
+
+The execution context is an object that is passed through the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) and can carry with it data to be shared between functions throughout the command execution workflow.
 
 Here's what this might look like in an OrderItemService:
 
