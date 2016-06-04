@@ -13,8 +13,7 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
   * [Instance](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#public-functions-static)
 * [Testing a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#testing-a-rule)
-* [Wiring up rules in your business service](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#wiring-up-rules-in-your-business-service)
-* [Passing lookup data to a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#passing-lookup-data-to-a-rule)
+* [Passing a data source to a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#passing-a-data-source-to-a-rule)
 * [Chaining rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-rules)
 * [Executing code on failed validation of a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#executing-code-on-failed-validation-of-a-rule)
 * [Executing code on successful validation of a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#executing-code-on-successful-validation-of-a-rule)
@@ -114,7 +113,7 @@ rule.validate(function() {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
   expect(error.association).toEqual("city");
-  expect(error.error).toEqual("The city specified is invalid.");
+  expect(error.message).toEqual("The city specified is invalid.");
 });
 
 var rule = new ValidCityVerificationRule('New York');
@@ -123,11 +122,7 @@ rule.validate(function() {
 });
 ```
 
-### Wiring up rules in your business service
-
-Information regarding wiring up business rules can be found [here](https://github.com/peasy/peasy-js/wiki/businessservice#wiring-up-business-rules), [here](https://github.com/peasy/peasy-js/wiki/businessservice#wiring-up-multiple-business-rules), and [here](https://github.com/peasy/peasy-js/wiki/businessservice#wiring-up-business-rules-that-consume-data-proxy-data).
-
-### Passing lookup data to a rule
+### Passing a data source to a rule
 
 Rules can be passed any form of data from any data source imaginable.  Often times, you'll want the rule itself to be responsible for obtaining data that it will use to determine validity.
 
@@ -141,8 +136,8 @@ var CanDeleteOrderItemRule = Rule.extend({
   functions: {
     _onValidate: function(done) {
       var self = this;
-      this.orderItemDataProxy.getById(this.itemId, function(err, result) {
-        if (result.status === 'Shipped') {
+      this.orderItemDataProxy.getById(this.itemId, function(err, item) {
+        if (item.status === 'Shipped') {
           self._invalidate("This item has been shipped and cannot be deleted");
         }
         done();
@@ -167,7 +162,7 @@ var rule = new CanDeleteOrderItemRule(1, proxy);
 rule.validate(function() {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
-  expect(error.error).toEqual("This item has been shipped and cannot be deleted");
+  expect(error.message).toEqual("This item has been shipped and cannot be deleted");
 });
 
 ```
