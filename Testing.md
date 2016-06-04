@@ -91,9 +91,7 @@ And testing it out...
       CanSubmitOrderItemRule.prototype._onValidate = function(done) {
         done();
       };
-
       var command = new SubmitCommand(1, dataProxy);
-
       command.execute((err, result) => {
         expect(result.success).toEqual(true);
       });
@@ -104,9 +102,7 @@ And testing it out...
         this._invalidate('cannot submit order item');
         done();
       };
-
       var command = new SubmitCommand(1, dataProxy);
-
       command.execute((err, result) => {
         expect(result.success).toEqual(false);
       });
