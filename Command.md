@@ -271,26 +271,35 @@ Often times you will need to obtain data that [rules](https://github.com/peasy/p
 
 The execution context is an object that is passed through the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) and can carry with it data to be shared between functions throughout the command execution workflow.
 
-Here's what this might look like in an OrderItemService:
+Here's what this might look like in an UpdateCustomerCommand:
 
-```c#
-protected override IEnumerable<IRule> GetBusinessRulesForUpdate(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    var item = base.DataProxy.GetByID(entity.ID);
-    context.CurrentEntity = item;
-    yield return new ValidOrderItemStatusForUpdateRule(item);
-}
-
-protected override OrderItem Update(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    var current = context.CurrentEntity;
-    entity.RevertNonEditableValues(current);
-    return base.DataProxy.Update(entity);
-}
+```javascript
+var UpdateCustomerCommand = Command.extend({
+  params: ['customerId', 'dataProxy'],
+  functions: 
+  {
+    _getRules: function(context, done) {
+      this.dataProxy.getById(this.customerId, function(err, customer) {
+        context.currentCustomer = customer;
+        done(new ValidAgeRule(person));
+      });
+    },
+    _onValidationSuccess: function(context, done) {
+      var customer = context.currentCustomer;
+      this.dataProxy.update(customer, function(err, customer) {
+        done(null, customer);
+      });
+    }
+  }
+});
 ```
 
-In this example, we have overridden [```ServiceBase.GetBusinessRulesForUpdate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L171) to subject a rule to our [synchronous command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-synchronous-pipeline).  We can see that the rule requires the current state of the requested order item.  We also have overridden  [```ServiceBase.Update```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L455) (invoked by [```ServiceBase.UpdateCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#updatecommand) to supply additional functionality that occurs on update).  
+In this example, we have configured the ```UpdateCustomerCommand``` to subject the current customer in our data store to the ```ValidAgeRule``` before we perform an update against our data store.  
 
-There are two things to notice here.  First we retrieve an order item from our data proxy and assign to [```ExecutionContext.CurrentEntity```] (https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L7) in our overridden ```GetBusinessRulesForUpdate``` method.  In addition, we retrieve the order item from the execution context in our overridden ```ServiceBase.Update``` method.  In this example, the execution context allowed us to minimize our hits to the data store by sharing state between methods in the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
+There are two points of interest here:  
 
-In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L8) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
+First we retrieved a customer from our data proxy in our ```_getRules``` function implementation.  We then assigned it to the execution context and passed it as an argument to the ```ValidAgeRule```.
+
+In addition, we retrieved the customer object from the execution context in our ```_onValidationSuccess``` function implementation.  
+
+In this example, the execution context allowed us to minimize our hits to the data store by sharing state between functions in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
