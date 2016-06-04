@@ -1,4 +1,4 @@
-When a [service command](https://github.com/peasy/peasy-js/wiki/ServiceBase#public-methods) or [command](https://github.com/peasy/peasy-js/wiki/Command) is invoked, its arguments are subjected to business and validation rules. These rules are generally considered to be rules that govern changing the state of data.
+When a [command](https://github.com/peasy/peasy-js/wiki/Command) is invoked, its arguments are subjected to business and validation rules. These rules are generally considered to be rules that govern changing the state of data.
 
 Business and validation rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
 
@@ -8,24 +8,27 @@ And of course, don't forget common validation rules, which often check for the p
 
 The peasy-js rules engine is at the heart of the peasy-js framework, and offers an efficient and reusable way to create rules that are easily maintainable and testable.  Rules themselves are easy to create, reuse, consume, and are flexible in that they cover many common use cases.
 
-* [Creating a business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-business-rule)
-* [Testing a business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#testing-a-business-rule)
-* [Wiring up business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#wiring-up-business-rules)
-* [Passing lookup data to a business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#passing-lookup-data-to-a-business-rule)
-* [Chaining business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-business-rules)
-* [Executing code on failed validation of a business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#executing-code-on-failed-validation-of-a-business-rule)
-* [Executing code on successful validation of a business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#executing-code-on-successful-validation-of-a-business-rule)
+* [Creating a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-rule)
+* Public functions
+  * [Instance](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#public-functions-instance)
+  * [Static](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#public-functions-static)
+* [Testing a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#testing-a-rule)
+* [Wiring up rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#wiring-up-rules)
+* [Passing lookup data to a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#passing-lookup-data-to-a-rule)
+* [Chaining rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-rules)
+* [Executing code on failed validation of a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#executing-code-on-failed-validation-of-a-rule)
+* [Executing code on successful validation of a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#executing-code-on-successful-validation-of-a-rule)
 
-### Creating a business rule
+### Creating a rule
 
-To create a business rule:
+To create a rule:
 * Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js).
 * Create a constructor function by invoking Rule.```extend()```, and supply an object with the following configuration:
   - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
-  - **functions** - an object literal containing the functions below
+  - **functions** - an object containing the functions below
     - **_onValidate** (required) - represents the function that will be invoked by the rules engine. 
-      - Invoke [```_invalidate()```](https://github.com/peasy/peasy-js/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass.
+      - Invoke ```_invalidate()``` if the rule does not pass.
       - Invoke the supplied ```done()``` method (required).
 
 Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
@@ -87,6 +90,25 @@ class ValidCityVerificationRule extends Rule {
   }
 }
 ```
+
+### Public functions (instance)
+
+#### validate(callback)
+
+Asynchronously executes the ```_onValidate()``` function, resulting in the rule ```valid``` member being set to a boolean value.
+
+### Public functions (static)
+
+#### extend(callback)
+Accepts an object containing the members outlined below and returns a rule implementation function:
+ - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
+  - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
+  - **functions** - an object containing the functions below
+    - **_onValidate** (required) - represents the function that will be invoked by the rules engine. 
+      - Invoke ```_invalidate()``` if the rule does not pass.
+      - Invoke the supplied ```done()``` method (required).
+
+You can view how to use Command.extend() [here](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command).
 
 ### Testing a business rule
 
