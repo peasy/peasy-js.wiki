@@ -508,7 +508,7 @@ class CustomerService extends BusinessService {
 
 There will be cases when you want to create new command function in addition to the [default command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
 
-There will also be times when you want to disallow updates to certain fields on your data in [updateCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommand), however, you still need to provide a way to update the field within a different context.  
+There will also be times when you want to disallow updates to certain fields on your data in [updateCommand()](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommanddata), however, you still need to provide a way to update the field within a different context.  
 
 For example, let's suppose your ```orderItem``` data exposes a ```status``` field that you don't want updated via ```updateCommand``` for security or special auditing purposes, but you still need to allow order items to progress through states (Pending, Submitted, Shipped, etc.)
 
@@ -539,11 +539,11 @@ var OrderItemService = BusinessService
     }
   }).service;
 ```
-Here we invoke [BusinessService.createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed via the order item service on our behalf.
+Here we invoke BusinessService.[```createCommand()```](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed via the order item service on our behalf.
 
 An important thing to note is that the ```this``` references in the above function declarations are actually a reference to an instance of the business service that creates it, which gives you access to instance members of the hosting business service that you might need during command execution, such as data proxies and other instance state.
 
-One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
+One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
 It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
 
@@ -621,23 +621,23 @@ OrderItemService.prototype.submitCommand = function(id) {
   var self = this;
   return new Command({
     getRules: function(context, done) {
-     self.dataProxy.getById(id, function(err, item) {
-       done(new CanSubmitOrderItemRule(item));
-     });
-   },
-   onValidationSuccess: function(context, done) {
-     self.dataProxy.submit(id, function(err) {
-       done();
-     });
-   }
+      self.dataProxy.getById(id, function(err, item) {
+        done(new CanSubmitOrderItemRule(item));
+      });
+    },
+    onValidationSuccess: function(context, done) {
+      self.dataProxy.submit(id, function(err) {
+        done();
+      });
+    }
   });
 }
 ```
-In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the convenient [Command]() constructor, in which we specify a couple of function implementations for (getRules and onValidationSuccess).
+In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the [Command](https://github.com/peasy/peasy-js/wiki/Command) constructor, in which we specify function implementations for ```getRules()``` and ```onValidationSuccess()```.
 
 Notice that within the submitCommand method, we capture a self reference that can later be consumed by the returned command, as the command methods require access to the business service's data proxy.
 
-One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
+One final note is that we have wired up a business rule method for the submit command.  This means that the call to dataProxy.```submit()``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
 It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
 
@@ -659,12 +659,12 @@ The following example illustrates creating a reusable command that can be define
 var SubmitCommand = Command.extend({
   params: ['id', 'dataProxy'],
   functions: {
-    getRules: function(context, done) {
+    _getRules: function(context, done) {
      this.dataProxy.getById(this.id, function(err, item) {
        done(new CanSubmitOrderItemRule(item));
      });
    },
-   onValidationSuccess: function(context, done) {
+   _onValidationSuccess: function(context, done) {
      this.dataProxy.submit(this.id, function(err) {
        done();
      });
@@ -677,7 +677,7 @@ OrderItemService.prototype.submitCommand = function(id) {
   return new SubmitCommand(id, this.dataProxy);
 };
 ```
-In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object-literal) to create a reusable command.
+In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendcallback) to create a reusable command.
 
 It should be noted that the ```this``` reference refers to the command instance, and any parameters passed to the instantiation of the command will be accessible from ```this``` by name as specified in the ```params``` array.
 
@@ -702,12 +702,12 @@ var SubmitCommand = function(id, dataProxy) {
 }
 
 SubmitCommand.prototype = new Command();
-SubmitCommand.prototype.getRules = function(context, done) {
+SubmitCommand.prototype._getRules = function(context, done) {
   this.dataProxy.getById(this.id, function(err, item) {
     done(new CanSubmitOrderItemRule(item));
   });
 };
-SubmitCommand.prototype.onValidationSuccess = function(context, done) {
+SubmitCommand.prototype._onValidationSuccess = function(context, done) {
   this.dataProxy.submit(this.id, function(err) {
     done();
   });
@@ -729,13 +729,13 @@ class SubmitCommand extends Command {
     this.dataProxy = dataProxy;
   }
 
-  getRules(context, done) {
+  _getRules(context, done) {
     this.dataProxy.getById(this.id, function(err, item) {
       done(new CanSubmitOrderItemRule(item));
     });
   };
 
-  onValidationSuccess(context, done) {
+  _onValidationSuccess(context, done) {
     this.dataProxy.submit(this.id, function(err) {
       done();
     });
