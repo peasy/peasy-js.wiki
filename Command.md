@@ -251,9 +251,21 @@ You can view how to use Command.extend() [here](https://github.com/peasy/peasy-j
 
 During command execution, initialization logic, [validation and business rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules), and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.) is executed in a specific order (or sometimes not at all).  
 
-Through protected members of [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), and [overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic).  
+The following functions all participate in the command execution pipeline, and offer hooks into them when [creating commands](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command).
+
+### _onInitialization
+ 
+The first function to execute in the command execution pipeline, represents the function that will be invoked before rule evaluations.  This function allows you to initialize your data with required fields, timestamps, etc.  You can also inject cross cutting concerns such as logging and instrumentation here as well.
+
+### _getRules
+The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that returns rule(s) for rule evaluations.  This function allows you to supply a single or multiple [rules]() either via an array of rules or [rule chaining](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-business-rules).
+
+### _onValidationSuccess
+The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.  This function allows you to perform workflow logic, [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) communications, or any other business logic that you have to perform as a functional unit of work.
 
 Viewing the sequence for the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize this.
+
+Through protected members of [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), and [overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic). 
 
 ### ExecutionContext
 
