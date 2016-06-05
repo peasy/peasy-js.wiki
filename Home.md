@@ -1,6 +1,8 @@
 ![peasy-js](https://www.dropbox.com/s/2yajr2x9yevvzbm/peasy3.png?dl=0&raw=1)
 
-###A middle tier framework for javascript
+```javascript
+A middle tier framework for javascript
+```
 
 #What's a middle tier framework?
 
