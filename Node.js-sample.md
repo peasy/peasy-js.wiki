@@ -97,8 +97,8 @@ var PersonNameRule = peasy.Rule.extend({
   params: ['name'],
   functions: {
     _onValidate: function(done) {
-      if (this.name === "Fred Jones") {
-        this._invalidate("Name cannot be Fred Jones");
+      if (this.name === "Jimi Hendrix") {
+        this._invalidate("Name cannot be Jimi Hendrix");
       }
       done();
      }
@@ -137,13 +137,13 @@ var PersonService = require('./personService');
 var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 
-var command = personService.insertCommand({name: "Fred Jones"});
+var command = personService.insertCommand({name: "Jimi Hendrix"});
 
 command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors[0]); // prints {association: "name", message: "Name cannot be Fred Jones"}
+    console.log(result.errors[0]); // prints {association: "name", message: "Name cannot be Jimi Hendrix"}
   }
 });
 
@@ -205,13 +205,13 @@ var PersonService = require('./personService');
 var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 
-var command = personService.insertCommand({name: "Fred Jones", city: "Nowhere"});
+var command = personService.insertCommand({name: "Jimi Hendrix", city: "Nowhere"});
 
 command.execute(function(err, result) {
   if (result.success) {
     console.log(result.value);
   } else {
-    console.log(result.errors[0]); // prints {association: "name", message: "Name cannot be Fred Jones"}
+    console.log(result.errors[0]); // prints {association: "name", message: "Name cannot be Jimi Hendrix"}
     console.log(result.errors[1]); // prints {association: "city", message: "Nowhere is not a city"}
   }
 });
@@ -230,7 +230,7 @@ var PersonService = require('./personService');
 var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 
-var command = personService.insertCommand({name: "Freida Jones", city: "Madison"});
+var command = personService.insertCommand({name: "James Hendrix", city: "Madison"});
 
 command.execute(function(err, result) {
   if (result.success) {
