@@ -92,7 +92,7 @@ Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-a
 
 var Rule = require('peasy-js').Rule;
 
-var PersonNameRule = peasy.Rule.extend({
+var PersonNameRule = Rule.extend({
   association: "name",
   params: ['name'],
   functions: {
@@ -101,12 +101,12 @@ var PersonNameRule = peasy.Rule.extend({
         this._invalidate("Name cannot be Jimi Hendrix");
       }
       done();
-     }
     }
   }
 });
 
 module.exports = PersonNameRule;
+
 ``` 
 And wire it up in our PersonService to ensure that it gets fired before inserts:
 ```javascript
@@ -157,7 +157,7 @@ Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-and
 
 var Rule = require('peasy-js').Rule;
 
-var ValidCityRule = peasy.Rule.extend({
+var ValidCityRule = Rule.extend({
   association: "city",
   params: ['city'],
   functions: {
