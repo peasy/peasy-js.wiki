@@ -1,8 +1,8 @@
-[BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) is the main actor within the  peasy-js framework.  A concrete implementation becomes what is called a _business service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/peasy-js/wiki/Command) methods (defined by you).
+[BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) is the main actor within the  peasy-js framework.  A business service implementation exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/peasy-js/wiki/Command) functions (defined by you).
 
-BusinessService is responsible for exposing [commands] (https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.  
+BusinessService is responsible for exposing [commands](https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.  
 
-The commands returned by the methods can be asynchronously consumed by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
+The commands returned by the functions can be asynchronously consumed by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/BusinessService#sample-consumption-scenario)
 * [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
@@ -39,7 +39,7 @@ command.execute(function(err, result) {
 });
 ```
 
-In the above example, an instance of a customer service is created, supplied with a required [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
+In the above example, an instance of a customer service is created and supplied with a required [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
 Next, an insert command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [rule(s)](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
 
@@ -50,8 +50,11 @@ Finally, the command is executed via the Command.[```execute()```](https://githu
 To create a business service:
 * Import or reference peasy-js.[BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js).
 * Create a constructor function by invoking BusinessService[.```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions), and supply an object containing the following configuration:
+
   - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a service.
-  - **functions** (optional) - represents an object containing the BusinessService functions to override, and a function implementation associated with each override.  Here is the general format: 
+  - **functions** (optional) - represents an object containing the BusinessService functions to provide implementations for.  
+
+Here is the general format: 
 
 ```javascript
 {
@@ -92,42 +95,47 @@ class CustomerService extends BusinessService {
 ### Public functions (instance)
 
 #### getByIdCommand(id)
-Accepts the id of the entity that you want to query and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  The returned command from ```getByIdCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
-  1. **_onGetByIdCommandInitialization** for custom initialization logic
-  2. **_getRulesForGetById** for business and validation rule retrieval
-  3. **_getById** on successful validation of rules.
+Accepts the id of the entity that you want to query and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
+
+  1. **_onGetByIdCommandInitialization** for custom initialization logic.
+  2. **_getRulesForGetById** for business and validation rule retrieval.
+  3. **_getById** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied id to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.
 
 #### getAllCommand()
-Returns a [command](https://github.com/peasy/peasy-js/wiki/Command) that delivers all values from a data source and is especially useful for lookup data. The returned command from ```getAllCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
-  1. **_onGetAllCommandInitialization** for custom initialization logic
-  2. **_getRulesForGetAll** for business and validation rule retrieval
-  3. **_getAll** on successful validation of rules.
+Returns a [command](https://github.com/peasy/peasy-js/wiki/Command) that delivers all values from a data source and is especially useful for lookup data.  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
+
+  1. **_onGetAllCommandInitialization** for custom initialization logic.
+  2. **_getRulesForGetAll** for business and validation rule retrieval.
+  3. **_getAll** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command invokes business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallcallback) function.
 
 #### insertCommand(data)
-Accepts an object that you want inserted into a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  The returned command from ```insertCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
-  1. **_onInsertCommandInitialization** for custom initialization logic
-  2. **_getRulesForInsert** for business and validation rule retrieval
-  3. **_insert** on successful validation of rules.
+Accepts an object that you want inserted into a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
+
+  1. **_onInsertCommandInitialization** for custom initialization logic.
+  2. **_getRulesForInsert** for business and validation rule retrieval.
+  3. **_insert** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied object to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [insert](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertobject-callback) function.
 
 #### updateCommand(data)
-Accepts an object that you want updated within a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  The returned command from ```updateCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
-  1. **_onUpdateCommandInitialization** for custom initialization logic
-  2. **_getRulesForUpdate** for business and validation rule retrieval
-  3. **_update** on successful validation of rules.
+Accepts an object that you want updated within a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
+
+  1. **_onUpdateCommandInitialization** for custom initialization logic.
+  2. **_getRulesForUpdate** for business and validation rule retrieval.
+  3. **_update** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied object to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#updateobject-callback) function.
 
 #### destroyCommand(id)
-Accepts the id of the entity that you want to delete from the data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  The returned command from ```destroyCommand``` invokes the following methods of BusinessService upon execution in the order specified below:
-  1. **_onDestroyCommandInitialization** for custom initialization logic
-  2. **_getRulesForDestroy** for business and validation rule retrieval
-  3. **_destroy** on successful validation of rules.
+Accepts the id of the entity that you want to delete from the data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
+
+  1. **_onDestroyCommandInitialization** for custom initialization logic.
+  2. **_getRulesForDestroy** for business and validation rule retrieval.
+  3. **_destroy** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied id to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [destroy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#destroyid-callback) function.
 
