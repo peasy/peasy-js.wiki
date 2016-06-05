@@ -142,9 +142,9 @@ The command subjects the supplied id to business and validation [rules](https://
 ### Public functions (static)
 
 #### extend(options)
-Accepts an object containing the members outlined below and returns an object containing the service implementation as well as a [createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) function:
-  1. **params** (optional) represents an array of strings representing the arguments expected to be passed to the constructor of a business service.
-  2. **functions** (optional) an object containing the function implementations for BusinessBase that you choose to supply functionality for.
+Accepts an object containing the members outlined below and returns an object containing the business service constructor and [createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) functions:
+  * **params** (optional) an array of strings representing the arguments expected to be passed to the constructor of a business service.
+  * **functions** (optional) an object containing the function implementations for BusinessBase that you choose to supply functionality for.
  
 ```javascript
 var result = BusinessService.extend({
@@ -165,10 +165,10 @@ console.log(result); // prints -> { createCommand: [Function], service: [Functio
 In the above example, an invocation of BusinessService.```extend()``` accepts an object containing ```params``` and ```functions```. 
 
 Notice that the result from the invocation results in an object containing the following functions:
-  1. [**createCommand()**](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) - allows you to easily extend your business services by dynamically exposing [custom command](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) functions on your behalf in a [chainable](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-chaining-example) fashion.
-  2. **service()** - the actual business service implementation (constructor function). 
+  * [**createCommand()**](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) - allows you to easily extend your business services by dynamically exposing [custom command](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) functions on your behalf in a [chainable](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-chaining-example) fashion.
+  * **service()** - the actual business service implementation (constructor function). 
 
-Below illustrates consuming the created service by instantiating it and supplying it with the personDataProxy.  Because a param of ```dataProxy``` was specified in the params array of the BusinessService.```extend()``` function, the personDataProxy will be accessible from within your function implementations via the dataProxy member of the business service instance (```this.dataProxy```):
+Below illustrates consuming the created service by instantiating it and supplying it with a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy):
 
 ```javascript
 var personDataProxy = new PersonDataProxy();
@@ -178,6 +178,8 @@ var personService = new PersonService(personDataProxy);
 var command = personService.insertCommand({name: "Django Reinhardt"});
 command.execute(function...
 ```
+
+Because a param of ```dataProxy``` was specified in the `params` array of the BusinessService.```extend()``` function, the supplied personDataProxy will be accessible from within your function implementations via the `dataProxy` member of the business service instance (```this.dataProxy```):
 
 #### createCommand(options)
 Creates a command function that is exposed via the supplied business service.  Accepts an object containing the following members:
