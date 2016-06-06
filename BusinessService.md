@@ -153,7 +153,7 @@ var result = BusinessService.extend({
     _getRulesForInsert: function(data, context, done) {
       done(null, new SomeRuleForInsertValidation(data));
     },
-    _getRulesForInsert: function(data, context, done) {
+    _getRulesForUpdate: function(data, context, done) {
       done(null, new SomeRuleForUpdateValidation(data, this.dataProxy));
     }
   }
@@ -179,14 +179,14 @@ var command = personService.insertCommand({name: "Django Reinhardt"});
 command.execute(function...
 ```
 
-Because a param of ```dataProxy``` was specified in the `params` array of the BusinessService.```extend()``` function, the supplied personDataProxy will be accessible from within your function implementations via the `dataProxy` member of the business service instance (```this.dataProxy```):
+Because a param of ```dataProxy``` was specified in the `params` array of the BusinessService.```extend()``` function, the supplied personDataProxy will be accessible from within your function implementations via the `dataProxy` member of the business service instance (```this.dataProxy```).
 
 #### createCommand(options)
-Creates a command function that is exposed via the supplied business service.  Accepts an object containing the following members:
-  1. **name** (required) specifies the name of the command function that will be exposed from the business service.
-  2. **functions** (optional) an object literal containing the function implementations for [command](https://github.com/peasy/peasy-js/wiki/Command) hooks.
-  3. **service** (required) represents a constructor function that will house the dynamically created command function.
-  4. **params** (optional) represents the names of the parameters which are expected to be received as arguments to the invocation of the dynamically created command.
+Creates a command function to be exposed from the supplied business service constructor function argument.  Accepts an object containing the following members:
+  * **name** (required) specifies the name of the command function that will be exposed from the business service.
+  * **functions** (optional) an object literal containing the function implementations for [command](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) hooks.
+  * **service** (required) represents a business service constructor function that will expose the dynamically created command function.
+  * **params** (optional) represents the names of the parameters which are expected to be received as arguments to the invocation of the dynamically created command.
 
 Below illustrates exposing a command from a BusinessService by invoking the BusinessService.```createCommand()``` function.
 
@@ -196,15 +196,15 @@ BusinessService.createCommand({
   name: 'testCommand',
   service: CustomerService,
   functions: {
-    onInitialization: function(context, done) {
+    _onInitialization: function(context, done) {
       context.testValue = "4";
       done();
     },
-    getRules: function(context, done) {
+    _getRules: function(context, done) {
       context.testValue += "2";
       done(null, []);
     },
-    onValidationSuccess: function(context, done) {
+    _onValidationSuccess: function(context, done) {
       done(null, context.testValue + this.incoming);
     }
   },
@@ -228,7 +228,7 @@ command.execute(function(err, result) {
 
 BusinessService exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against its injected [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  These operations ensure that all validation and business [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) are valid before marshaling the call to their respective data proxy CRUD operations.
 
-For example, we may want to ensure that new customers and existing customers are subjected to a city verification check before successfully persisting them into our data store.  
+For example, we may want to ensure that both new and existing customers are subjected to a city verification check before successfully persisting them into our data store.  
 
 Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule), here's how that looks:
 ```javascript
@@ -536,12 +536,12 @@ var OrderItemService = BusinessService
     params: ['id'],
     functions:
     {
-      getRules: function(context, done) {
+      _getRules: function(context, done) {
         this.dataProxy.getById(this.id, function(err, item) {
           done(null, new CanSubmitOrderItemRule(item));
         });
       },
-      onValidationSuccess: function(context, done) {
+      _onValidationSuccess: function(context, done) {
         this.dataProxy.submit(this.id, function(err) {
           done();
         });
@@ -578,12 +578,12 @@ var OrderItemService = BusinessService
     params: ['id'],
     functions:
     {
-      getRules: function(context, done) {
+      _getRules: function(context, done) {
         this.dataProxy.getById(this.id, function(err, item) {
           done(null, new CanSubmitOrderItemRule(item));
         });
       },
-      onValidationSuccess: function(context, done) {
+      _onValidationSuccess: function(context, done) {
         this.dataProxy.submit(this.id, function(err) {
           done();
         });
@@ -595,12 +595,12 @@ var OrderItemService = BusinessService
     params: ['id'],
     functions:
     {
-      getRules: function(context, done) {
+      _getRules: function(context, done) {
         this.dataProxy.getById(this.id, function(err, item) {
           done(null, new CanShipOrderItemRule(item));
         });
       },
-      onValidationSuccess: function(context, done) {
+      _onValidationSuccess: function(context, done) {
         this.dataProxy.ship(this.id, function(err) {
           done();
         });
@@ -630,12 +630,12 @@ var OrderItemService = BusinessService.extend().service;
 OrderItemService.prototype.submitCommand = function(id) {
   var self = this;
   return new Command({
-    getRules: function(context, done) {
+    _getRules: function(context, done) {
       self.dataProxy.getById(id, function(err, item) {
         done(null, new CanSubmitOrderItemRule(item));
       });
     },
-    onValidationSuccess: function(context, done) {
+    _onValidationSuccess: function(context, done) {
       self.dataProxy.submit(id, function(err) {
         done();
       });
@@ -643,7 +643,7 @@ OrderItemService.prototype.submitCommand = function(id) {
   });
 }
 ```
-In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the [Command](https://github.com/peasy/peasy-js/wiki/Command) constructor, in which we specify function implementations for ```getRules()``` and ```onValidationSuccess()```.
+In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the [Command](https://github.com/peasy/peasy-js/wiki/Command) constructor, in which we specify function implementations for ```_getRules()``` and ```_onValidationSuccess()```.
 
 Notice that within the submitCommand method, we capture a self reference that can later be consumed by the returned command, as the command methods require access to the business service's data proxy.
 
