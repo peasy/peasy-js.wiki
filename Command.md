@@ -50,29 +50,29 @@ Creating a command via the Command constructor is a simple way to [expose comman
 To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js).
 * Create an instance of a command by invoking the Command constructor and supply an object  containing the following functions:
-    - **[onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 ```javascript
 var submitCommand = new Command({
-  onInitialization: function(context, done) {
+  _onInitialization: function(context, done) {
     // do something
     done();
   },
-  getRules: function(context, done) {
+  _getRules: function(context, done) {
     dataProxy.getById(id, function(err, item) {
       done(new CanSubmitOrderItemRule(item));
     });
   },
-  onValidationSuccess: function(context, done) {
+  _onValidationSuccess: function(context, done) {
     dataProxy.submit(id, function(err) {
       done();
     });
   }
 });
 ```
-In this example, we take advantage of the Command ```constructor```, in which we provide function implementations for ```onInitialization```, ```getRules```, and ```onValidationSuccess```, respectively.  It should be noted that providing function implementations for each of these functions is optional.
+In this example, we take advantage of the Command ```constructor```, in which we provide function implementations for ```_onInitialization```, ```_getRules```, and ```_onValidationSuccess```, respectively.  It should be noted that providing function implementations for each of these functions is optional.
 
 Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
