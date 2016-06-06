@@ -259,7 +259,7 @@ The second function to execute in the [command execution pipeline](https://githu
 ##### _onValidationSuccess(callback)
 The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), represents the function that will be invoked upon successful execution of rules.  This function allows you to perform workflow logic, [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) communications, or any other business logic that you have to perform as a functional unit of work.
 
-![command execution pipeline](https://www.dropbox.com/s/yt9o77i478gopp6/peasy-js-execution-pipeline.png?dl=0&raw=1)
+![command execution pipeline](https://www.dropbox.com/s/wleo7d1hbsykdwa/peasy-js-execution-pipeline.png?dl=0&raw=1)
 
 ### Execution Context
 
