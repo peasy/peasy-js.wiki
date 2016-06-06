@@ -286,7 +286,7 @@ What we've essentially done is inject business rules into the [command execution
 
 ### Wiring up multiple rules
 
-There's really not much difference between returning one or multiple business rules.  Simply construct an ```array``` of rules to be validated and return it.
+There's really not much difference between returning one or multiple business rules.  Simply construct an ```array``` of rules to be validated and supply it to the `done()` function.
 
 Here's how that looks:
 
@@ -516,7 +516,7 @@ class CustomerService extends BusinessService {
 ```
 ### Exposing new command functions
 
-There will be cases when you want to create new command function in addition to the [default command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
+There will be cases when you want to create new command functions in addition to the [default command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.  
 
 There will also be times when you want to disallow updates to certain fields on your data in [updateCommand()](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommanddata), however, you still need to provide a way to update the field within a different context.  
 
@@ -549,11 +549,11 @@ var OrderItemService = BusinessService
     }
   }).service;
 ```
-Here we invoke BusinessService.[```createCommand()```](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed via the order item service on our behalf.
+Here we invoke BusinessService.[```createCommand()```](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) exposed by the result of the BusinessService.[```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions) function, which will create the command ```submitCommand``` function exposed from the order item service on our behalf.
 
-An important thing to note is that the ```this``` references in the above function declarations are actually a reference to an instance of the business service that creates it, which gives you access to instance members of the hosting business service that you might need during command execution, such as data proxies and other instance state.
+An important thing to note is that the ```this``` references in the above function implementations are actually a reference to an instance of the business service that creates it, which gives you access to instance members of the hosting business service that you might need during command execution, such as data proxies and other instance state.
 
-One final note is that we have wired up a business rule method for the submit command.  This means that the call to ```datProxy.submit``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
+One final note is that we have wired up a business rule method for the submit command.  This means that the call to dataProxy.`submit()` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
 It should be noted that this approach of creating commands, while convenient, does not promote easy code reuse as do some of the other methods discussed in this section.
 
@@ -643,7 +643,7 @@ OrderItemService.prototype.submitCommand = function(id) {
   });
 }
 ```
-In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the [Command](https://github.com/peasy/peasy-js/wiki/Command) constructor, in which we specify function implementations for ```_getRules()``` and ```_onValidationSuccess()```.
+In this example, we expose the submitCommand function from the OrderItemService prototype.  We then take advantage of the [Command](https://github.com/peasy/peasy-js/wiki/Command#via-the-command-constructor) constructor, in which we specify function implementations for ```_getRules()``` and ```_onValidationSuccess()```.
 
 Notice that within the submitCommand method, we capture a self reference that can later be consumed by the returned command, as the command methods require access to the business service's data proxy.
 
