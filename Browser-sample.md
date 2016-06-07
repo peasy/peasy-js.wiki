@@ -1,4 +1,6 @@
-Start by adding a script reference to [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js) or import it using your script loader of choice.  Alternatively, you can install peasy-js via [bower]().
+Start by adding a script reference to [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js) or import it using your script loader of choice.  
+
+Alternatively, you can install peasy-js via [bower](http://bower.io/): `bower install peasy-js`
 
 Next, create an example.js file and set a reference to or import it.  Alternatively, create an individual file for each module, and set a reference/import them accordingly.
 
