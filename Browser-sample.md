@@ -1,3 +1,5 @@
+This complete example can be viewed [here](http://plnkr.co/edit/IszynC?p=info).
+
 Start by adding a script reference to [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js) or import it using your script loader of choice.  
 
 Alternatively, you can install peasy-js via [bower](http://bower.io/): `bower install peasy-js`
