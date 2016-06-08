@@ -103,6 +103,8 @@ Accepts an object containing the members outlined below and returns a rule const
   - **functions** - an object containing the functions below
     - **_onValidate** (required) - represents the function that will be invoked by the rules engine. 
 
+Viewing the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule) showcases how to consume Rule.`extend()`.
+
 ### Testing a rule
 
 Here is how we can easily test the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule):
