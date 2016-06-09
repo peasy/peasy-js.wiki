@@ -4,7 +4,7 @@ Start by adding a script reference to [peasy.js](https://github.com/peasy/peasy-
 
 Alternatively, you can install peasy-js via [bower](http://bower.io/): `bower install peasy-js`
 
-Next, create an example.js file and set a reference to or import it.  Alternatively, create an individual file for each module, and set a reference/import them accordingly.
+Next, create an example.js file and set a script reference to or import it.  Alternatively, create an individual file for each module, and set a reference/import them accordingly.
 
 Within example.js, create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) with the following content:
 
