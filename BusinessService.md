@@ -60,7 +60,7 @@ Here is the general format:
 {
   params: ['id'],
   functions: {
-    _getRulesForInsertCommand: function(person, context, done) {},
+    _getRulesForInsertCommand: function(context, done) {},
     _onInsertCommandInitialization: function(context, done) {}
   }
 }
@@ -239,7 +239,7 @@ var CustomerService = BusinessService.extend({
       done(null, new ValidCityRule(person.city));
     }
   },{
-    _getRulesForUpdateCommand: function(person, context, done) {
+    _getRulesForUpdateCommand: function(context, done) {
       var person = this.data;
       done(null, new ValidCityRule(person.city));
     }
@@ -274,19 +274,19 @@ class CustomerService extends BusinessService {
     super(dataProxy);
   }
   
-  _getRulesForInsert(context, done) {
+  _getRulesForInsertCommand(context, done) {
     var person = this.data;
     done(null, new ValidCityRule(person.city));
   }
 
-  _getRulesForUpdate(context, done) {
+  _getRulesForUpdateCommand(context, done) {
     var person = this.data;
     done(null, new ValidCityRule(person.city));
   }
 }
 ```
 
-In the following example, we simply provide implementations for the ```_getRulesForInsert()``` and ```_getRulesForUpdate()``` functions and provide the rule that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
+In the following example, we simply provide implementations for the ```_getRulesForInsertCommand()``` and ```_getRulesForUpdateCommand()``` functions and provide the rule that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
 
 What we've essentially done is inject business rules into the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
@@ -380,10 +380,10 @@ var CustomerService = BusinessService.extend({
   functions: {
     _getRulesForUpdateCommand: function(context, done) {
       var person = this.data;
-      this.dataProxy.getById(person.id, function(err, person) {
+      this.dataProxy.getById(person.id, function(err, fetchedPerson) {
         done(null, [
-          new SomeRule(person),
-          new AnotherRule(person)
+          new SomeRule(fetchedPerson),
+          new AnotherRule(fetchedPerson)
         ]);
       });
     }
@@ -400,11 +400,11 @@ var CustomerService = function(dataProxy) {
 
 CustomerService.prototype = new BusinessService();
 CustomerService.prototype._getRulesForUpdateCommand = function(context, done) {
-      var person = this.data;
-  this.dataProxy.getById(person.id, function(err, person) {
+  var person = this.data;
+  this.dataProxy.getById(person.id, function(err, fetchedPerson) {
     done(null, [
-      new SomeRule(person),
-      new AnotherRule(person)
+      new SomeRule(fetchedPerson),
+      new AnotherRule(fetchedPerson)
     ]);
   });
 }
@@ -418,11 +418,12 @@ class CustomerService extends BusinessService {
     super(dataProxy);
   }
 
-  _getRulesForUpdate(person, context, done) {
-    this.dataProxy.getById(person.id, (err, person) => {
+  _getRulesForUpdate(context, done) {
+    var person = this.data;
+    this.dataProxy.getById(person.id, (err, fetchedPerson) => {
       done(null, [
-        new SomeRule(person),
-        new AnotherRule(person)
+        new SomeRule(fetchedPerson),
+        new AnotherRule(fetchedPerson)
       ])
     });
   }
