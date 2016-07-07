@@ -60,7 +60,7 @@ Here is the general format:
 {
   params: ['id'],
   functions: {
-    _getRulesForInsert: function(person, context, done) {},
+    _getRulesForInsertCommand: function(person, context, done) {},
     _onInsertCommandInitialization: function(context, done) {}
   }
 }
@@ -98,7 +98,7 @@ class CustomerService extends BusinessService {
 Accepts the id of the entity that you want to query and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
   1. **_onGetByIdCommandInitialization** for custom initialization logic.
-  2. **_getRulesForGetById** for business and validation rule retrieval.
+  2. **_getRulesForGetByIdCommand** for business and validation rule retrieval.
   3. **_getById** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied id to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.
@@ -107,7 +107,7 @@ The command subjects the supplied id to business and validation [rules](https://
 Returns a [command](https://github.com/peasy/peasy-js/wiki/Command) that delivers all values from a data source and is especially useful for lookup data.  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
   1. **_onGetAllCommandInitialization** for custom initialization logic.
-  2. **_getRulesForGetAll** for business and validation rule retrieval.
+  2. **_getRulesForGetAllCommand** for business and validation rule retrieval.
   3. **_getAll** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command invokes business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallcallback) function.
@@ -116,7 +116,7 @@ The command invokes business and validation [rules](https://github.com/peasy/pea
 Accepts an object that you want inserted into a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
   1. **_onInsertCommandInitialization** for custom initialization logic.
-  2. **_getRulesForInsert** for business and validation rule retrieval.
+  2. **_getRulesForInsertCommand** for business and validation rule retrieval.
   3. **_insert** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied object to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [insert](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertobject-callback) function.
@@ -125,7 +125,7 @@ The command subjects the supplied object to business and validation [rules](http
 Accepts an object that you want updated within a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
   1. **_onUpdateCommandInitialization** for custom initialization logic.
-  2. **_getRulesForUpdate** for business and validation rule retrieval.
+  2. **_getRulesForUpdateCommand** for business and validation rule retrieval.
   3. **_update** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied object to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#updateobject-callback) function.
@@ -134,7 +134,7 @@ The command subjects the supplied object to business and validation [rules](http
 Accepts the id of the entity that you want to delete from the data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
   1. **_onDestroyCommandInitialization** for custom initialization logic.
-  2. **_getRulesForDestroy** for business and validation rule retrieval.
+  2. **_getRulesForDestroyCommand** for business and validation rule retrieval.
   3. **_destroy** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied id to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [destroy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#destroyid-callback) function.
@@ -150,11 +150,11 @@ Accepts an object containing the members outlined below and returns an object co
 var result = BusinessService.extend({
   params: ['dataProxy'],
   functions: {
-    _getRulesForInsert: function(data, context, done) {
-      done(null, new SomeRuleForInsertValidation(data));
+    _getRulesForInsertCommand: function(context, done) {
+      done(null, new SomeRuleForInsertValidation(this.data));
     },
-    _getRulesForUpdate: function(data, context, done) {
-      done(null, new SomeRuleForUpdateValidation(data, this.dataProxy));
+    _getRulesForUpdateCommand: function(context, done) {
+      done(null, new SomeRuleForUpdateValidation(this.data, this.dataProxy));
     }
   }
 });
@@ -234,11 +234,13 @@ Let's consume the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: {
-    _getRulesForInsert: function(person, context, done) {
+    _getRulesForInsertCommand: function(context, done) {
+      var person = this.data;
       done(null, new ValidCityRule(person.city));
     }
   },{
-    _getRulesForUpdate: function(person, context, done) {
+    _getRulesForUpdateCommand: function(person, context, done) {
+      var person = this.data;
       done(null, new ValidCityRule(person.city));
     }
   }
@@ -254,10 +256,12 @@ var CustomerService = function(dataProxy) {
 }
 
 CustomerService.prototype = new BusinessService();
-CustomerService.prototype._getRulesForInsert = function(person, context, done) {
+CustomerService.prototype._getRulesForInsertCommand = function(context, done) {
+  var person = this.data;
   done(null, new ValidCityRule(person.city));
 }
-CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
+CustomerService.prototype._getRulesForUpdateCommand = function(context, done) {
+  var person = this.data;
   done(null, new ValidCityRule(person.city));
 }
 ```
@@ -270,11 +274,13 @@ class CustomerService extends BusinessService {
     super(dataProxy);
   }
   
-  _getRulesForInsert(person, context, done) {
+  _getRulesForInsert(context, done) {
+    var person = this.data;
     done(null, new ValidCityRule(person.city));
   }
 
-  _getRulesForUpdate(person, context, done) {
+  _getRulesForUpdate(context, done) {
+    var person = this.data;
     done(null, new ValidCityRule(person.city));
   }
 }
@@ -293,14 +299,16 @@ Here's how that looks:
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: {
-    _getRulesForInsert: function(person, context, done) {
+    _getRulesForInsertCommand: function(context, done) {
+      var person = this.data;
       done(null, [
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
       ]);
     }
   },{
-    _getRulesForUpdate: function(person, context, done) {
+    _getRulesForUpdateCommand: function(context, done) {
+      var person = this.data;
       done(null, [
         new ValidCityRule(person.city),
         new PersonNameRule(person.name)
@@ -319,13 +327,15 @@ var CustomerService = function(dataProxy) {
 }
 
 CustomerService.prototype = new BusinessService();
-CustomerService.prototype._getRulesForInsert = function(person, context, done) {
+CustomerService.prototype._getRulesForInsertCommand = function(context, done) {
+  var person = this.data;
   done(null, [
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
   ]);
 }
-CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
+CustomerService.prototype._getRulesForUpdateCommand = function(context, done) {
+  var person = this.data;
   done(null, [
     new ValidCityRule(person.city),
     new PersonNameRule(person.name)
@@ -341,14 +351,16 @@ class CustomerService extends BusinessService {
     super(dataProxy);
   }
   
-  _getRulesForInsert(person, context, done) {
+  _getRulesForInsertCommand(context, done) {
+    var person = this.data;
     done(null, [
       new ValidCityRule(person.city),
       new PersonNameRule(person.name)
     ]);
   }
 
-  _getRulesForUpdate(person, context, done) {
+  _getRulesForUpdateCommand(context, done) {
+    var person = this.data;
     done(null, [
       new ValidCityRule(person.city),
       new PersonNameRule(person.name)
@@ -366,7 +378,8 @@ Here's how that might look:
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: {
-    _getRulesForUpdate: function(person, context, done) {
+    _getRulesForUpdateCommand: function(context, done) {
+      var person = this.data;
       this.dataProxy.getById(person.id, function(err, person) {
         done(null, [
           new SomeRule(person),
@@ -386,7 +399,8 @@ var CustomerService = function(dataProxy) {
 }
 
 CustomerService.prototype = new BusinessService();
-CustomerService.prototype._getRulesForUpdate = function(person, context, done) {
+CustomerService.prototype._getRulesForUpdateCommand = function(context, done) {
+      var person = this.data;
   this.dataProxy.getById(person.id, function(err, person) {
     done(null, [
       new SomeRule(person),
