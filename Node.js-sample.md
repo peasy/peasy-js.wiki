@@ -117,7 +117,8 @@ var PersonNameRule = require('./personNameRule');
 
 var PersonService = BusinessService.extend({
   functions: {
-    _getRulesForInsert: function(person, context, done) {
+    _getRulesForInsertCommand: function(context, done) {
+      var person = this.data;
       done(null, new PersonNameRule(person.name));
     }
   }
@@ -183,7 +184,8 @@ var ValidCityRule = require('./validCityRule');
 
 var PersonService = BusinessService.extend({
   functions: {
-    _getRulesForInsert: function(person, context, done) {
+    _getRulesForInsertCommand: function(context, done) {
+      var person = this.data;
       done(null, [
         new PersonNameRule(person.name),
         new ValidCityRule(person.city)
