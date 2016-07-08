@@ -442,7 +442,8 @@ Below are examples that inject initialization behavior into the command executio
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: {
-    _onInsertCommandInitialization: function(orderItem, context, done) {
+    _onInsertCommandInitialization: function(context, done) {
+      var orderItem = this.data;
       orderItem.status = STATUS.pending;
       orderItem.createdDate = new Date();
       done();
@@ -451,13 +452,14 @@ var OrderItemService = BusinessService.extend({
 }).service;
 ```
 
-In this example we provide an implementation for BusinessService.```_onInsertCommandInitialization()``` and set some default values to satisfy  required fields that may not have been set by the consumer of the application.  
+In this example we provide an implementation for BusinessService.```_onInsertCommandInitialization()``` and set some default values to satisfy required fields that may not have been set by the consumer of the application.  
 
 ###### Whitelisting fields example
 ```javascript
 var OrderItemService = BusinessService.extend({
   functions: {
-    _onUpdateCommandInitialization: function(orderItem, context, done) {
+    _onUpdateCommandInitialization: function(context, done) {
+      var orderItem = this.data;
       var allowableFields = ['id', 'quantity'];
       Object.keys(orderItem).forEach(function(field) {
         if (allowableFields.indexOf(field) === -1) {
@@ -481,7 +483,8 @@ Here is an example that allows you to achieve this behavior:
 ```javascript
 var CustomerService = BusinessService.extend({
   functions: {
-    _destroy: function(id, context, done) {
+    _destroy: function(context, done) {
+      var id = this.id;
       var onComplete = function(err, result) {
         done(err, result);
         console.log("DELETE COMPLETE");
@@ -502,7 +505,8 @@ var CustomerService = function(dataProxy) {
 }
 
 CustomerService.prototype = new BusinessService();
-CustomerService.prototype._destroy = function(id, context, done) {
+CustomerService.prototype._destroy = function(context, done) {
+  var id = this.id;
   var onComplete = function(err, result) {
     done(err, result);
     console.log("DELETE COMPLETE");
@@ -519,7 +523,8 @@ class CustomerService extends BusinessService {
     super(dataProxy);
   }
 
-  _destroy(id, context, done) {
+  _destroy(context, done) {
+    var id = this.id;
     var onComplete = function(err, result) {
       done(err, result);
       console.log("DELETE COMPLETE");
