@@ -124,7 +124,7 @@ var customerDataProxy = function() {
 
   function getAll(done) {
     mongodb.connect(connectionString, function(err, db) {
-      if (err) { done(err); }
+      if (err) { return done(err); }
       var collection = db.collection('customers');
       collection.find({}).toArray(function(err, data) {
         db.close();
@@ -135,7 +135,7 @@ var customerDataProxy = function() {
 
   function getById(id, done) {
     mongodb.connect(connectionString, function(err, db) {
-      if (err) { done(err); }
+      if (err) { return done(err); }
       var collection = db.collection('customers');
       var oId = new objectId(id);
       collection.findOne({_id: oId}, function(err, data) {
@@ -147,7 +147,7 @@ var customerDataProxy = function() {
 
   function insert(data, done) {
     mongodb.connect(connectionString, function(err, db) {
-      if (err) { done(err); }
+      if (err) { return done(err); }
       var collection = db.collection('customers');
       collection.insert(data, function(err, data) {
         db.close();
@@ -158,7 +158,7 @@ var customerDataProxy = function() {
 
   function update(data, done) {
     mongodb.connect(connectionString, function(err, db) {
-      if (err) { done(err); }
+      if (err) { return done(err); }
       var collection = db.collection('customers');
       collection.update({_id: objectId(data._id)}, data, function(err, data) {
         db.close();
@@ -169,7 +169,7 @@ var customerDataProxy = function() {
 
   function destroy(id, done) {
     mongodb.connect(connectionString, function(err, db) {
-      if (err) { done(err); }
+      if (err) { return done(err); }
       var collection = db.collection('customers');
       collection.remove({_id: objectId(id)}, function(err, data) {
         db.close();
