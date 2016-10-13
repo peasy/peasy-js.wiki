@@ -21,7 +21,7 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 ### Creating a rule
 
 To create a rule:
-* Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/src/peasy.js).
+* Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
 * Create a constructor function by invoking Rule.[```extend()```](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#extendcallback), and supply an object with the following configuration:
   - **association** (optional) - a string that associates an instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
