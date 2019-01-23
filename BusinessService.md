@@ -1,8 +1,8 @@
 [BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) is the main actor within the  peasy-js framework.  A business service implementation exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/peasy-js/wiki/Command) functions (defined by you).
 
-BusinessService is responsible for exposing [commands](https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.  
+BusinessService is responsible for exposing [commands](https://github.com/peasy/peasy-js/wiki/Command) that subject [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) operations (and other logic) to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) rules via the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/command#command-execution-pipeline) before execution.
 
-The commands returned by the functions can be asynchronously consumed by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
+The commands returned by the functions can be asynchronously consumed by [multiple clients](https://github.com/peasy/peasy-js/wiki/Multiple-client-support).  You can think of a an implementation of BusinessService as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/BusinessService#sample-consumption-scenario)
 * [Creating a business service](https://github.com/peasy/peasy-js/wiki/BusinessService#creating-a-business-service)
@@ -39,9 +39,9 @@ command.execute().then(result => {
 });
 ```
 
-In the above example, an instance of a customer service is created and supplied with a required [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).  
+In the above example, an instance of a customer service is created and supplied with a required [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy).
 
-Next, an insert command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [rule(s)](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.  
+Next, an insert command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [rule(s)](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.
 
 Finally, the command is executed via the Command.[```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) method, which requires a callback function that accepts the ```err``` and ```result``` parameters.  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of validation rule executions.
 
@@ -49,40 +49,51 @@ Finally, the command is executed via the Command.[```execute()```](https://githu
 
 To create a business service:
 * Import or reference peasy-js.[BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
-* Create a constructor function by invoking BusinessService[.```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions), and supply an object containing the following configuration:
+* If using ES6 or TypeScript, inherit from BusinessServiceBase
+
+  ###### ES6
+
+  ```javascript
+  class CustomerService extends BusinessService {
+    constructor(dataProxy) {
+      super(dataProxy);
+    }
+  }
+  ```
+
+  ###### TypeScript
+
+  ```javascript
+  class PersonService extends BusinessService<IPerson, number> {
+    constructor(dataProxy: IDataProxy<IPerson, number>) {
+      super(dataProxy);
+    }
+  }
+  ```
+
+* OR, use the peasy-js API and create a constructor function by invoking BusinessService[.```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions), and supply an object containing the following configuration:
 
   - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a service.
   - **functions** (optional) - represents an object containing the BusinessService functions to provide implementations for.
 
-Here is the general format:
+  Here is the general format:
 
-```javascript
-{
-  params: ['id'],
-  functions: {
-    _getRulesForInsertCommand: function(context, done) {},
-    _onInsertCommandInitialization: function(context, done) {}
+  ```javascript
+  {
+    params: ['id'],
+    functions: {
+      _getRulesForInsertCommand: function(context, done) {},
+      _onInsertCommandInitialization: function(context, done) {}
+    }
   }
-}
-```
-
-Here is a sample service implementation:
+  ```
 
 
-###### ES6 & TypeScript
+  ###### peasy-js API
 
-```javascript
-class CustomerService extends BusinessService {
-  constructor(dataProxy) {
-    super(dataProxy);
-  }
-}
-```
-
-###### ES5
-```javascript
-var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
-```
+  ```javascript
+  var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
+  ```
 
 ### Public functions (instance)
 
@@ -131,7 +142,7 @@ Accepts the id of the entity that you want to delete from the data store and ret
 
 The command subjects the supplied id to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [destroy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#destroyid-callback) function.
 
-### Public functions (static)
+### Public functions (static) - (for peasy-js API)
 
 #### extend(options)
 Accepts an object containing the members outlined below and returns an object containing the business service constructor and [createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) functions:

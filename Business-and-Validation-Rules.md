@@ -152,7 +152,7 @@ var CanDeleteOrderItemRule = Rule.extend({
 ###### ES6
 
 ```javascript
-class CanDeleteOrderItemRule extends peasy.Rule {
+class CanDeleteOrderItemRule extends Rule {
   constructor(itemId, orderItemDataProxy) {
     super();
     this.itemId = itemId;
@@ -177,7 +177,7 @@ class CanDeleteOrderItemRule extends Rule {
     super();
   }
 
-  _onValidate(): Promise<void> {
+  protected _onValidate(): Promise<void> {
     return this.orderItemDataProxy.getById(this.itemId).then(item => {
       if (item.status === 'Shipped') {
         this._invalidate("This item has been shipped and cannot be deleted");
@@ -205,12 +205,13 @@ rule.validate().then(() => {
 
 ### Chaining rules
 
-Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```peasy-js.Rule``` exposes ```IfValidThenValidate()```, which accepts a single or an ```array``` of ```peasy-js.Rule```, and will only be validated in the event that the parent rule's validation is successful.  
+Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```peasy-js.Rule``` exposes ```IfValidThenValidate()```, which accepts a single or an ```array``` of ```peasy-js.Rule```, and will only be validated in the event that the parent rule's validation is successful.
 
 Let's take a look at an example:
 
 ```javascript
 function getRulesForInsert(data, context) {
+
   var rule = new SomeRule(data)
     .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy));
 
