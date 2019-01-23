@@ -47,15 +47,11 @@ Creating a data proxy is simple.  Create an object with the [functions](https://
 
 Below are sample implementations written using different javascript flavors:
 
-### Sample implementation using MongoDB
-### Sample implementation serving as an in-memory data store
-### Sample HTTP implementation
-
 - [MongoDB]() data proxy (ES5 syntax)
 - [In-Memory]() data proxy (ES6 syntax)
 - [HTTP]() data proxy (TypeScript)
 
-### Sample implementation using MongoDB
+### MongoDB implementation sample
 
 The following code sample shows what an implementation of data proxy serving as a customer data store might look like using [MongoDB](https://www.mongodb.com/).  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
@@ -144,7 +140,7 @@ var customerDataProxy = function() {
 };
 ```
 
-### Sample implementation serving as an in-memory data store (ES6)
+### In-memory data store implementation sample (ES6)
 
 Below is an example of an in-memory data proxy implementation.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
@@ -195,7 +191,7 @@ class PersonDataProxy {
 }
 ```
 
-### Sample HTTP implementation (TypeScript)
+### HTTP implementation sample (TypeScript)
 
 The following code sample shows what an implementation of data proxy serving as an HTTP proxy to invoke operations against an endpoint representing people.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
