@@ -30,7 +30,7 @@ var service = new CustomerService(new CustomerHttpDataProxy());
 var customer = { name:  "Frank Zappa" };
 var command = service.insertCommand(customer);
 
-command.execute(function(err, result) {
+command.execute().then(result => {
   if (result.success) {
     customer = result.value;
   } else {
@@ -52,9 +52,9 @@ To create a business service:
 * Create a constructor function by invoking BusinessService[.```extend()```](https://github.com/peasy/peasy-js/wiki/BusinessService#extendoptions), and supply an object containing the following configuration:
 
   - **params** (optional) - represents an array of strings representing the named arguments expected to be passed to the constructor of a service.
-  - **functions** (optional) - represents an object containing the BusinessService functions to provide implementations for.  
+  - **functions** (optional) - represents an object containing the BusinessService functions to provide implementations for.
 
-Here is the general format: 
+Here is the general format:
 
 ```javascript
 {
@@ -68,22 +68,8 @@ Here is the general format:
 
 Here is a sample service implementation:
 
-```javascript
-var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
-```
 
-If classical inheritance is your thing:
-
-###### ES5
-```javascript
-var CustomerService = function(dataProxy) {
-  BusinessService.call(this, dataProxy);
-}
-
-CustomerService.prototype = new BusinessService();
-```
-
-###### ES6
+###### ES6 & TypeScript
 
 ```javascript
 class CustomerService extends BusinessService {
@@ -92,6 +78,12 @@ class CustomerService extends BusinessService {
   }
 }
 ```
+
+###### ES5
+```javascript
+var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
+```
+
 ### Public functions (instance)
 
 #### getByIdCommand(id)
@@ -145,16 +137,16 @@ The command subjects the supplied id to business and validation [rules](https://
 Accepts an object containing the members outlined below and returns an object containing the business service constructor and [createCommand](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) functions:
   * **params** (optional) an array of strings representing the arguments expected to be passed to the constructor of a business service.
   * **functions** (optional) an object containing the function implementations for BusinessBase that you choose to supply functionality for.
- 
+
 ```javascript
 var result = BusinessService.extend({
   params: ['dataProxy'],
   functions: {
-    _getRulesForInsertCommand: function(context, done) {
-      done(null, new SomeRuleForInsertValidation(this.data));
+    _getRulesForInsertCommand: function(data, context) {
+      return Promise.resolve(new SomeRuleForInsertValidation(data));
     },
-    _getRulesForUpdateCommand: function(context, done) {
-      done(null, new SomeRuleForUpdateValidation(this.data, this.dataProxy));
+    _getRulesForUpdateCommand: function(data, context) {
+      return Promise.resolve(new SomeRuleForUpdateValidation(data, this.dataProxy));
     }
   }
 });
@@ -162,7 +154,7 @@ var result = BusinessService.extend({
 console.log(result); // prints -> { createCommand: [Function], service: [Function] }
 ```
 
-In the above example, an invocation of BusinessService.```extend()``` accepts an object containing ```params``` and ```functions```. 
+In the above example, an invocation of BusinessService.```extend()``` accepts an object containing ```params``` and ```functions```.
 
 Notice that the result from the invocation results in an object containing the following functions:
   * [**createCommand()**](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) - allows you to easily extend your business services by dynamically exposing [custom command](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) functions on your behalf in a [chainable](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-chaining-example) fashion.

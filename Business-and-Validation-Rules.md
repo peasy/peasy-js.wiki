@@ -1,6 +1,6 @@
 When a [command](https://github.com/peasy/peasy-js/wiki/Command) is invoked, its arguments are subjected to business and validation rules. These rules are generally considered to be rules that govern changing the state of data.
 
-Business and validation rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
+Business and validation rules cover a wide array of use cases.  For example, you may want a business rule that verifies that new customers are at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.
 
 You may also want authorization rules to allow or prohibit access to particular service [commands](https://github.com/peasy/peasy-js/wiki/Command).  For example, administrators might be the only users that can insert or update product information.
 
@@ -26,47 +26,11 @@ To create a rule:
   - **association** (optional) - a string that associates an instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
   - **functions** - an object containing the functions below
-    - **_onValidate** (required) - represents the function that will be invoked by the rules engine. 
+    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.
 
 Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
 
 ##### ValidCityVerificationRule
-
-```javascript
-var ValidCityVerificationRule = Rule.extend({
-  association: "city",
-  params: ['city'],
-  functions: {
-    _onValidate: function(done) {
-      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-      if (validCities.indexOf(this.city) === -1) {
-        this._invalidate("The city specified is invalid.");
-      }
-      done();
-    }
-  }
-});
-```
-
-If classical inheritance is your thing:
-
-###### ES5
-
-```javascript
-var ValidCityVerificationRule = function(city) {
-  Rule.call(this, { association: "city "});
-  this.city = city;
-};
-
-ValidCityVerificationRule.prototype = new Rule();
-ValidCityVerificationRule.prototype._onValidate = function(done) {
-  var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-  if (validCities.indexOf(this.city) === -1) {
-    this._invalidate("The city specified is invalid.");
-  }
-  done();
-};
-```
 
 ###### ES6
 
@@ -77,31 +41,66 @@ class ValidCityVerificationRule extends Rule {
     this.association = "city";
     this.city = city;
   }
-  
-  _onValidate(done) {
+
+  _onValidate() {
     var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
     if (validCities.indexOf(this.city) === -1) {
       this._invalidate("The city specified is invalid.");
     }
-    done(); 
+    return Promise.resolve();
   }
 }
+```
+###### TypeScript
+
+```javascript
+  class ValidCityVerificationRule extends Rule {
+    constructor(private city) {
+      super();
+      this.association = "city";
+    }
+
+    _onValidate(): Promise<void> {
+      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+      if (validCities.indexOf(this.city) === -1) {
+        this._invalidate("The city specified is invalid.");
+      }
+      return Promise.resolve();
+    }
+  }
+```
+
+###### ES5
+```javascript
+var ValidCityVerificationRule = Rule.extend({
+  association: "city",
+  params: ['city'],
+  functions: {
+    _onValidate: function(city) {
+      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+      if (validCities.indexOf(city) === -1) {
+        this._invalidate("The city specified is invalid.");
+      }
+      return Promise.resolve();
+    }
+  }
+});
 ```
 
 ### Public functions (instance)
 
-#### validate(callback)
+#### validate()
 
 Asynchronously executes the ```_onValidate()``` function, resulting in rule.```valid``` being set to a boolean value.
 
 ### Public functions (static)
 
-#### extend(callback)
+#### extend()
 Accepts an object containing the members outlined below and returns a rule constructor function:
  - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
   - **functions** - an object containing the functions below
-    - **_onValidate** (required) - represents the function that will be invoked by the rules engine. 
+    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.
 
 Viewing the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule) showcases how to consume Rule.`extend()`.
 
@@ -111,7 +110,7 @@ Here is how we can easily test the [ValidCityVerificationRule](https://github.co
 
 ```javascript
 var rule = new ValidCityVerificationRule('Neeww Yorck');
-rule.validate(function() {
+rule.validate().then(() => {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
   expect(error.association).toEqual("city");
@@ -119,7 +118,7 @@ rule.validate(function() {
 });
 
 var rule = new ValidCityVerificationRule('New York');
-rule.validate(function() {
+rule.validate().then(() => {
   expect(rule.errors.length).toEqual(0);
 });
 ```
@@ -136,13 +135,11 @@ var Rule = require('peasy-js').Rule;
 var CanDeleteOrderItemRule = Rule.extend({
   params: ['itemId', 'orderItemDataProxy'],
   functions: {
-    _onValidate: function(done) {
-      var self = this;
-      this.orderItemDataProxy.getById(this.itemId, function(err, item) {
+    _onValidate: function(itemId, orderItemDataProxy) {
+      return orderItemDataProxy.getById(this.itemId).then(item => {
         if (item.status === 'Shipped') {
-          self._invalidate("This item has been shipped and cannot be deleted");
+          this._invalidate("This item has been shipped and cannot be deleted");
         }
-        done();
       });
     }
   }
@@ -153,20 +150,20 @@ module.exports = CanDeleteOrderItemRule;
 ```
 
 Testing the rule ...
+
 ```javascript
 var proxy = {
-  getById: function(id, done) {
-    done(null, { status: 'Shipped'});
+  getById: function(id) {
+    return Promise.resolve({ status: 'Shipped'});
   }
 };
 
 var rule = new CanDeleteOrderItemRule(1, proxy);
-rule.validate(function() {
+rule.validate().then(() => {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];
   expect(error.message).toEqual("This item has been shipped and cannot be deleted");
 });
-
 ```
 
 ### Chaining rules
@@ -176,9 +173,11 @@ Business rule execution can be expensive, especially if a rule requires data fro
 Let's take a look at an example:
 
 ```javascript
-function getRulesForInsert(data, context, done) {
-  done(null, new SomeRule(data)
-               .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)));
+function getRulesForInsert(data, context) {
+  var rule = new SomeRule(data)
+    .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy));
+
+  return Promise.resolve(rule);
 }
 ```
 
@@ -189,13 +188,12 @@ It's important to note that the error message of a parent rule will be set to it
 Let's look at another example and introduce another rule that's really expensive to validate, as it requires getting data from two data proxies.
 
 ```javascript
-function getRulesForInsert(data, context, done) {
-  done(null, new SomeRule(data)
-               .ifValidThenValidate([
-                 new ExpensiveRule(data, this.someDataProxy),
-                 new TerriblyExpensiveRule(data, this.anotherDataProxy, this.yetAnotherDataProxy)
-               ])
-      );
+function getRulesForInsert(data, context) {
+  return Promise.resolve(new SomeRule(data)
+    .ifValidThenValidate([
+      new ExpensiveRule(data, this.someDataProxy),
+      new TerriblyExpensiveRule(data, this.anotherDataProxy, this.yetAnotherDataProxy)
+    ]));
 }
 ```
 
@@ -203,21 +201,27 @@ In this example, both ExpensiveRule and TerriblyExpensiveRule will only be valid
 
 Here's how that would look:
 ```javascript
-function getRulesForInsert(data, context, done) {
-  done(null, new someRule(data)
-             .ifValidThenValidate(new ExpensiveRule(data, this.someDataProxy)
-                                        .ifValidThenValidate(new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy))));
+function getRulesForInsert(data, context) {
+  var rule = new someRule(data)
+    .ifValidThenValidate(
+      new ExpensiveRule(data, this.someDataProxy)
+        .ifValidThenValidate(
+          new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy)
+        )
+    );
+
+  return Promise.resolve(rule);
 }
 ```
 or alternatively ...
 ```javascript
-function getRulesForInsert(data, context, done) {
+function getRulesForInsert(data, context) {
   var rule = new SomeRule(data);
   var expensiveRule = new ExpensiveRule(data, this.someDataProxy);
   var terriblyExpense = new TerriblyExpensiveRule(data, this.someDataProxy, this.anotherDataProxy);
   rule.ifValidThenValidate(expensiveRule);
   expensiveRule.ifValidThenValidate(terriblyExpense);
-  done([rule]);
+  return Promise.resolve(rule);
 }
 ```
 
@@ -228,8 +232,8 @@ Sometimes you might want to execute some logic based on the failed validation of
 Here's how that might look:
 
 ```javascript
-function getRulesForInsert(data, context, done) {
-  done(null, new SomeRule(data).IfInvalidThenExecute(function(rule) {
+function getRulesForInsert(data, context) {
+  return Promise.resolve(new SomeRule(data).IfInvalidThenExecute(function(rule) {
     this.logger.logError(rule.errors);
   }));
 }
@@ -242,8 +246,8 @@ Sometimes you might want to execute some logic based on the successful validatio
 Here's how that might look:
 
 ```javascript
-function getRulesForInsert(data, context, done) {
-  done(null, new SomeRule(data).IfValidThenExecute(function(rule) {
+function getRulesForInsert(data, context) {
+  return Promise.resolve(new SomeRule(data).IfValidThenExecute(function(rule) {
     this.logger.logSuccess("Your success details");
   }));
 }

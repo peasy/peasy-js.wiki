@@ -1,67 +1,98 @@
-This complete example can be viewed on [plnkr](http://plnkr.co/edit/IszynC?p=info).
+This sample covers peasy-js 2.0 with ES6 syntax.  For earlier release documentation, see []
 
-Start by adding a script reference to [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js) or import it using your script loader of choice.  
+This is the simplest possible example, which uses a reference to the peasy-js library and requires no transpilation or script loaders on your part.  This complete sample can be viewed on [plnkr](http://plnkr.co/edit/g6OMwaT19NdRmcT8WJGV?p=info).
 
-Alternatively, you can install peasy-js via [bower](http://bower.io/): `bower install peasy-js`
+If you would rather follow along using a package manager, feel free to install peasy-js with yarn or npm:
 
-Next, create an example.js file and set a script reference to or import it.  Alternatively, create an individual file for each module, and set script references to/import them accordingly.
+- Install with yarn: ```yarn add peasy-js```.
+- Install with npm: ```npm install peasy-js```.
 
-Within example.js, create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) with the following content:
+Start by creating the following html file (index.html) with the following snippet, which adds a script reference to [peasy.js](https://github.com/peasy/peasy-js/blob/master/dist/peasy.js) and the other files that we'll be creating:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="peasy.js"></script>
+    <script src="personDataProxy.js"></script>
+    <script src="personNameRule.js"></script>
+    <script src="validCityRule.js"></script>
+    <script src="personService.js"></script>
+    <script src="example.js"></script>
+  </head>
+  <body>
+    <h3>Run your console debugger to see the output</h3>
+  </body>
+</html>
+```
+
+Next create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) by creating a file (personDataProxy.js) with the following content:
 
 ```javascript
 // personDataProxy.js
 
-var PersonDataProxy = function() {
+class PersonDataProxy {
 
-  this.data = [];
+  constructor() {
+    this.data = [];
+  }
 
-  this.getById = function(id, done) {
-    var person = this.findBy(id);
-    done(null, person);
-  };
+  getById(id) {
+    var person = this._findBy(id);
+    return Promise.resolve(person);
+  }
 
-  this.getAll = function(done) {
-    done(null, this.data);
-  };
+  getAll() {
+    return Promise.resolve(this.data);
+  }
 
-  this.insert = function(data, done) {
+  insert(data) {
     data.id = this.data.length + 1;
-    this.data.push(data);
-    done(null, data);
-  };
+    var newPerson = Object.assign({}, data);
+    this.data.push(newPerson);
+    return Promise.resolve(newPerson);
+  }
 
-  this.update = function(data, done) {
-    var person = this.findBy(data.id);
-    person.name = data.name;
-    done(null, person);
-  };
+  update(data) {
+    var person = this._findBy(data.id);
+    Object.assign(person, data);
+    return Promise.resolve(person);
+  }
 
-  this.destroy = function(id, done) {
-    var person = this.findBy(id);
+  destroy(id) {
+    var person = this._findBy(id);
     var index = this.data.indexOf(person);
     this.data.splice(index, 1);
-    done();
-  };
+    return Promise.resolve();
+  }
 
-  this.findBy = function(id) {
+  _findBy(id) {
     var person = this.data.filter((function(p) {
       return p.id === id;
     }))[0];
     return person;
-  };
+  }
 
-};
+}
+
 ```
 
-Next create a [business service](https://github.com/peasy/peasy-js/wiki/BusinessService), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
+Then, create a [business service](https://github.com/peasy/peasy-js/wiki/BusinessService) file (personService.js), which exposes CRUD commands responsible for subjecting data proxy invocations to business rules before execution:
 
 ```javascript
 // personService.js
 
-var PersonService = peasy.BusinessService.extend().service;
+class PersonService extends peasy.BusinessService {
+
+  constructor(dataProxy) {
+    super(dataProxy);
+  }
+
+}
+
 ```
 
-Now let's consume our PersonService by adding the following contents:
+Now let's consume our PersonService by creating a file (example.js) with the following contents:
 
 ```javascript
 // example.js
@@ -69,46 +100,60 @@ Now let's consume our PersonService by adding the following contents:
 var personService = new PersonService(new PersonDataProxy());
 var command = personService.insertCommand({name: "James Morrison"});
 
-command.execute(function(err, result) {
+command.execute().then(result => {
   if (result.success) {
     console.log(result.value); // prints the inserted object with the assigned id
   }
 });
+
 ```
 
-Take a moment and run the application to view the output in your browser console.
+Take a moment and run the application to view the output in your browser console (Note: you will see 404's returned for the files referenced in index.html that we have not yet created - they will disappear soon).
 
-Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
+Let's create a [business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) file (personNameRule.js) whose execution must be successful before the call to inject dataproxy.insert() function is invoked.
+
 ```javascript
 // personNameRule.js
-var PersonNameRule = peasy.Rule.extend({
-  association: "name",
-  params: ['name'],
-  functions: {
-    _onValidate: function(done) {
-      if (this.name === "Jimi Hendrix") {
-        this._invalidate("Name cannot be Jimi Hendrix");
-      }
-      done();
-    }
+
+class PersonNameRule extends peasy.Rule {
+
+  constructor(name) {
+    super();
+    this.name = name;
+    this.association = "name"; // optional
   }
-});
-``` 
+
+  _onValidate() {
+    if (this.name === "Jimi Hendrix") {
+      this._invalidate("Name cannot be Jimi Hendrix");
+    }
+    return Promise.resolve();
+  }
+}
+
+```
+
 And wire it up in our PersonService to ensure that it gets fired before inserts:
+
 ```javascript
 // personService.js
 
-var PersonService = peasy.BusinessService.extend({
-  functions: {
-    _getRulesForInsertCommand: function(context, done) {
-      var person = this.data;
-      done(null, new PersonNameRule(person.name));
-    }
-  }
-}).service;
-```
+class PersonService extends peasy.BusinessService {
 
+  constructor(dataProxy) {
+    super(dataProxy);
+  }
+
+  _getRulesForInsertCommand(person, context) {
+    return Promise.resolve([
+      new PersonNameRule(person.name)
+    ]);
+  }
+}
+
+```
 And update our testing code
+
 ```javascript
 // example.js
 
@@ -116,53 +161,64 @@ var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 var command = personService.insertCommand({name: "Jimi Hendrix"});
 
-command.execute(function(err, result) {
+command.execute().then(result => {
   if (result.success) {
     console.log(result.value);
   } else {
     console.log(result.errors[0]); // prints {association: "name", message: "Name cannot be Jimi Hendrix"}
   }
 });
+
 ```
 
 Take a moment and run the application to view the output in your browser console.
 
 Let's create one more [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules), just for fun:
+
 ```javascript
 // validCityRule.js
 
-var ValidCityRule = peasy.Rule.extend({
-  association: "city",
-  params: ['city'],
-  functions: {
-    _onValidate: function(done) {
-      if (this.city === "Nowhere") {
-        this._invalidate("Nowhere is not a city");
-      }
-      done();
-    }
+class ValidCityRule extends peasy.Rule {
+
+  constructor(city) {
+    super();
+    this.city = city;
+    this.association = "city"; // optional
   }
-});
+
+  _onValidate() {
+    if (this.city === "Nowhere") {
+      this._invalidate("Nowhere is not a city");
+    }
+    return Promise.resolve();
+  }
+}
+
 ```
 
 We'll associate this one with inserts too:
+
 ```javascript
 // personService.js
 
-var PersonService = peasy.BusinessService.extend({
-  functions: {
-    _getRulesForInsertCommand: function(context, done) {
-      var person = this.data;
-      done(null, [
-        new PersonNameRule(person.name),
-        new ValidCityRule(person.city)
-      ]);
-    }
+class PersonService extends peasy.BusinessService {
+
+  constructor(dataProxy) {
+    super(dataProxy);
   }
-}).service;
+
+  _getRulesForInsertCommand(person, context) {
+    return Promise.resolve([
+      new PersonNameRule(person.name),
+      new ValidCityRule(person.city)
+    ]);
+  }
+}
 
 ```
+
 And update our testing code
+
 ```javascript
 // example.js
 
@@ -170,7 +226,7 @@ var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 var command = personService.insertCommand({name: "Jimi Hendrix", city: "Nowhere"});
 
-command.execute(function(err, result) {
+command.execute().then(result => {
   if (result.success) {
     console.log(result.value);
   } else {
@@ -183,13 +239,14 @@ command.execute(function(err, result) {
 Take a moment and run the application to view the output in your browser console.
 
 Finally, let's pass in valid data and watch it be a success
+
 ```javascript
 // example.js
 var dataProxy = new PersonDataProxy();
 var personService = new PersonService(dataProxy);
 var command = personService.insertCommand({name: "James Hendrix", city: "Madison"});
 
-command.execute(function(err, result) {
+command.execute().then(result => {
   if (result.success) {
     console.log(result.value); // prints the inserted object with the assigned id
   } else {
@@ -197,4 +254,11 @@ command.execute(function(err, result) {
   }
 });
 ```
+
 Take a moment and run the application to view the output in your browser console.
+
+Want to learn more?
+
+- View this sample in [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample)
+- View this sample in ES6 consuming it from [node.js](https://github.com/peasy/peasy-js/wiki/Node.js-sample)
+- View angular, react, and nodejs sample applications that consume business logic written with peasy-js [here](https://github.com/peasy/peasy-js-samples).

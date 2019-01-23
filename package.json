@@ -1,0 +1,8 @@
+{
+  "name": "peasy-js.wiki",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/peasy/peasy-js.wiki.git",
+  "author": "ahanusa <aaron@buildbunker.com>",
+  "license": "MIT"
+}
