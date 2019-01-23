@@ -32,6 +32,23 @@ Here is a sample rule implementation.  The ValidCityVerificationRule simply chec
 
 ##### ValidCityVerificationRule
 
+###### peasy-js API
+```javascript
+var ValidCityVerificationRule = Rule.extend({
+  association: "city",
+  params: ['city'],
+  functions: {
+    _onValidate: function(city) {
+      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+      if (validCities.indexOf(city) === -1) {
+        this._invalidate("The city specified is invalid.");
+      }
+      return Promise.resolve();
+    }
+  }
+});
+```
+
 ###### ES6
 
 ```javascript
@@ -54,38 +71,22 @@ class ValidCityVerificationRule extends Rule {
 ###### TypeScript
 
 ```javascript
-  class ValidCityVerificationRule extends Rule {
-    constructor(private city) {
-      super();
-      this.association = "city";
-    }
-
-    _onValidate(): Promise<void> {
-      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-      if (validCities.indexOf(this.city) === -1) {
-        this._invalidate("The city specified is invalid.");
-      }
-      return Promise.resolve();
-    }
+class ValidCityVerificationRule extends Rule {
+  constructor(private city) {
+    super();
+    this.association = "city";
   }
+
+  _onValidate(): Promise<void> {
+    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+    if (validCities.indexOf(this.city) === -1) {
+      this._invalidate("The city specified is invalid.");
+    }
+    return Promise.resolve();
+  }
+}
 ```
 
-###### ES5
-```javascript
-var ValidCityVerificationRule = Rule.extend({
-  association: "city",
-  params: ['city'],
-  functions: {
-    _onValidate: function(city) {
-      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-      if (validCities.indexOf(city) === -1) {
-        this._invalidate("The city specified is invalid.");
-      }
-      return Promise.resolve();
-    }
-  }
-});
-```
 
 ### Public functions (instance)
 
@@ -129,6 +130,8 @@ Rules can be passed any form of data from any data source imaginable.  Often tim
 
 Here's an example:
 
+###### peasy-js API
+
 ```javascript
 var Rule = require('peasy-js').Rule;
 
@@ -144,9 +147,43 @@ var CanDeleteOrderItemRule = Rule.extend({
     }
   }
 });
+```
 
-module.exports = CanDeleteOrderItemRule;
+###### ES6
 
+```javascript
+class CanDeleteOrderItemRule extends peasy.Rule {
+  constructor(itemId, orderItemDataProxy) {
+    super();
+    this.itemId = itemId;
+    this.orderItemDataProxy = orderItemDataProxy;
+  }
+  _onValidate() {
+    return this.orderItemDataProxy.getById(this.itemId).then(item => {
+      if (item.status === 'Shipped') {
+        this._invalidate("This item has been shipped and cannot be deleted");
+      }
+    });
+  }
+}
+```
+
+###### TypeScript
+
+```javascript
+class CanDeleteOrderItemRule extends Rule {
+
+  constructor(private itemId: number, private orderItemDataProxy: IDataProxy<OrderItem, number>) {
+    super();
+  }
+
+  _onValidate(): Promise<void> {
+    return this.orderItemDataProxy.getById(this.itemId).then(item => {
+      if (item.status === 'Shipped') {
+        this._invalidate("This item has been shipped and cannot be deleted");
+      }
+    });
+  }
 ```
 
 Testing the rule ...

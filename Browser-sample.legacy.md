@@ -1,8 +1,8 @@
 This sample covers peasy-js 2.0 with the legacy peasy-js api and ES5 syntax.
 
-NOTE: the peasy-js 2.0 legacy api has changed some.  Please take note of the following changes.
+NOTE: the peasy-js legacy api has changed some from v.1.5.1.  Please learn about the changes [here](https://github.com/peasy/peasy-js/wiki/2.0-migration).
 
-This is the simplest possible example, which uses a reference to the peasy-js library and requires no transpilation or script loaders on your part.  This complete sample can be viewed on [plnkr](http://plnkr.co/edit/g6OMwaT19NdRmcT8WJGV?p=info).
+This is the simplest possible example, which uses a reference to the peasy-js library and requires no transpilation or script loaders on your part.  This complete sample can be viewed on [plnkr](http://plnkr.co/edit/jtKvVRyFo6Jp9rXQL2gq?p=preview).
 
 If you would rather follow along using a package manager, feel free to install peasy-js with yarn or npm:
 
@@ -35,7 +35,7 @@ Next create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) by
 
 var PersonDataProxy = function() {
 
-  this.data = [];
+  this._data = [];
 
   this.getById = function(id, done) {
     var person = this.findBy(id);
@@ -43,30 +43,31 @@ var PersonDataProxy = function() {
   };
 
   this.getAll = function(done) {
-    done(null, this.data);
+    done(null, this._data);
   };
 
   this.insert = function(data, done) {
-    data.id = this.data.length + 1;
-    this.data.push(data);
-    done(null, data);
+    data.id = this._data.length + 1;
+    var newPerson = Object.assign({}, data);
+    this._data.push(newPerson);
+    done(null, newPerson);
   };
 
   this.update = function(data, done) {
     var person = this.findBy(data.id);
-    person.name = data.name;
+    Object.assign(person, data);
     done(null, person);
   };
 
   this.destroy = function(id, done) {
     var person = this.findBy(id);
-    var index = this.data.indexOf(person);
-    this.data.splice(index, 1);
+    var index = this._data.indexOf(person);
+    this._data.splice(index, 1);
     done();
   };
 
   this.findBy = function(id) {
-    var person = this.data.filter((function(p) {
+    var person = this._data.filter((function(p) {
       return p.id === id;
     }))[0];
     return person;

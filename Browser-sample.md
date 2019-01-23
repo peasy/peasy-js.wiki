@@ -34,7 +34,7 @@ Next create a [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) by
 class PersonDataProxy {
 
   constructor() {
-    this.data = [];
+    this._data = [];
   }
 
   getById(id) {
@@ -43,31 +43,31 @@ class PersonDataProxy {
   }
 
   getAll() {
-    return Promise.resolve(this.data);
+    return Promise.resolve(this._data);
   }
 
   insert(data) {
-    data.id = this.data.length + 1;
+    data.id = this._data.length + 1;
     var newPerson = Object.assign({}, data);
-    this.data.push(newPerson);
-    return Promise.resolve(newPerson);
+    this._data.push(newPerson);
+    return Promise.resolve(data);
   }
 
   update(data) {
     var person = this._findBy(data.id);
     Object.assign(person, data);
-    return Promise.resolve(person);
+    return Promise.resolve(data);
   }
 
   destroy(id) {
     var person = this._findBy(id);
-    var index = this.data.indexOf(person);
-    this.data.splice(index, 1);
+    var index = this._data.indexOf(person);
+    this._data.splice(index, 1);
     return Promise.resolve();
   }
 
   _findBy(id) {
-    var person = this.data.filter((function(p) {
+    var person = this._data.filter((function(p) {
       return p.id === id;
     }))[0];
     return person;

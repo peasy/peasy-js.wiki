@@ -11,7 +11,7 @@ From a command line within your new directory, initialize a new project via:
 Next, install and initialize TypeScript via:
 
 - npm i typescript --save-dev
-- tsc --init
+- tsc --init --target es6
 
 Next, install **peasy-js** via:
 
@@ -42,39 +42,39 @@ import { IPerson } from './person';
 
 export class PersonDataProxy implements IDataProxy<IPerson, number> {
 
-  data: IPerson[] = [];
+  private _data: IPerson[] = [];
 
-  getById(id: number): Promise<IPerson> {
+  public getById(id: number): Promise<IPerson> {
     const person = this._findBy(id);
     return Promise.resolve(person);
   }
 
-  getAll(): Promise<IPerson[]> {
-    return Promise.resolve(this.data);
+  public getAll(): Promise<IPerson[]> {
+    return Promise.resolve(this._data);
   }
 
-  insert(data: IPerson): Promise<IPerson> {
-    data.id = this.data.length + 1;
-    var newPerson = { ...{} as IPerson, data };
-    this.data.push(newPerson);
-    return Promise.resolve(newPerson);
+  public insert(data: IPerson): Promise<IPerson> {
+    data.id = this._data.length + 1;
+    const newPerson = Object.assign({} as IPerson, data);
+    this._data.push(newPerson);
+    return Promise.resolve(data);
   }
 
-  update(data: IPerson): Promise<IPerson> {
-    var person = this._findBy(data.id);
-    person = { ...person, ...data };
-    return Promise.resolve(person);
+  public update(data: IPerson): Promise<IPerson> {
+    const person = this._findBy(data.id);
+    Object.assign(person, data);
+    return Promise.resolve(data);
   }
 
-  destroy(id: number): Promise<void> {
+  public destroy(id: number): Promise<void> {
     const person = this._findBy(id);
-    const index = this.data.indexOf(person);
-    this.data.splice(index, 1);
+    const index = this._data.indexOf(person);
+    this._data.splice(index, 1);
     return Promise.resolve();
   }
 
-  _findBy(id: number): IPerson {
-    const person = this.data.filter(p => {
+  private _findBy(id: number): IPerson {
+    const person = this._data.filter(p => {
       return p.id === id;
     })[0];
     return person;
@@ -108,8 +108,8 @@ import { PersonService } from "./personService";
 import { PersonDataProxy } from "./personDataProxy";
 import { IPerson } from "./person";
 
-var personService = new PersonService(new PersonDataProxy());
-var command = personService.insertCommand({name: "James Morrison"} as IPerson);
+const personService = new PersonService(new PersonDataProxy());
+const command = personService.insertCommand({name: "James Morrison"} as IPerson);
 
 command.execute().then(result => {
   if (result.success) {
@@ -135,7 +135,7 @@ export class PersonNameRule extends Rule {
     this.association = "name"; // optional
   }
 
-  _onValidate() {
+  protected _onValidate(): Promise<void> {
     if (this.name === "Jimi Hendrix") {
       this._invalidate("Name cannot be Jimi Hendrix");
     }
@@ -151,7 +151,7 @@ And wire it up in our PersonService to ensure that it gets fired before inserts:
 // personService.ts
 
 declare const Promise: any;
-import { BusinessService, IDataProxy } from "peasy-js";
+import { BusinessService, IDataProxy, IRule } from "peasy-js";
 import { IPerson } from "./person";
 import { PersonNameRule } from "./personNameRule";
 
@@ -161,7 +161,7 @@ export class PersonService extends BusinessService<IPerson, number> {
     super(dataProxy);
   }
 
-  _getRulesForInsertCommand(person: IPerson, context: any) {
+  protected _getRulesForInsertCommand(person: IPerson, context: any): Promise<IRule[]> {
     return Promise.resolve([
       new PersonNameRule(person.name)
     ]);
@@ -179,8 +179,8 @@ import { PersonService } from "./personService";
 import { PersonDataProxy } from "./personDataProxy";
 import { IPerson } from "./person";
 
-var personService = new PersonService(new PersonDataProxy());
-var command = personService.insertCommand({name: "Jimi Hendrix"} as IPerson);
+const personService = new PersonService(new PersonDataProxy());
+const command = personService.insertCommand({name: "Jimi Hendrix"} as IPerson);
 
 command.execute().then(result => {
   if (result.success) {
@@ -209,7 +209,7 @@ export class ValidCityRule extends Rule {
     this.association = "city"; // optional
   }
 
-  _onValidate() {
+  protected _onValidate(): Promise<void> {
     if (this.city === "Nowhere") {
       this._invalidate("Nowhere is not a city");
     }
@@ -225,7 +225,7 @@ We'll associate this one with inserts too:
 // personService.ts
 
 declare const Promise: any;
-import { BusinessService, IDataProxy } from "peasy-js";
+import { BusinessService, IDataProxy, IRule } from "peasy-js";
 import { IPerson } from "./person";
 import { PersonNameRule } from "./personNameRule";
 import { ValidCityRule } from "./validCityRule";
@@ -236,7 +236,7 @@ export class PersonService extends BusinessService<IPerson, number> {
     super(dataProxy);
   }
 
-  _getRulesForInsertCommand(person: IPerson, context: any) {
+  protected _getRulesForInsertCommand(person: IPerson, context: any): Promise<IRule[]> {
     return Promise.resolve([
       new PersonNameRule(person.name),
       new ValidCityRule(person.city)
@@ -255,8 +255,8 @@ import { PersonService } from "./personService";
 import { PersonDataProxy } from "./personDataProxy";
 import { IPerson } from "./person";
 
-var personService = new PersonService(new PersonDataProxy());
-var command = personService.insertCommand({name: "Jimi Hendrix", city: "Nowhere"} as IPerson);
+const personService = new PersonService(new PersonDataProxy());
+const command = personService.insertCommand({name: "Jimi Hendrix", city: "Nowhere"} as IPerson);
 
 command.execute().then(result => {
   if (result.success) {
@@ -280,8 +280,8 @@ import { PersonService } from "./personService";
 import { PersonDataProxy } from "./personDataProxy";
 import { IPerson } from "./person";
 
-var personService = new PersonService(new PersonDataProxy());
-var command = personService.insertCommand({name: "James Hendrix", city: "Madison"} as IPerson);
+const personService = new PersonService(new PersonDataProxy());
+const command = personService.insertCommand({name: "James Hendrix", city: "Madison"} as IPerson);
 
 command.execute().then(result => {
   if (result.success) {
