@@ -20,73 +20,82 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 
 ### Creating a rule
 
-To create a rule:
-* Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
-* Create a constructor function by invoking Rule.[```extend()```](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#extendcallback), and supply an object with the following configuration:
-  - **association** (optional) - a string that associates an instance of the rule with a field.  This is helpful for validation errors.
-  - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
-  - **functions** - an object containing the functions below
-    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.
-
-Here is a sample rule implementation.  The ValidCityVerificationRule simply checks that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
-
 ##### ValidCityVerificationRule
 
-###### peasy-js API
-```javascript
-var ValidCityVerificationRule = Rule.extend({
-  association: "city",
-  params: ['city'],
-  functions: {
-    _onValidate: function(city) {
+Let's create a rule to verifiy thab the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
+
+
+To create a rule:
+* Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
+
+* If using ES6 or TypeScript:
+  - Inherit from Rule.
+  - Provide an implementation for **_onValidate** (required) - represents the function that will be invoked by the rules engine.  ```_onValidate``` must return a promise.
+
+  ###### ES6
+
+  ```javascript
+  class ValidCityRule extends Rule {
+
+    constructor(private city: string) {
+      super();
+      this.city = city;
+      this.association = "city"; // optional
+    }
+
+    _onValidate() {
       var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-      if (validCities.indexOf(city) === -1) {
+      if (validCities.indexOf(this.city) === -1) {
         this._invalidate("The city specified is invalid.");
       }
       return Promise.resolve();
     }
   }
-});
-```
+  ```
 
-###### ES6
+  ###### TypeScript
 
-```javascript
-class ValidCityVerificationRule extends Rule {
-  constructor(city) {
-    super();
-    this.association = "city";
-    this.city = city;
-  }
+  ```typescript
+  class ValidCityRule extends Rule {
 
-  _onValidate() {
-    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-    if (validCities.indexOf(this.city) === -1) {
-      this._invalidate("The city specified is invalid.");
+    constructor(private city: string) {
+      super();
+      this.association = "city"; // optional
     }
-    return Promise.resolve();
-  }
-}
-```
-###### TypeScript
 
-```javascript
-class ValidCityVerificationRule extends Rule {
-  constructor(private city) {
-    super();
-    this.association = "city";
-  }
-
-  _onValidate(): Promise<void> {
-    var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
-    if (validCities.indexOf(this.city) === -1) {
-      this._invalidate("The city specified is invalid.");
+    protected _onValidate(): Promise<void> {
+      var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+      if (validCities.indexOf(this.city) === -1) {
+        this._invalidate("The city specified is invalid.");
+      }
+      return Promise.resolve();
     }
-    return Promise.resolve();
   }
-}
-```
+  ```
 
+* OR, if using the peasy-js constructor creation API, create a constructor function by invoking Rule[.```extend()```](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#extendcallback), and supply an object with the following configuration:
+  - **association** (optional) - a string that associates an instance of the rule with a field.  This is helpful for validation errors.
+  - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
+  - **functions** - an object containing the functions below
+    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.  ```_onValidate``` must return a promise or accept a completion callback.
+
+
+  ###### peasy-js constructor creation API
+    ```javascript
+    var ValidCityVerificationRule = Rule.extend({
+      association: "city",
+      params: ['city'],
+      functions: {
+        _onValidate: function(city) {
+          var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
+          if (validCities.indexOf(city) === -1) {
+            this._invalidate("The city specified is invalid.");
+          }
+          return Promise.resolve();
+        }
+      }
+    });
+    ```
 
 ### Public functions (instance)
 
@@ -98,6 +107,8 @@ Asynchronously executes the ```_onValidate()``` function, resulting in rule.```v
 
 #### extend()
 Accepts an object containing the members outlined below and returns a rule constructor function:
+
+Note: This function is meant for use using the peasy-js constructor creation API.  This method can safely be ignored if using ES6 or TypeScript class inheritance.
  - **association** (optional) - a string that associates and instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
   - **functions** - an object containing the functions below
@@ -130,25 +141,6 @@ Rules can be passed any form of data from any data source imaginable.  Often tim
 
 Here's an example:
 
-###### peasy-js API
-
-```javascript
-var Rule = require('peasy-js').Rule;
-
-var CanDeleteOrderItemRule = Rule.extend({
-  params: ['itemId', 'orderItemDataProxy'],
-  functions: {
-    _onValidate: function(itemId, orderItemDataProxy) {
-      return orderItemDataProxy.getById(this.itemId).then(item => {
-        if (item.status === 'Shipped') {
-          this._invalidate("This item has been shipped and cannot be deleted");
-        }
-      });
-    }
-  }
-});
-```
-
 ###### ES6
 
 ```javascript
@@ -170,7 +162,7 @@ class CanDeleteOrderItemRule extends Rule {
 
 ###### TypeScript
 
-```javascript
+```typescript
 class CanDeleteOrderItemRule extends Rule {
 
   constructor(private itemId: number, private orderItemDataProxy: IDataProxy<OrderItem, number>) {
@@ -184,6 +176,24 @@ class CanDeleteOrderItemRule extends Rule {
       }
     });
   }
+```
+
+
+###### peasy-js constructor creation API
+
+```javascript
+var CanDeleteOrderItemRule = Rule.extend({
+  params: ['itemId', 'orderItemDataProxy'],
+  functions: {
+    _onValidate: function(itemId, orderItemDataProxy) {
+      return orderItemDataProxy.getById(this.itemId).then(item => {
+        if (item.status === 'Shipped') {
+          this._invalidate("This item has been shipped and cannot be deleted");
+        }
+      });
+    }
+  }
+});
 ```
 
 Testing the rule ...
@@ -271,7 +281,7 @@ Here's how that might look:
 
 ```javascript
 function getRulesForInsert(data, context) {
-  return Promise.resolve(new SomeRule(data).IfInvalidThenExecute(function(rule) {
+  return Promise.resolve(new SomeRule(data).IfInvalidThenExecute(rule => {
     this.logger.logError(rule.errors);
   }));
 }
@@ -285,7 +295,7 @@ Here's how that might look:
 
 ```javascript
 function getRulesForInsert(data, context) {
-  return Promise.resolve(new SomeRule(data).IfValidThenExecute(function(rule) {
+  return Promise.resolve(new SomeRule(data).IfValidThenExecute(rule => {
     this.logger.logSuccess("Your success details");
   }));
 }
