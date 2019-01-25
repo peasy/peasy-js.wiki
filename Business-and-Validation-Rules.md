@@ -77,7 +77,7 @@ To create a rule:
   - **association** (optional) - a string that associates an instance of the rule with a field.  This is helpful for validation errors.
   - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
   - **functions** - an object containing the functions below
-    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.  ```_onValidate``` must return a promise or accept a completion callback.
+    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.  ```_onValidate``` must return a promise or accept a [completion callback]().
 
 
   ###### peasy-js constructor creation API

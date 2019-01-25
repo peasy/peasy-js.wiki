@@ -203,7 +203,7 @@ Note that unlike the previous [ES5](https://github.com/peasy/peasy-js/wiki/Data-
 
 Also note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example:
 
-```javascript
+```typescript
 import { Person } from './contracts';
 import { IDataProxy } from 'peasy-js';
 import axios from 'axios';

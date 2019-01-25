@@ -91,7 +91,7 @@ To create a business service:
   ```
 
 
-  ###### peasy-js API
+  ###### peasy-js constructor creation API
 
   ```javascript
   var CustomerService = BusinessService.extend({ params: ['dataProxy'] }).service;
