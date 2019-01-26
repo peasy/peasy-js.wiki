@@ -51,7 +51,7 @@ To create a command:
 * Create an instance of a command by invoking the Command constructor and supply an object  containing the following functions:
     - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
   ```javascript
   var id = 123;
@@ -86,7 +86,7 @@ To create a command:
   - Provide implementations for
     - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
   ###### ES6
 
@@ -139,7 +139,7 @@ To create a command:
   - **functions** (optional) - an object  containing the functions below
     - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
   ###### peasy-js constructor creation API
   ```javascript
@@ -263,7 +263,7 @@ Note: This function is meant for use using the peasy-js constructor creation API
 - **functions** (optional) - an object  containing the functions below
   - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
   - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-  - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (optional) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+  - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 You can view how to use Command.extend() [here](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command).
 
