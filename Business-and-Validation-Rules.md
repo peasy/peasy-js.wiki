@@ -168,12 +168,11 @@ class CanDeleteOrderItemRule extends Rule {
     super();
   }
 
-  protected _onValidate(): Promise<void> {
-    return this.orderItemDataProxy.getById(this.itemId).then(item => {
-      if (item.status === 'Shipped') {
-        this._invalidate("This item has been shipped and cannot be deleted");
-      }
-    });
+  protected async _onValidate(): Promise<void> {
+    const item = await this.orderItemDataProxy.getById(this.itemId);
+    if (item.status === 'Shipped') {
+      this._invalidate("This item has been shipped and cannot be deleted");
+    }
   }
 ```
 
@@ -202,8 +201,8 @@ var proxy = {
     return Promise.resolve({ status: 'Shipped'});
   }
 };
-
 var rule = new CanDeleteOrderItemRule(1, proxy);
+
 rule.validate().then(() => {
   expect(rule.errors.length).toEqual(1);
   var error = rule.errors[0];

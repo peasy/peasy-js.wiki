@@ -43,7 +43,7 @@ In the above example, an instance of a customer service is created and supplied 
 
 Next, an insert command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [rule(s)](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.
 
-Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) function, which returns a promise (or alternatively accepts a [completion callback]() function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
+Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) function, which returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks) function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
 
 
 ### Creating a business service

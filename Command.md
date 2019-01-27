@@ -2,7 +2,7 @@
 
 Command implementations can be consumed directly or exposed via [command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) of your [business service](https://github.com/peasy/peasy-js/wiki/BusinessService) implementations.
 
-A command is executed asynchronously and accepts a callback that supplies an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/ExecutionResult).  The ExecutionResult contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.
+A command is executed asynchronously and returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks) function) that completes with an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/ExecutionResult).  The ExecutionResult contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.
 
 * [Sample consumption scenario](https://github.com/peasy/peasy-js/wiki/Command#sample-consumption-scenario)
 * [Creating a command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command)
@@ -33,7 +33,7 @@ command.execute().then(result => {
 ```
 In the above example, an instance of an insert customer command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.
 
-Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) function, which returns a promise (or alternatively accepts a [completion callback]() function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
+Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) function, which returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks) function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
 
 ### Creating a command
 
@@ -71,9 +71,9 @@ To create a command:
   });
   ```
 
-  In this example, we take advantage of the Command ```constructor```, in which we provide function implementations for ```_onInitialization()```, ```_getRules()```, and ```_onValidationSuccess()```, respectively.  It should be noted that providing function implementations for each of these functions is _optional_.
+  In this example, we take advantage of the Command ```constructor```, in which we provide function implementations for ```_onInitialization()```, ```_getRules()```, and ```_onValidationSuccess()```, respectively.
 
-  Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit()``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
+  Notice that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit()``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
   You can view how to consume the SubmitCommand [here](https://github.com/peasy/peasy-js/wiki/Command#consuming-a-command).
 
@@ -120,12 +120,11 @@ To create a command:
       super();
     }
 
-    protected _getRules(context: any): Promise<IRule[]> {
-      return this.dataProxy.getById(this.id).then(result => {
-        return [
-          new CanSubmitOrderItemRule(result)
-        ];
-      });
+    protected async _getRules(context: any): Promise<IRule[]> {
+      const result = await this.dataProxy.getById(this.id);
+      return [
+        new CanSubmitOrderItemRule(result)
+      ];
     };
 
     protected _onValidationSuccess(context: any): Promise<OrderItem> {
@@ -135,8 +134,7 @@ To create a command:
   ```
 
 * OR, if using the peasy-js constructor creation API, create a constructor function by invoking Command.[`extend()`](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object) and supply an object containing the following configuration:
-  - **params** (optional) - represents an array of strings representing the arguments expected to be passed to the constructor of a command.
-  - **functions** (optional) - an object  containing the functions below
+  - **functions** (required) - an object  containing the functions below
     - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
@@ -165,10 +163,10 @@ To create a command:
 
   Also note that with the exception of the `context` parameter, the parameters of `_getRules()` and `_onValidationSuccess()` are determined by the arguments passed to the constructor of the `SubmitCommand`.
 
-  For example, if the SubmitCommand is instantiated with arguments like so:
+  For example, if the following command is instantiated with arguments like so:
 
   ```javascript
-    var command = new SubmitCommand("val1", 2, "val3", { name: 'lenny' });
+    var command = new SomeCommand("val1", 2, "val3", { name: 'lenny' });
   ```
 
   Then the function signature for `_onInitialize()`, `_getRules()`, and `_onValidationSuccess()` will look like this:
@@ -176,8 +174,6 @@ To create a command:
   ```javascript
     function(param1, param2, param3, param4, context) {} // the parameters can be named however you wish
   ```
-
-  This can be seen in the following [consuming a command]() example.
 
 
 ### Consuming a command
@@ -205,45 +201,45 @@ Note that ```result``` represents the result of the [execution pipeline](https:/
 Here is how you might test the [SubmitCommand](https://github.com/peasy/peasy-js/wiki/Command#submitcommand) using [Jasmine](https://jasmine.github.io/):
 
 ```javascript
-  describe("SubmitCommand", function() {
-    var orderItem = { id: 1, itemId: 1234, quantity: 4 };
-    var dataProxy = {
-      getById: function(id, context) {
-        return Promise.resolve(orderItem);
-      },
-      submit: function(id, context) {
-        return Promise.resolve(orderItem);
-      }
+describe("SubmitCommand", function() {
+  var orderItem = { id: 1, itemId: 1234, quantity: 4 };
+  var dataProxy = {
+    getById: function(id, context) {
+      return Promise.resolve(orderItem);
+    },
+    submit: function(id, context) {
+      return Promise.resolve(orderItem);
     }
+  }
 
-    it("submits the order item when the configured rule evaluates to true", function(onComplete) {
-      CanSubmitOrderItemRule.prototype._onValidate = function() {
-        return Promise.resolve();
-      };
-      var command = new SubmitCommand(1, dataProxy);
-      command.execute().then(result => {
-        expect(result.success).toEqual(true);
-        expect(result.value).toEqual(orderItem);
-        onComplete();
-      });
-    });
-
-    it("does not submit the order item when the configured rule evaluates to false", function(onComplete) {
-      CanSubmitOrderItemRule.prototype._onValidate = function() {
-        this._invalidate('cannot submit order item');
-        return Promise.resolve();
-      };
-      var command = new SubmitCommand(1, dataProxy);
-      command.execute().then(result => {
-        expect(result.success).toEqual(false);
-        expect(result.errors.length).toEqual(1);
-        onComplete();
-      });
+  it("submits the order item when the configured rule evaluates to true", function(onComplete) {
+    CanSubmitOrderItemRule.prototype._onValidate = function() {
+      return Promise.resolve();
+    };
+    var command = new SubmitCommand(1, dataProxy);
+    command.execute().then(result => {
+      expect(result.success).toEqual(true);
+      expect(result.value).toEqual(orderItem);
+      onComplete();
     });
   });
+
+  it("does not submit the order item when the configured rule evaluates to false", function(onComplete) {
+    CanSubmitOrderItemRule.prototype._onValidate = function() {
+      this._invalidate('cannot submit order item');
+      return Promise.resolve();
+    };
+    var command = new SubmitCommand(1, dataProxy);
+    command.execute().then(result => {
+      expect(result.success).toEqual(false);
+      expect(result.errors.length).toEqual(1);
+      onComplete();
+    });
+  });
+});
 ```
 
-The above code tests how to make the command execution pass and fail by manipulating the configured [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).  
+The above code tests how to make the command execution pass and fail by manipulating the configured [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
 Notice that we simply stubbed the ```_onValidate()``` function of the ```CanSubmitOrderItemRule``` in each test to manipulate the execution flow.
 
@@ -277,13 +273,13 @@ The following functions all participate in the command execution pipeline, and o
 
 ##### _onInitialization()
 
-The first function to execute in the command execution pipeline, represents the function that will be invoked before rule evaluations.  This function allows you to initialize your data with required fields, timestamps, etc.  You can also inject cross-cutting concerns such as logging and instrumentation here as well.  This function must return a promise or accept a [completion callback]().
+The first function to execute in the command execution pipeline, represents the function that will be invoked before rule evaluations.  This function allows you to initialize your data with required fields, timestamps, etc.  You can also inject cross-cutting concerns such as logging and instrumentation here as well.  This function must return a promise or accept a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks).
 
 ##### _getRules()
-The second function to execute in the command execution pipeline, represents the function that returns rule(s) for rule evaluations.  This function allows you to supply a single or multiple [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) either via an array of rules or [rule chaining](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-rules).  This function must return a promise or accept a [completion callback]().
+The second function to execute in the command execution pipeline, represents the function that returns rule(s) for rule evaluations.  This function allows you to supply a single or multiple [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) either via an array of rules or [rule chaining](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-rules).  This function must return a promise or accept a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks).
 
 ##### _onValidationSuccess()
-The third function to execute in the command execution pipeline, represents the function that will be invoked upon successful execution of rules.  This function allows you to perform workflow logic, [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) communications, or any other business logic that you have to perform as a functional unit of work. This function must return a promise or accept a [completion callback]().
+The third function to execute in the command execution pipeline, represents the function that will be invoked upon successful execution of rules.  This function allows you to perform workflow logic, [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) communications, or any other business logic that you have to perform as a functional unit of work. This function must return a promise or accept a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks).
 
 ### Execution Context
 
@@ -294,6 +290,7 @@ The execution context is an object that is passed through the command execution 
 Here's what this might look like in an UpdateCustomerCommand:
 
 ###### ES6
+
 ```javascript
 class UpdateCustomerCommand {
 
@@ -306,7 +303,7 @@ class UpdateCustomerCommand {
   _getRules(context) {
     return this.dataProxy.getById(this.customerId).then(customer => {
       context.currentCustomer = customer;
-      return Promise.resolve(new ValidAgeRule(customer));
+      return new ValidAgeRule(customer);
     });
   }
 
@@ -319,6 +316,7 @@ class UpdateCustomerCommand {
 ```
 
 ###### TypeScript
+
 ```typescript
 class UpdateCustomerCommand extends Command<Customer> {
 
@@ -326,11 +324,10 @@ class UpdateCustomerCommand extends Command<Customer> {
     super();
   }
 
-  protected _getRules(context: any): Promise<IRule[]> {
-    return this.dataProxy.getById(this.customerId).then(customer => {
-      context.currentCustomer = customer;
-      return Promise.resolve(new ValidAgeRule(customer));
-    });
+  protected async _getRules(context: any): Promise<IRule[]> {
+    const customer = await this.dataProxy.getById(this.customerId);
+    context.currentCustomer = customer;
+    return new ValidAgeRule(customer);
   }
 
   protected _onValidationSuccess(context: any): Promise<Customer> {
@@ -349,7 +346,7 @@ var UpdateCustomerCommand = Command.extend({
     _getRules: function(customerId, dataProxy, context) {
       return dataProxy.getById(customerId).then(customer => {
         context.currentCustomer = customer;
-        return Promise.resolve(new ValidAgeRule(customer));
+        return new ValidAgeRule(customer);
       });
     },
     _onValidationSuccess: function(customerId, dataProxy, context) {
