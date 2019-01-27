@@ -1,8 +1,17 @@
 Below are the new features and improvements in peasy-js 2.0.
 
-* [Promise support](https://github.com/peasy/peasy-js/wiki/new-in-2.0#promise-support)
 * [TypeScript support](https://github.com/peasy/peasy-js/wiki/new-in-2.0#typescript-support)
+* [Promise support](https://github.com/peasy/peasy-js/wiki/new-in-2.0#promise-support)
 * [Signature changes](https://github.com/peasy/peasy-js/wiki/new-in-2.0#signature-changes)
+
+### TypeScript support
+
+Typescript definitions are now supplied with peasy-js 2.0 by default.  You can checkout the definition file and samples here:
+
+- [TypeScript Definition Files]()
+- [TypeScript Sample](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample)
+- [Sample application using peasy-js 2.0, Angular, and TypeScript]()
+
 
 ### Promise support
 
@@ -13,11 +22,11 @@ For more information and examples of how to use promises with peasy-js, see:
 - [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample) sample
 - [node.js](https://github.com/peasy/peasy-js/wiki/Node.js-sample) sample
 - [Asynchronous programming](https://github.com/peasy/peasy-js/wiki/asynchronous) with peasy-js
-- [Sample applications](https://github.com/peasy/peasy-js-samples) written with peasy-js, angular, react, and nodejs.
+- [Sample applications](https://github.com/peasy/peasy-js-samples) written with peasy-js, angular, react, and nodejs
 
 ##### AutoPromiseWrap
 
-Many times when you write functions in your [rules](), [commands](), and [business services](), you may not have asynchronous operations to perform.  Let's take a look at an example:
+Many times when you write functions in your [rules](https://github.com/peasy/peasy-js/wiki/business-and-validation-rules), [commands](https://github.com/peasy/peasy-js/wiki/command), and [business services](https://github.com/peasy/peasy-js/wiki/businessservice), you may not have asynchronous operations to perform.  Let's take a look at an example:
 
 ```javascript
 class PersonNameRule extends Rule {
@@ -105,17 +114,7 @@ class CustomerService extends BusinessService {
 }
 ```
 
-### TypeScript support
-
-Typescript definitions are now supplied with peasy-js 2.0 by default.  You can checkout the definition file and samples here:
-
-- [TypeScript Definition Files]()
-- [TypeScript Sample](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample)
-- [Sample application using peasy-js 2.0, Angular, and TypeScript]()
 
 ### Signature changes
-
-Changes have been made to many of the function definitions of commands and business services to improve readability.  See [2.0 migration]() for more details.
-
-    - service commands
-    - command arguements
+Changes have been made to many of the function definitions of [Rule](https://github.com/peasy/peasy-js/wiki/business-and-validation-rules), [Command](https://github.com/peasy/peasy-js/wiki/command), and [BusinessService](https://github.com/peasy/peasy-js/wiki/businessservice)
+to provide clarity as well as better parity between peasy-js and other peasy frameworks.  See [2.0 migration](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample) for more details.

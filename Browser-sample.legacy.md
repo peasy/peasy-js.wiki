@@ -1,4 +1,4 @@
-This sample covers peasy-js 2.0 with the legacy peasy-js api and ES5 syntax.
+This sample covers peasy-js 2.0 with the peasy-js constructor creation api and ES5 syntax.
 
 NOTE: the peasy-js legacy api has changed some from v.1.5.1.  Please learn about the changes [here](https://github.com/peasy/peasy-js/wiki/2.0-migration).
 

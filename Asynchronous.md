@@ -1,11 +1,13 @@
-peasy-js is an asynchronous framework which requires the user of promises or callbacks.
+peasy-js is an asynchronous framework which requires the use of promises or callbacks.
 
-When using peasy-js, you must choose which asynchronous strategy to use.  Mixing promises with callbacks is not supported in peasy-js and will not work.
+When using peasy-js, you must choose which asynchronous pattern to use.  Mixing promises with callbacks is not supported in peasy-js and will not work.
 
 * [Using promises](https://github.com/peasy/peasy-js/wiki/asynchronous#using-promises)
 * [Using completion callbacks](https://github.com/peasy/peasy-js/wiki/asynchronous#using-completion-callbacks)
 
 #### Using promises
+
+Below is an example of creating peasy-js actors using the async promise pattern.
 
 ```javascript
 class PersonDataProxy {
@@ -103,8 +105,9 @@ Also notice that the signatures have changed for BusinessService functions since
 
 While promises are the favored asynchronous approach, continuation callbacks are still supported for ES5 and ES6.  They are not, however, supported in the peasy-js [TypeScript definitions]() (promises must be used).
 
-Notice that all of the function definitions below are supplied with a completion function (`done`) as the last argument.
+Below is an example of creating peasy-js actors using the continuation callback pattern.
 
+Notice that all of the function definitions below are supplied with a completion function (`done`) as the last argument.
 
 ```javascript
 class PersonDataProxy {
@@ -135,7 +138,7 @@ class PersonDataProxy {
     done(null, data);
   }
 
-  destroy(id) {
+  destroy(id, done) {
     var person = this._findBy(id);
     var index = this._data.indexOf(person);
     this._data.splice(index, 1);

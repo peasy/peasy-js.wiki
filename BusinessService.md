@@ -103,45 +103,45 @@ To create a business service:
 #### getByIdCommand(id)
 Accepts the id of the entity that you want to query and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
-  1. **_onGetByIdCommandInitialization** for custom initialization logic.
-  2. **_getRulesForGetByIdCommand** for business and validation rule retrieval.
-  3. **_getById** for business logic execution (data proxy invocations, workflow logic, etc.).
+  1. **_onGetByIdCommandInitialization(id, context)** for custom initialization logic.
+  2. **_getRulesForGetByIdCommand(id, context)**) for business and validation rule retrieval.
+  3. **_getById(id, context)** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied id to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [getById](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getbyidid-callback) function.
 
 #### getAllCommand()
 Returns a [command](https://github.com/peasy/peasy-js/wiki/Command) that delivers all values from a data source and is especially useful for lookup data.  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
-  1. **_onGetAllCommandInitialization** for custom initialization logic.
-  2. **_getRulesForGetAllCommand** for business and validation rule retrieval.
-  3. **_getAll** for business logic execution (data proxy invocations, workflow logic, etc.).
+  1. **_onGetAllCommandInitialization(context)** for custom initialization logic.
+  2. **_getRulesForGetAllCommand(context)** for business and validation rule retrieval.
+  3. **_getAll(context)** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command invokes business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [getAll](https://github.com/peasy/peasy-js/wiki/Data-Proxy#getallcallback) function.
 
 #### insertCommand(data)
 Accepts an object that you want inserted into a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
-  1. **_onInsertCommandInitialization** for custom initialization logic.
-  2. **_getRulesForInsertCommand** for business and validation rule retrieval.
-  3. **_insert** for business logic execution (data proxy invocations, workflow logic, etc.).
+  1. **_onInsertCommandInitialization(data, context)** for custom initialization logic.
+  2. **_getRulesForInsertCommand(data, context)** for business and validation rule retrieval.
+  3. **_insert(data, context)** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied object to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [insert](https://github.com/peasy/peasy-js/wiki/Data-Proxy#insertobject-callback) function.
 
 #### updateCommand(data)
 Accepts an object that you want updated within a data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
-  1. **_onUpdateCommandInitialization** for custom initialization logic.
-  2. **_getRulesForUpdateCommand** for business and validation rule retrieval.
-  3. **_update** for business logic execution (data proxy invocations, workflow logic, etc.).
+  1. **_onUpdateCommandInitialization(data, context)** for custom initialization logic.
+  2. **_getRulesForUpdateCommand(data, context)** for business and validation rule retrieval.
+  3. **_update(data, context)** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied object to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [update](https://github.com/peasy/peasy-js/wiki/Data-Proxy#updateobject-callback) function.
 
 #### destroyCommand(id)
 Accepts the id of the entity that you want to delete from the data store and returns a [command](https://github.com/peasy/peasy-js/wiki/Command).  Upon execution, the returned command invokes the following functions of BusinessService in the order specified below:
 
-  1. **_onDestroyCommandInitialization** for custom initialization logic.
-  2. **_getRulesForDestroyCommand** for business and validation rule retrieval.
-  3. **_destroy** for business logic execution (data proxy invocations, workflow logic, etc.).
+  1. **_onDestroyCommandInitialization(id, context)** for custom initialization logic.
+  2. **_getRulesForDestroyCommand(id, context)** for business and validation rule retrieval.
+  3. **_destroy(id, context)** for business logic execution (data proxy invocations, workflow logic, etc.).
 
 The command subjects the supplied id to business and validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) (if any) before marshaling the call to the injected data proxy's [destroy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#destroyid-callback) function.
 
@@ -172,7 +172,7 @@ console.log(result); // prints -> { createCommand: [Function], service: [Functio
 
 In the above example, an invocation of BusinessService.```extend()``` accepts an object containing ```params``` and ```functions```.
 
-Notice that the `result` object from the invocation results in an object containing the following functions:
+Notice that the `result` object from the `extend()` invocation returns an object containing the following functions:
   * [**createCommand()**](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommandoptions) - allows you to easily extend your business services by dynamically exposing [custom command](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) functions on your behalf in a [chainable](https://github.com/peasy/peasy-js/wiki/BusinessService#createcommand-chaining-example) fashion.
   * **service()** - the actual business service implementation (constructor function).
 
@@ -182,8 +182,8 @@ Below illustrates consuming the created service by instantiating it and supplyin
 var personDataProxy = new PersonDataProxy();
 var PersonService = result.service;
 var personService = new PersonService(personDataProxy);
-
 var command = personService.insertCommand({name: "Django Reinhardt"});
+
 command.execute().then(result => { ...
 });
 ```
@@ -192,14 +192,12 @@ Because a param of ```dataProxy``` was specified in the `params` array of the Bu
 
 #### createCommand(options)
 Creates a command function to be exposed from the supplied business service constructor function argument.  Accepts an object containing the following members:
+
   * **name** (required) specifies the name of the command function that will be exposed from the business service.
-  * **functions** (optional) an object literal containing the function implementations for [command](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) hooks.
+  * **functions** (required) an object literal containing the function implementations for [command](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) hooks.
   * **service** (required) represents a business service constructor function that will expose the dynamically created command function.
-  * **params** (optional) represents the names of the parameters which are expected to be received as arguments to the invocation of the dynamically created command.
 
 Note: This function is meant for use using the peasy-js constructor creation API.  This method can safely be ignored if using ES6 or TypeScript class inheritance.
-  * **params** (optional) an array of strings representing the arguments expected to be passed to the constructor of a business service.
-  * **functions** (optional) an object containing the function implementations for BusinessBase that you choose to supply functionality for.
 
 Below illustrates exposing a command from a BusinessService by invoking the BusinessService.```createCommand()``` function.
 
@@ -208,7 +206,6 @@ var CustomerService = BusinessService.extend().service;
 BusinessService.createCommand({
   name: 'testCommand',
   service: CustomerService,
-  params: ['incoming'],
   functions: {
     _onInitialization: function(incoming, context) {
       context.testValue = "4";
@@ -230,8 +227,8 @@ Here is how to consume the testCommand function exposed from CustomerService as 
 ```javascript
 var dataProxy = new CustomerFileProxy();
 var service = new CustomerService(dataProxy);
-
 var command = personService.testCommand("!");
+
 command.execute(result => {
   console.log(result.value); // prints "42!"
 });
@@ -315,7 +312,7 @@ What we've essentially done is inject business rules into the [command execution
 
 ### Wiring up multiple rules
 
-There's really not much difference between returning one or multiple business rules.  Simply construct an ```array``` of rules to be validated and supply it to a promise (or alternatively a [completion callback]() function)
+There's really not much difference between returning one or multiple business rules.  Simply construct an ```array``` of rules to be validated and return it wrapped in a promise (or alternatively pass it to a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks) function)
 
 Here's how that looks:
 
@@ -421,13 +418,12 @@ class CustomerService extends BusinessService<Customer, number> {
     super(dataProxy);
   }
 
-  protected _getRulesForUpdate(customer: Customer, context: any): Promise<IRule[]> {
-    return this.dataProxy.getById(customer.id).then(fetchedCustomer => {
-      return [
-        new SomeRule(fetchedCustomer),
-        new AnotherRule(fetchedCustomer)
-      ];
-    });
+  protected async _getRulesForUpdate(customer: Customer, context: any): Promise<IRule[]> {
+    const fetchedCustomer = await this.dataProxy.getById(customer.id);
+    return [
+      new SomeRule(fetchedCustomer),
+      new AnotherRule(fetchedCustomer)
+    ];
   }
 }
 ```
@@ -550,6 +546,8 @@ var OrderItemService = BusinessService.extend({
 
 In this example we provide an implementation for BusinessService.```_onUpdateCommandInitialization``` and remove any fields that exist on the supplied orderItem that don't belong to the whitelist.
 
+Note: this example mutates the state.  You might consider copying the object first and replacing the reference with the copy before mutation if you need to perform similar operations.
+
 ### Overriding default command logic
 
 By default, all [service command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance) of a default implementation of BusinessService are wired up to invoke [data proxy functions](https://github.com/peasy/peasy-js/wiki/data-proxy#public-functions).  There will be times when you need to invoke extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
@@ -581,11 +579,10 @@ class CustomerService extends BusinessService<IPerson, number> {
     super(dataProxy);
   }
 
-  protected _destroy(id: number, context: any): Promise<void> {
+  protected async _destroy(id: number, context: any): Promise<void> {
     console.log("DELETING...");
-    return this.dataProxy.destroy(id).then(result => {
-      console.log("DELETE COMPLETE");
-    });
+    await this.dataProxy.destroy(id);
+    console.log("DELETE COMPLETE");
   }
 }
 ```
@@ -605,10 +602,9 @@ var CustomerService = BusinessService.extend({
 }).service;
 ```
 
-
 ### Exposing new command functions
 
-There will be cases when you want to create new command functions in addition to the [default command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.
+There will be cases where you'll want to create new command functions in addition to the [default command functions](https://github.com/peasy/peasy-js/wiki/BusinessService#public-functions-instance).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a ```getOrdersPlacedOnCommand(date)``` method.
 
 There will also be times when you want to disallow updates to certain fields on your data in [updateCommand()](https://github.com/peasy/peasy-js/wiki/BusinessService#updatecommanddata), however, you still need to provide a way to update the field within a different context.
 
@@ -663,12 +659,11 @@ class OrderItemService extends BusinessService<OrderItem, number> {
     const dataProxy = this.dataProxy as IOrderItemDataProxy;
 
     return new Command<OrderItem>({
-      _getRules: function(): Promise<IRule[]> {
-        return dataProxy.getById(id).then(item => {
-          return [
-            new CanSubmitOrderItemRule(item)
-          ];
-        });
+      _getRules: async function(): Promise<IRule[]> {
+        const item = await dataProxy.getById(id);
+        return [
+          new CanSubmitOrderItemRule(item)
+        ];
       },
       _onValidationSuccess: function(): Promise<OrderItem> {
         return dataProxy.submit(id);
@@ -714,6 +709,7 @@ Below is how you can consume your command:
 ```javascript
 var orderItemService = new OrderItemService(new OrderItemDataProxy());
 var command = orderItemService.submitCommand(123);
+
 command.execute().then(result => {
   // do something here
 });
@@ -760,20 +756,22 @@ Below is how you can consume your commands:
 ```javascript
 var orderItemService = new OrderItemService(new OrderItemDataProxy());
 var submitCommand = orderItemService.submitCommand(123);
-submitCommand.execute().then(result => {
-  // do something here
-});
 var shipCommand = orderItemService.shipCommand(123);
-shipCommand.execute().then(result => {
-  // do something here
+
+submitCommand.execute().then(result => {
+  // now ship it
+  shipCommand.execute().then(result => {
+    // do something here
+  });
 });
+
 ```
 
 #### Solutions that favor reusability
 
 While slightly more effort, Commands can be created as first class citizens.  This allows us to consume them from multiple services and other commands, providing us with greater reusability.
 
-The following example illustrates creating a reusable command that can be defined elsewhere and easily consumed by multiple business services:
+The following example illustrates this:
 
 ###### ES6
 
@@ -816,10 +814,9 @@ class SubmitCommand extends Command<OrderItem> {
     super();
   }
 
-  protected _getRules(): Promise<IRule[]> {
-    return this.dataProxy.getById(this.id).then(item => {
-      return new CanSubmitOrderItemRule(item);
-    });
+  protected async _getRules(): Promise<IRule[]> {
+    const item = await this.dataProxy.getById(this.id);
+    return new CanSubmitOrderItemRule(item);
   };
 
   protected _onValidationSuccess(): Promise<OrderItem> {
@@ -871,6 +868,7 @@ Below is how you can consume your command:
 ```javascript
 var orderItemService = new OrderItemService(new OrderItemDataProxy());
 var command = orderItemService.submitCommand(123);
+
 command.execute().then(result => {
   // do something here
 });

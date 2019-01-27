@@ -9,10 +9,10 @@ And of course, don't forget common validation rules, which often check for the p
 The peasy-js rules engine is at the heart of the peasy-js framework, and offers an efficient and reusable way to create rules that are easily maintainable and testable.  Rules themselves are easy to create, reuse, consume, and are flexible in that they cover many common use cases.
 
 * [Creating a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules/#creating-a-rule)
+* [Testing a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#testing-a-rule)
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#public-functions-instance)
   * [Static](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#public-functions-static)
-* [Testing a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#testing-a-rule)
 * [Passing a data source to a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#passing-a-data-source-to-a-rule)
 * [Chaining rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#chaining-rules)
 * [Executing code on failed validation of a rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#executing-code-on-failed-validation-of-a-rule)
@@ -22,7 +22,7 @@ The peasy-js rules engine is at the heart of the peasy-js framework, and offers 
 
 ##### ValidCityVerificationRule
 
-Let's create a rule to verifiy thab the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
+Let's create a rule to verifiy that the supplied city argument is 'New York', 'Rome', 'Paris', 'London', or 'Tokyo'.
 
 
 To create a rule:
@@ -75,7 +75,6 @@ To create a rule:
 
 * OR, if using the peasy-js constructor creation API, create a constructor function by invoking Rule[.```extend()```](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#extendcallback), and supply an object with the following configuration:
   - **association** (optional) - a string that associates an instance of the rule with a field.  This is helpful for validation errors.
-  - **params** (optional) - represents an array of strings of the arguments expected to be passed to the constructor of a rule.
   - **functions** - an object containing the functions below
     - **_onValidate** (required) - represents the function that will be invoked by the rules engine.  ```_onValidate``` must return a promise or accept a [completion callback]().
 
@@ -84,7 +83,6 @@ To create a rule:
     ```javascript
     var ValidCityVerificationRule = Rule.extend({
       association: "city",
-      params: ['city'],
       functions: {
         _onValidate: function(city) {
           var validCities = ['New York', 'Rome', 'Paris', 'London', 'Tokyo'];
@@ -96,6 +94,25 @@ To create a rule:
       }
     });
     ```
+
+### Testing a rule
+
+  Here is how we can easily test the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule):
+
+  ```javascript
+  var rule = new ValidCityVerificationRule('Neeww Yorck');
+  rule.validate().then(() => {
+    expect(rule.errors.length).toEqual(1);
+    var error = rule.errors[0];
+    expect(error.association).toEqual("city");
+    expect(error.message).toEqual("The city specified is invalid.");
+  });
+
+  var rule = new ValidCityVerificationRule('New York');
+  rule.validate().then(() => {
+    expect(rule.errors.length).toEqual(0);
+  });
+  ```
 
 ### Public functions (instance)
 
@@ -116,24 +133,6 @@ Note: This function is meant for use using the peasy-js constructor creation API
 
 Viewing the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule) showcases how to consume Rule.`extend()`.
 
-### Testing a rule
-
-Here is how we can easily test the [ValidCityVerificationRule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#validcityverificationrule):
-
-```javascript
-var rule = new ValidCityVerificationRule('Neeww Yorck');
-rule.validate().then(() => {
-  expect(rule.errors.length).toEqual(1);
-  var error = rule.errors[0];
-  expect(error.association).toEqual("city");
-  expect(error.message).toEqual("The city specified is invalid.");
-});
-
-var rule = new ValidCityVerificationRule('New York');
-rule.validate().then(() => {
-  expect(rule.errors.length).toEqual(0);
-});
-```
 
 ### Passing a data source to a rule
 
@@ -183,7 +182,6 @@ class CanDeleteOrderItemRule extends Rule {
 
 ```javascript
 var CanDeleteOrderItemRule = Rule.extend({
-  params: ['itemId', 'orderItemDataProxy'],
   functions: {
     _onValidate: function(itemId, orderItemDataProxy) {
       return orderItemDataProxy.getById(this.itemId).then(item => {
@@ -229,7 +227,7 @@ function getRulesForInsert(data, context) {
 }
 ```
 
-In this example, we create a parent rule ```SomeRule``` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely perform a method invocation to retrieve data for validation.  
+In this example, we create a parent rule ```SomeRule``` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely perform a method invocation to retrieve data for validation.
 
 It's important to note that the error message of a parent rule will be set to it's child rule should it's child fail validation.
 
