@@ -134,7 +134,7 @@ To create a command:
   }
   ```
 
-* OR, if using the peasy-js constructor creation API, create a constructor function by invoking Command.[`extend()`](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object) and supply an object containing the following configuration:
+* OR, if using the peasy-js constructor creation API, create a constructor function by invoking Command.[`extend()`](https://github.com/peasy/peasy-js/wiki/Command#extend) and supply an object containing the following configuration:
   - **functions** (required) - an object  containing the functions below
     - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitialization)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
     - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrules)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
