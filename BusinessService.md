@@ -50,7 +50,7 @@ Finally, the command is executed via the [```execute()```](https://github.com/pe
 
 To create a business service:
 
-* Import or reference peasy-js.[BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
+* Import or reference peasy-js.[BusinessService](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/dist/peasy.js).
 
 * If using ES6 or TypeScript, inherit from BusinessServiceBase
 

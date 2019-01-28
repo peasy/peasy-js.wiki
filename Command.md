@@ -46,7 +46,7 @@ Below are common ways to create commands:
 Creating a command via the Command constructor is a simple way to [expose command logic](https://github.com/peasy/peasy-js/wiki/BusinessService#exposing-new-command-functions) from your business services.  Creating a command in this fashion typically favors convenience over reusability.
 
 To create a command:
-* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
+* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/dist/peasy.js).
 
 * Create an instance of a command by invoking the Command constructor and supply an object  containing the following functions:
     - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
@@ -80,7 +80,7 @@ To create a command:
 #### Creating a command derived from Command
 
 To create a command:
-* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
+* Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/dist/peasy.js).
 * If using ES6 or TypeScript:
   - Inherit from Command.
   - Provide implementations for

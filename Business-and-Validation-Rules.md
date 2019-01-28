@@ -26,7 +26,7 @@ Let's create a rule to verifiy that the supplied city argument is 'New York', 'R
 
 
 To create a rule:
-* Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
+* Import or reference peasy-js.[Rule](https://github.com/peasy/peasy-js/blob/master/src/rule.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/dist/peasy.js).
 
 * If using ES6 or TypeScript:
   - Inherit from Rule.

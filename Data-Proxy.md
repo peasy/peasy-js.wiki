@@ -197,7 +197,7 @@ class PersonDataProxy {
 
 ### HTTP implementation sample (TypeScript)
 
-The following code sample shows what an implementation of an HTTP data proxy using TypeScript syntax might look like.  This proxy could be used to invoke HTTP operations against an endpoint representing people.
+The following code sample shows what an implementation of an HTTP data proxy using TypeScript might look like.  This proxy could be used to invoke HTTP operations against an endpoint representing people.
 
 Note that unlike the previous [ES5](https://github.com/peasy/peasy-js/wiki/Data-Proxy#mongodb-implementation-sample-es5) and [ES6](https://github.com/peasy/peasy-js/wiki/Data-Proxy#in-memory-data-store-implementation-sample-es6) implementations, we _must_ implement all of the data proxy methods of the IDataProxy interface.
 

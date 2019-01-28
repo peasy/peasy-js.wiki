@@ -2,7 +2,7 @@ Designing and developing your middle tier with peasy-js offers the beneficial si
 
 Because [BusinessService](https://github.com/peasy/peasy-js/wiki/BusinessService) implementations require the injection of [data proxies](https://github.com/peasy/peasy-js/wiki/Data-Proxy), your middle tier can live in different environments, with the only difference being data store implementations.
 
-An example of this would be exposing web services (HTTP, SOAP, etc.) via [node.js](https://nodejs.org/en/) and [Express](http://expressjs.com/) that consume your middle tier and inject your business services with  data proxies that communicate directly with a database.  
+An example of this would be exposing web services (HTTP, SOAP, etc.) via [node.js](https://nodejs.org/en/) and [Express](http://expressjs.com/) that consume your middle tier and inject your business services with  data proxies that communicate directly with a database.
 
 You might then deploy a client application (react, angular, ember, aurelia, etc.) that consumes the same middle tier, only to have your business services injected with data proxies capable of communicating with your web services instead of a database.
 

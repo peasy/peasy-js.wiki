@@ -4,7 +4,7 @@ This document provides guidance and examples of how to test your concrete implem
 
 ### A word on unit testing styles
 
-There is much debate around which stylistic unit tests are best, and essentially boils down to state-based vs. behavior-based unit tests.  There are pros and cons to each approach and these will not be covered in this documentation. 
+There is much debate around which stylistic unit tests are best, and essentially boils down to state-based vs. behavior-based unit tests.  There are pros and cons to each approach and these will not be covered in this documentation.
 
 With regards to state-based testing, you can easily create an in-memory [data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy#in-memory-data-proxy-sample) for use in your unit tests.
 
@@ -17,13 +17,12 @@ Given the following business rule ...
 
 ```javascript
 var CanSubmitOrderItemRule = Rule.extend({
-  params: ['orderItem'],
   functions: {
-    _onValidate: function(done) {
-      if (this.orderItem.id < 1) {
+    _onValidate: function(orderItem, context) {
+      if (orderItem.id < 1) {
         this._invalidate("invalid id!");
       }
-      done();
+      return Promise.resolve();
     }
   }
 });
@@ -34,17 +33,19 @@ Here's how you might test it:
 
 ```javascript
 describe("CanSubmitOrderItemRule", function() {
-  it("succeeds when id > 0", function() {
+  it("succeeds when id > 0", function(onComplete) {
     var rule = new CanSubmitOrderItemRule({ id: 1 });
-    rule.validate(function() {
+    rule.validate().then(() => {
       expect(rule.valid).toBe(true);
+      onComplete();
     });
   });
-  it("fails when id < 1", function() {
+  it("fails when id < 1", function(onComplete) {
     var rule = new CanSubmitOrderItemRule({ id: 0 });
-    rule.validate(function() {
+    rule.validate().then(() => {
       expect(rule.valid).toBe(false);
       expect(rule.errors[0].message).toEqual("invalid id!");
+      onComplete();
     });
   });
 });
@@ -57,17 +58,14 @@ Given the following command...
 
 ```javascript
 var SubmitCommand = Command.extend({
-  params: ['id', 'dataProxy'],
   functions: {
-    _getRules: function(context, done) {
-      this.dataProxy.getById(this.id, function(err, item) {
-        done(new CanSubmitOrderItemRule(item));
+    _getRules: function(id, dataProxy, context, done) {
+      return dataProxy.getById(id).then(item => {
+        return new CanSubmitOrderItemRule(item);
       });
     },
-    _onValidationSuccess: function(context, done) {
-      this.dataProxy.submit(this.id, function(err) {
-        done();
-      });
+    _onValidationSuccess: function(id, dataProxy, context, done) {
+      return dataProxy.submit(id);
     }
   }
 });
@@ -79,37 +77,39 @@ Here's how you might test it:
   describe("SubmitCommand", function() {
     var orderItem = { id: 1, itemId: 1234, quantity: 4 };
     var dataProxy = {
-      getById: function(id, done) {
-        done(null, orderItem);
+      getById: function(id) {
+        return Promise.resolve(orderItem);
       },
-      submit: function(id, done) {
-        done();
+      submit: function(id) {
+        return Promise.resolve(orderItem);
       }
     }
 
-    it("submits the order item when the configured rule evaluates to true", function() {
-      CanSubmitOrderItemRule.prototype._onValidate = function(done) {
-        done();
+    it("submits the order item when the configured rule evaluates to true", function(onComplete) {
+      CanSubmitOrderItemRule.prototype._onValidate = function() {
+        return Promise.resolve();
       };
       var command = new SubmitCommand(1, dataProxy);
-      command.execute((err, result) => {
+      command.execute().then(result => {
         expect(result.success).toEqual(true);
+        onComplete();
       });
     });
 
-    it("does not submit the order item when the configured rule evaluates to false", function() {
-      CanSubmitOrderItemRule.prototype._onValidate = function(done) {
+    it("does not submit the order item when the configured rule evaluates to false", function(onComplete) {
+      CanSubmitOrderItemRule.prototype._onValidate = function() {
         this._invalidate('cannot submit order item');
-        done();
+        return Promise.resolve();
       };
       var command = new SubmitCommand(1, dataProxy);
-      command.execute((err, result) => {
+      command.execute().then(result => {
         expect(result.success).toEqual(false);
+        onComplete();
       });
     });
   });
 ```
 
-The above code tests how to make the command execution pass and fail by manipulating the configured [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).  
+The above code tests how to make the command execution pass and fail by manipulating the configured [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).
 
 Notice that we simply stubbed the ```_onValidate()``` function of the ```CanSubmitOrderItemRule``` in each test to manipulate the execution flow.

@@ -8,10 +8,9 @@ Below are the new features and improvements in peasy-js 2.0.
 
 Typescript definitions are now supplied with peasy-js 2.0 by default.  You can checkout the definition file and samples here:
 
-- [TypeScript Definition Files]()
+- [TypeScript Definition Files](https://github.com/peasy/peasy-js/blob/master/dist/peasy.d.ts)
 - [TypeScript Sample](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample)
-- [Sample application using peasy-js 2.0, Angular, and TypeScript]()
-
+- [Sample application using peasy-js 2.0, Angular, and TypeScript](https://github.com/peasy/peasy-js-samples)
 
 ### Promise support
 
@@ -66,7 +65,7 @@ class CustomerService extends BusinessService {
 Notice how our function implementations require us to return promises even though we aren't performing any asynchronous operations.  In these instances, we can have promises automatically returned on our behalf by using the `autoPromiseWrap` functionality.
 
 To enable auto promise wrapping:
-* Import or reference peasy-js.[Configuration](https://github.com/peasy/peasy-js/blob/master/src/businessService.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/lib/peasy.js).
+* Import or reference peasy-js.[Configuration](https://github.com/peasy/peasy-js/blob/master/src/configuration.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/dist/peasy.js).
 * Set Configuration.autoPromiseWrap = true. (this only needs to be done once per application lifetime)
 * Write your function definition without explicitly returning a promise
 
@@ -117,4 +116,4 @@ class CustomerService extends BusinessService {
 
 ### Signature changes
 Changes have been made to many of the function definitions of [Rule](https://github.com/peasy/peasy-js/wiki/business-and-validation-rules), [Command](https://github.com/peasy/peasy-js/wiki/command), and [BusinessService](https://github.com/peasy/peasy-js/wiki/businessservice)
-to provide clarity as well as better parity between peasy-js and other peasy frameworks.  See [2.0 migration](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample) for more details.
+to provide more clarity and better parity between peasy-js and other peasy frameworks.  See [2.0 migration](https://github.com/peasy/peasy-js/wiki/2.0-migration) for more details.
