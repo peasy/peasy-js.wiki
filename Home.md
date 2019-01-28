@@ -18,13 +18,12 @@ A middle tier micro-framework for javascript
 
 # What's a middle tier framework?
 
-
 A middle tier framework is code that facilitates creating business logic in a reusable, extensible, maintainable, and testable manner.   It promotes creating business logic that is completely decoupled from its consuming technologies and helps to ensure that separation of concerns ([SoC](https://en.wikipedia.org/wiki/Separation_of_concerns)) are adhered to.
 
 ##### peasy-js offers/addresses the following:
 
 - [Business and validation rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) engine
-- [Asynchronous support]() via promises or callbacks
+- [Asynchronous support](https://github.com/peasy/peasy-js/wiki/asynchronous) via promises or callbacks
 - ES5 and later support
 - [ TypeScript ](https://github.com/peasy/peasy-js/wiki/typescript-node.js-sample) support
 - [Multiple client support](https://github.com/peasy/peasy-js/wiki/Multiple-Client-Support)
