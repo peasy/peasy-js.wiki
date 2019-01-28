@@ -240,7 +240,8 @@ Take a moment and run the application to view the output in your browser console
 
 Want to learn more?
 
-- View this sample in [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample)
-- View this sample in ES6 consuming it from a [browser.js](https://github.com/peasy/peasy-js/wiki/browser-sample)
-- View this sample in ES6 consuming it from [node.js](https://github.com/peasy/peasy-js/wiki/Node.js-sample)
+- View this sample in [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample).
+- View this sample in ES6 consuming it from a [browser.js](https://github.com/peasy/peasy-js/wiki/browser-sample).
+- View this sample in ES6 consuming it from [node.js](https://github.com/peasy/peasy-js/wiki/Node.js-sample).
+- You can read in-depth coverage about peasy-js on the [wiki](https://github.com/peasy/peasy-js/wiki).
 - View angular, react, and nodejs sample applications that consume business logic written with peasy-js [here](https://github.com/peasy/peasy-js-samples).

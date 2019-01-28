@@ -13,7 +13,6 @@ The Data Proxy is the actor within the peasy-js framework that is responsible fo
 Abstracting the data store layer allows you to _swap_ data proxy implementations within your [business services](https://github.com/peasy/peasy-js/wiki/BusinessService) to deliver solutions that are scalable, testable, and support a [multitude of deployment scenarios](https://github.com/peasy/peasy-js/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 * [Public functions](https://github.com/peasy/peasy-js/wiki/data-proxy#public-functions)
-* [TypeScript interface](https://github.com/peasy/peasy-js/wiki/data-proxy#public-functions)
 * [Creating a Data Proxy](https://github.com/peasy/peasy-js/wiki/data-proxy#creating-a-data-proxy)
 * [MongoDB implementation](https://github.com/peasy/peasy-js/wiki/Data-Proxy#mongodb-implementation-sample-es5) (ES5 example)
 * [In-memory data store implementation](https://github.com/peasy/peasy-js/wiki/Data-Proxy#in-memory-data-store-implementation-sample-es6) (ES6 example)

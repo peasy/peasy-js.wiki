@@ -1,6 +1,6 @@
 Below are the new features and improvements in peasy-js 2.0.
 
-* [Command.getErrors()](https://github.com/peasy/peasy-js/wiki/new-in-2.0#command.geterrors)
+* [Command.getErrors()](https://github.com/peasy/peasy-js/wiki/new-in-2.0#commandgeterrors)
 * [TypeScript support](https://github.com/peasy/peasy-js/wiki/new-in-2.0#typescript-support)
 * [Promise support](https://github.com/peasy/peasy-js/wiki/new-in-2.0#promise-support)
   - [AutoPromiseWrap](https://github.com/peasy/peasy-js/wiki/new-in-2.0#autopromisewrap)

@@ -158,7 +158,7 @@ To create a command:
   });
   ```
 
-  In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#execute) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
+  In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extend) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
 
   Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit()``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
@@ -202,7 +202,7 @@ Note that ```result``` represents the result of the [execution pipeline](https:/
 Sometimes it's necessary to provide immediate feedback as a result of broken business or validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).  This can be achieved by consuming the `getErrors` function of a command instance, as can be seen below:
 
 ```javascript
-var command = service.insertCommand({ name: 'Al Di Meola'});
+var command = service.insertCommand({ requiredField: null});
 
 command.getErrors().then(errors => {
   console.log("ERRORS", errors);
@@ -266,7 +266,7 @@ Asynchronously executes [validation and business rule](https://github.com/peasy/
 
 #### execute()
 
-Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic), [validation and business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution, and command logic ([data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) invocations, workflow logic, etc.).  Accepts a callback function that supplies an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/Command#execution-context).
+Asynchronously executes [initialization logic](https://github.com/peasy/peasy-js/wiki/BusinessService#providing-initialization-logic), [validation and business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution, and command logic ([data proxy](https://github.com/peasy/peasy-js/wiki/Data-Proxy) invocations, workflow logic, etc.).  Returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-continuation-callbacks) function) that resolves with an [ExecutionResult](https://github.com/peasy/peasy-js/wiki/Command#execution-context).
 
 ### Public functions (static)
 
@@ -275,12 +275,12 @@ Accepts an object  containing the members outlined below and returns a command c
 
 Note: This function is meant for use using the peasy-js constructor creation API.  This method can safely be ignored if using ES6 or TypeScript class inheritance.
 - **params** (optional) - represents an array of strings representing the arguments expected to be passed to the constructor of a command.
-- **functions** (optional) - an object  containing the functions below
+- **functions** (required) - an object  containing the functions below
   - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitialization)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
   - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrules)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
   - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccess)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
-You can view how to use Command.extend() [here](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command).
+You can view an example of how to use Command.extend() [here](https://github.com/peasy/peasy-js/wiki/Command#peasy-js-constructor-creation-api).
 
 ### Command execution pipeline
 
