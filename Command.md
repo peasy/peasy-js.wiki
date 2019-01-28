@@ -34,7 +34,7 @@ command.execute().then(result => {
 ```
 In the above example, an instance of an insert customer command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.
 
-Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) function, which returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-continuation-callbacks) function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
+Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#execute) function, which returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-continuation-callbacks) function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
 
 ### Creating a command
 
@@ -50,9 +50,9 @@ To create a command:
 * Import or reference peasy-js.[Command](https://github.com/peasy/peasy-js/blob/master/src/command.js) from [peasy.js](https://github.com/peasy/peasy-js/blob/master/dist/peasy.js).
 
 * Create an instance of a command by invoking the Command constructor and supply an object  containing the following functions:
-    - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitialization)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrules)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccess)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
   ```javascript
   var id = 123;
@@ -85,9 +85,9 @@ To create a command:
 * If using ES6 or TypeScript:
   - Inherit from Command.
   - Provide implementations for
-    - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitialization)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrules)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccess)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
   ###### ES6
 
@@ -136,9 +136,9 @@ To create a command:
 
 * OR, if using the peasy-js constructor creation API, create a constructor function by invoking Command.[`extend()`](https://github.com/peasy/peasy-js/wiki/Command#extendoptions-object) and supply an object containing the following configuration:
   - **functions** (required) - an object  containing the functions below
-    - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onInitialization(context)](https://github.com/peasy/peasy-js/wiki/Command#_oninitialization)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_getRules(context)](https://github.com/peasy/peasy-js/wiki/Command#_getrules)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+    - **[_onValidationSuccess(context)](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccess)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
   ###### peasy-js constructor creation API
   ```javascript
@@ -158,7 +158,7 @@ To create a command:
   });
   ```
 
-  In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#executecallback) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
+  In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#execute) to create a reusable command.  Using this approach saves you from having to apply classical inheritance techniques if you aren't comfortable using them.
 
   Note that we have wired up a business rule method for the command.  As a result, the call to dataProxy.```submit()``` will only occur if the validation result for ```CanSubmitOrderItemRule``` is successful.
 
@@ -276,9 +276,9 @@ Accepts an object  containing the members outlined below and returns a command c
 Note: This function is meant for use using the peasy-js constructor creation API.  This method can safely be ignored if using ES6 or TypeScript class inheritance.
 - **params** (optional) - represents an array of strings representing the arguments expected to be passed to the constructor of a command.
 - **functions** (optional) - an object  containing the functions below
-  - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitializationcallback)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-  - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrulescallback)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
-  - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccesscallback)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+  - **[_onInitialization()](https://github.com/peasy/peasy-js/wiki/Command#_oninitialization)** (optional) - The first function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+  - **[_getRules()](https://github.com/peasy/peasy-js/wiki/Command#_getrules)** (optional) - The second function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
+  - **[_onValidationSuccess()](https://github.com/peasy/peasy-js/wiki/Command#_onvalidationsuccess)** (required) - The third function to execute in the [command execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline).
 
 You can view how to use Command.extend() [here](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command).
 
