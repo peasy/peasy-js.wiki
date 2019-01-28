@@ -1,5 +1,3 @@
-This sample covers peasy-js 2.0.  For earlier release documentation, see []
-
 This sample requires [nodejs](https://nodejs.org) and [TypeScript](https://www.typescriptlang.org).
 
 Start by creating a directory to house your code.
@@ -13,9 +11,8 @@ Next, install and initialize TypeScript via:
 - npm i typescript --save-dev
 - tsc --init --target es6
 
-Next, install **peasy-js** via:
+Finally, install **peasy-js** via:
 
-- yarn: ```yarn add peasy-js```.
 - npm: ```npm install peasy-js```.
 
 Now let's write some code.  Create a file (person.ts) with the following content:

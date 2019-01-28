@@ -23,7 +23,7 @@ A middle tier framework is code that facilitates creating business logic in a re
 ##### peasy-js offers/addresses the following:
 
 - [Business and validation rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) engine
-- [Asynchronous support](https://github.com/peasy/peasy-js/wiki/asynchronous) via promises or callbacks
+- [Asynchronous support](https://github.com/peasy/peasy-js/wiki/asynchronous-api) via promises or callbacks
 - ES5 and later support
 - [ TypeScript ](https://github.com/peasy/peasy-js/wiki/typescript-node.js-sample) support
 - [Multiple client support](https://github.com/peasy/peasy-js/wiki/Multiple-Client-Support)
@@ -77,6 +77,10 @@ An additional sample can be viewed [here](https://github.com/peasy/peasy-js/blob
 -  ```node src/sampleWithCallbacks.js```
 
 An entire middle-tier implementation using peasy-js can be viewed [here](https://github.com/peasy/peasy-js-samples).  This sample application is a ficticious order entry / inventory management system written with peasy-js, react, angular (with TypeScript), mongoDB, nodejs, and express.
+
+# What's new in version 2.0?
+
+You can see all changes introduced with peasy-js 2.0 [here](https://github.com/peasy/peasy-js/wiki/2.0-migration);
 
 # Contributing
 

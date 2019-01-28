@@ -1,5 +1,3 @@
-This sample covers peasy-js 2.0 with ES6 syntax.  For earlier release documentation, see []
-
 This is the simplest possible example, which uses a reference to the peasy-js library and requires no transpilation or script loaders on your part.  This complete sample can be viewed on [plnkr](http://plnkr.co/edit/g6OMwaT19NdRmcT8WJGV?p=info).
 
 If you would rather follow along using a package manager, feel free to install peasy-js with yarn or npm:

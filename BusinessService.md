@@ -43,7 +43,7 @@ In the above example, an instance of a customer service is created and supplied 
 
 Next, an insert command is created that is responsible for performing an insert against the supplied data proxy in the event of successful [rule(s)](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) execution.
 
-Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) function, which returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks) function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
+Finally, the command is executed via the [```execute()```](https://github.com/peasy/peasy-js/wiki/Command#executecallback) function, which returns a promise (or alternatively accepts a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-continuation-callbacks) function).  Upon promise completion, a result is returned that represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
 
 
 ### Creating a business service
@@ -312,7 +312,7 @@ What we've essentially done is inject business rules into the [command execution
 
 ### Wiring up multiple rules
 
-There's really not much difference between returning one or multiple business rules.  Simply construct an ```array``` of rules to be validated and return it wrapped in a promise (or alternatively pass it to a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous#using-continuation-callbacks) function)
+There's really not much difference between returning one or multiple business rules.  Simply construct an ```array``` of rules to be validated and return it wrapped in a promise (or alternatively pass it to a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-continuation-callbacks) function)
 
 Here's how that looks:
 

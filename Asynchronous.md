@@ -2,8 +2,8 @@ peasy-js is an asynchronous framework which requires the use of promises or call
 
 When using peasy-js, you must choose which asynchronous pattern to use.  Mixing promises with callbacks is not supported in peasy-js and will not work.
 
-* [Using promises](https://github.com/peasy/peasy-js/wiki/asynchronous#using-promises)
-* [Using completion callbacks](https://github.com/peasy/peasy-js/wiki/asynchronous#using-completion-callbacks)
+* [Using promises](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-promises)
+* [Using completion callbacks](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-completion-callbacks)
 
 #### Using promises
 

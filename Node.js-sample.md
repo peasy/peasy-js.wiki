@@ -1,5 +1,3 @@
-This sample covers peasy-js 2.0.  For earlier release documentation, see []
-
 This sample requires [nodejs](https://nodejs.org).
 
 Start by creating a directory to house your code.

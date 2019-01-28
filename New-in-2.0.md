@@ -35,7 +35,7 @@ For more information and examples of how to use promises with peasy-js, see:
 - [Browser](https://github.com/peasy/peasy-js/wiki/Browser-sample) sample
 - [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample) sample
 - [node.js](https://github.com/peasy/peasy-js/wiki/Node.js-sample) sample
-- [Asynchronous programming](https://github.com/peasy/peasy-js/wiki/asynchronous) with peasy-js
+- [Asynchronous programming](https://github.com/peasy/peasy-js/wiki/asynchronous-api) with peasy-js
 - [Sample applications](https://github.com/peasy/peasy-js-samples) written with peasy-js, angular, react, and nodejs
 
 ##### AutoPromiseWrap
