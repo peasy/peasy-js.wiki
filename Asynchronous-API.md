@@ -3,7 +3,7 @@ peasy-js is an asynchronous framework which requires the use of promises or call
 When using peasy-js, you must choose which asynchronous pattern to use.  Mixing promises with callbacks is not supported in peasy-js and will not work.
 
 * [Using promises](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-promises)
-* [Using completion callbacks](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-completion-callbacks)
+* [Using continuation callbacks](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-continuation-callbacks)
 
 #### Using promises
 
@@ -89,6 +89,7 @@ class PersonService extends BusinessService {
 
 const personService = new PersonService(new PersonDataProxy());
 const insertCommand = personService.insertCommand({ name: 'James Hendrix'});
+
 insertCommand.execute().then(result => {
   // do something with result
 });
@@ -97,13 +98,13 @@ insertCommand.execute().then(result => {
 
 In the example above, notice that each function returns a promise.  This is what allows the asynchronous [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) to work.
 
-Notice how many of our function implementations return promises even though there's no actual asynchronous work being performed.  This can be alleviated by using [autoPromiseWrap]() functionality to help give your code a cleaner appearance and reduce some work on your part.
+Notice how many of our function implementations return promises even though there's no actual asynchronous work being performed.  This can be alleviated by using [autoPromiseWrap](https://github.com/peasy/peasy-js/wiki/new-in-2.0#autopromisewrap) functionality to help give your code a cleaner appearance and reduce some work on your part.
 
-Also notice that the signatures have changed for BusinessService functions since [v.1.5.1]().  You can learn more about that [here]().
+Also notice that the signatures have changed for BusinessService functions since [v.1.5.1](https://github.com/peasy/peasy-js/tree/v1.5.1).  You can learn more about that [here](https://github.com/peasy/peasy-js/wiki/New-in-2.0#signature-changes).
 
 #### Using continuation callbacks
 
-While promises are the favored asynchronous approach, continuation callbacks are still supported for ES5 and ES6.  They are not, however, supported in the peasy-js [TypeScript definitions]() (promises must be used).
+While promises are the favored asynchronous approach, continuation callbacks are still supported for ES5 and ES6.  They are not, however, supported in the peasy-js [TypeScript definitions](https://github.com/peasy/peasy-js/blob/master/src/index.d.ts) (promises must be used).
 
 Below is an example of creating peasy-js actors using the continuation callback pattern.
 
@@ -189,6 +190,7 @@ class PersonService extends BusinessService {
 
 const personService = new PersonService(new PersonDataProxy());
 const insertCommand = personService.insertCommand({ name: 'James Hendrix'});
+
 insertCommand.execute(function(err, result) {
   // do something with result
 });
@@ -199,4 +201,4 @@ In each function declaration, a callback function is supplied that accepts the `
 
  ```err``` represents handled exceptions, whereas ```result``` represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
 
-Also notice that the signatures have changed for BusinessService functions since [v.1.5.1]().  You can learn more about that [here]().
+Also notice that the signatures have changed for BusinessService functions since [v.1.5.1](https://github.com/peasy/peasy-js/tree/v1.5.1).  You can learn more about that [here](https://github.com/peasy/peasy-js/wiki/New-in-2.0#signature-changes).

@@ -1,4 +1,4 @@
-NOTE: the peasy-js legacy api has changed some from v.1.5.1.  Please learn about the changes [here](https://github.com/peasy/peasy-js/wiki/2.0-migration).
+NOTE: the peasy-js legacy api has changed some from [v.1.5.1](https://github.com/peasy/peasy-js/tree/v1.5.1).  Please learn about the changes [here](https://github.com/peasy/peasy-js/wiki/2.0-migration).
 
 This is the simplest possible example, which uses a reference to the peasy-js library and requires no transpilation or script loaders on your part.  This complete sample can be viewed on [plnkr](http://plnkr.co/edit/jtKvVRyFo6Jp9rXQL2gq?p=preview).
 

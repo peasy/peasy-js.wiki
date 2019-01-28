@@ -73,10 +73,10 @@ To create a rule:
   }
   ```
 
-* OR, if using the peasy-js constructor creation API, create a constructor function by invoking Rule[.```extend()```](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#extendcallback), and supply an object with the following configuration:
+* OR, if using the peasy-js constructor creation API, create a constructor function by invoking Rule[.```extend()```](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules#extend), and supply an object with the following configuration:
   - **association** (optional) - a string that associates an instance of the rule with a field.  This is helpful for validation errors.
   - **functions** - an object containing the functions below
-    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.  ```_onValidate``` must return a promise or accept a [completion callback]().
+    - **_onValidate** (required) - represents the function that will be invoked by the rules engine.  ```_onValidate``` must return a promise or accept a [completion callback](https://github.com/peasy/peasy-js/wiki/asynchronous-api#using-continuation-callbacks).
 
 
   ###### peasy-js constructor creation API
