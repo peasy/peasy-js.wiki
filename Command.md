@@ -9,6 +9,7 @@ A command is executed asynchronously and returns a promise (or alternatively acc
   * [Via the Command constructor](https://github.com/peasy/peasy-js/wiki/Command#via-the-command-constructor)
   * [Derived from Command](https://github.com/peasy/peasy-js/wiki/Command#creating-a-command-derived-from-command)
 * [Consuming a command](https://github.com/peasy/peasy-js/wiki/Command#consuming-a-command)
+* [Generating Errors](https://github.com/peasy/peasy-js/wiki/Command#generating-errors)
 * [Testing a command](https://github.com/peasy/peasy-js/wiki/Command#testing-a-command)
 * Public functions
   * [Instance](https://github.com/peasy/peasy-js/wiki/Command#public-functions-instance)
@@ -196,6 +197,20 @@ In this example, we instantiate the SubmitCommand, supplying it with an id and [
 
 Note that ```result``` represents the result of the [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline), and may contain errors (not exceptions) that were produced as a result of [rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules) executions.
 
+### Generating Errors
+
+Sometimes it's necessary to provide immediate feedback as a result of broken business or validation [rules](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules).  This can be achieved by consuming the `getErrors` function of a command instance, as can be seen below:
+
+```javascript
+var command = service.insertCommand({ name: 'Al Di Meola'});
+
+command.getErrors().then(errors => {
+  console.log("ERRORS", errors);
+});
+```
+
+In this example, the rules configured to execute in the returned insert command's [execution pipeline](https://github.com/peasy/peasy-js/wiki/Command#command-execution-pipeline) are validated, returning an array of potential errors that occurred.
+
 ### Testing a command
 
 Here is how you might test the [SubmitCommand](https://github.com/peasy/peasy-js/wiki/Command#submitcommand) using [Jasmine](https://jasmine.github.io/):
@@ -244,6 +259,10 @@ The above code tests how to make the command execution pass and fail by manipula
 Notice that we simply stubbed the ```_onValidate()``` function of the ```CanSubmitOrderItemRule``` in each test to manipulate the execution flow.
 
 ### Public functions (instance)
+
+#### getErrors()
+
+Asynchronously executes [validation and business rule](https://github.com/peasy/peasy-js/wiki/Business-and-Validation-Rules), returning an array of potential errors generated during validation.
 
 #### execute()
 

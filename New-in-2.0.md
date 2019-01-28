@@ -1,8 +1,23 @@
 Below are the new features and improvements in peasy-js 2.0.
 
+* [Command.getErrors()](https://github.com/peasy/peasy-js/wiki/new-in-2.0#command.geterrors)
 * [TypeScript support](https://github.com/peasy/peasy-js/wiki/new-in-2.0#typescript-support)
 * [Promise support](https://github.com/peasy/peasy-js/wiki/new-in-2.0#promise-support)
+  - [AutoPromiseWrap](https://github.com/peasy/peasy-js/wiki/new-in-2.0#autopromisewrap)
 * [Signature changes](https://github.com/peasy/peasy-js/wiki/new-in-2.0#signature-changes)
+
+### Command.getErrors()
+
+The `getErrors` function has been introduced to support cases that require immediate feedback, especially useful for input validation notifications.
+
+Below is an example of sample usage:
+
+```javascript
+var command = service.insertCommand({ name: 'Al Di Meola'});
+command.getErrors().then(errors => {
+  console.log("ERRORS", errors);
+});
+```
 
 ### TypeScript support
 
