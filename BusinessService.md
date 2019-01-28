@@ -85,8 +85,8 @@ To create a business service:
   {
     params: ['id'],
     functions: {
-      _getRulesForInsertCommand: function(data, context, done) {},
-      _onInsertCommandInitialization: function(data, context, done) {}
+      _getRulesForInsertCommand: function(data, context) {},
+      _onInsertCommandInitialization: function(data, context) {}
     }
   }
   ```
@@ -229,7 +229,7 @@ var dataProxy = new CustomerFileProxy();
 var service = new CustomerService(dataProxy);
 var command = personService.testCommand("!");
 
-command.execute(result => {
+command.execute().then(result => {
   console.log(result.value); // prints "42!"
 });
 ```
@@ -399,7 +399,7 @@ class CustomerService extends BusinessService {
     super(dataProxy);
   }
 
-  _getRulesForUpdate(customer, context) {
+  _getRulesForUpdateCommand(customer, context) {
     return this.dataProxy.getById(customer.id).then(fetchedCustomer => {
       return [
         new SomeRule(fetchedCustomer),
@@ -418,7 +418,7 @@ class CustomerService extends BusinessService<Customer, number> {
     super(dataProxy);
   }
 
-  protected async _getRulesForUpdate(customer: Customer, context: any): Promise<IRule[]> {
+  protected async _getRulesForUpdateCommand(customer: Customer, context: any): Promise<IRule[]> {
     const fetchedCustomer = await this.dataProxy.getById(customer.id);
     return [
       new SomeRule(fetchedCustomer),
@@ -776,6 +776,8 @@ The following example illustrates this:
 ###### ES6
 
 ```javascript
+// submitCommand.js
+
 class SubmitCommand extends Command {
   constructor(id, dataProxy) {
     super();
@@ -794,6 +796,8 @@ class SubmitCommand extends Command {
   };
 }
 
+// orderItemService.js
+
 class OrderItemService extends BusinessService {
   constructor(dataProxy) {
     super(dataProxy);
@@ -808,6 +812,8 @@ class OrderItemService extends BusinessService {
 ###### TypeScript
 
 ```typescript
+// submitCommand.ts
+
 class SubmitCommand extends Command<OrderItem> {
 
   constructor(private id: number, private dataProxy: IOrderItemDataProxy) {
@@ -823,6 +829,8 @@ class SubmitCommand extends Command<OrderItem> {
     return this.dataProxy.submit(this.id);
   };
 }
+
+// orderItemService.ts
 
 class OrderItemService extends BusinessService<OrderItem, number> {
   constructor(dataProxy: IOrderItemDataProxy) {
@@ -859,7 +867,7 @@ OrderItemService.prototype.submitCommand = function(id) {
 };
 ```
 
-In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extendcallback) to create a reusable command.
+In this example, we consume Command.[extend()](https://github.com/peasy/peasy-js/wiki/Command#extend) to create a reusable command.
 
 It should be noted that the ```this``` reference refers to the service instance, giving us access to the data proxy.
 
