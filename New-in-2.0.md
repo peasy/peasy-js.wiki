@@ -13,7 +13,7 @@ The `getErrors` function has been introduced to support cases that require immed
 Below is an example of sample usage:
 
 ```javascript
-var command = service.insertCommand({ name: 'Al Di Meola'});
+var command = service.insertCommand({ requiredField: null});
 command.getErrors().then(errors => {
   console.log("ERRORS", errors);
 });
