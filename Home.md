@@ -81,7 +81,6 @@ An additional sample can be viewed [using promises](https://github.com/peasy/pea
 -  ```node src/sampleWithPromises.js```
 -  ```node src/sampleWithCallbacks.js```
 
-An entire middle-tier implementation using peasy-js can be viewed [here](https://github.com/peasy/peasy-js-samples).  This sample application is a ficticious order entry / inventory management system written with peasy-js, react, angular (with TypeScript), mongoDB, nodejs, and express.
 
 # Contributing
 

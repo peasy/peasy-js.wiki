@@ -295,4 +295,3 @@ Testing it out from command line:  ```tsc && node example.js```
 Want to learn more?
 
 - You can read in-depth coverage about peasy-js on the [wiki](https://github.com/peasy/peasy-js/wiki).
-- View an angular, TypeScript, and nodejs sample application that consumes business logic written with peasy-js [here](https://github.com/peasy/peasy-js-samples).

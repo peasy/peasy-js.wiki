@@ -14,6 +14,7 @@ Below is an example of sample usage:
 
 ```javascript
 var command = service.insertCommand({ requiredField: null});
+
 command.getErrors().then(errors => {
   console.log("ERRORS", errors);
 });
@@ -25,7 +26,6 @@ Typescript definitions are now supplied with peasy-js 2.0 by default.  You can c
 
 - [TypeScript Definition Files](https://github.com/peasy/peasy-js/blob/master/dist/peasy.d.ts)
 - [TypeScript Sample](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample)
-- [Sample application using peasy-js 2.0, Angular, and TypeScript](https://github.com/peasy/peasy-js-samples)
 
 ### Promise support
 
@@ -36,7 +36,6 @@ For more information and examples of how to use promises with peasy-js, see:
 - [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample) sample
 - [node.js](https://github.com/peasy/peasy-js/wiki/Node.js-sample) sample
 - [Asynchronous programming](https://github.com/peasy/peasy-js/wiki/asynchronous-api) with peasy-js
-- [Sample applications](https://github.com/peasy/peasy-js-samples) written with peasy-js, angular, react, and nodejs
 
 ##### AutoPromiseWrap
 

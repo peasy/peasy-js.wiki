@@ -289,4 +289,3 @@ Want to learn more?
 - View this sample in [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample).
 - View this sample consuming it from a [browser](https://github.com/peasy/peasy-js/wiki/Browser-sample).
 - You can read in-depth coverage about peasy-js on the [wiki](https://github.com/peasy/peasy-js/wiki).
-- View angular, react, and nodejs sample applications that consume business logic written with peasy-js [here](https://github.com/peasy/peasy-js-samples).
