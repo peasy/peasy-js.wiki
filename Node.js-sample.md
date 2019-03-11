@@ -289,3 +289,4 @@ Want to learn more?
 - View this sample in [TypeScript](https://github.com/peasy/peasy-js/wiki/TypeScript-Node.js-sample).
 - View this sample consuming it from a [browser](https://github.com/peasy/peasy-js/wiki/Browser-sample).
 - You can read in-depth coverage about peasy-js on the [wiki](https://github.com/peasy/peasy-js/wiki).
+- An entire business logic implementation using peasy-js can be viewed [here](https://github.com/peasy/peasy-js-samples).  This sample application is an order entry / inventory management system written with peasy-js, react, angular (with TypeScript), mongoDB, nodejs, and express.
