@@ -295,3 +295,4 @@ Testing it out from command line:  ```tsc && node example.js```
 Want to learn more?
 
 - You can read in-depth coverage about peasy-js on the [wiki](https://github.com/peasy/peasy-js/wiki).
+- An entire business logic implementation using peasy-js can be viewed [here](https://github.com/peasy/peasy-js-samples).  This sample application is an order entry / inventory management system written with peasy-js, react, angular (with TypeScript), mongoDB, nodejs, and express.
