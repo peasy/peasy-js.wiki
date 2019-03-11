@@ -8,8 +8,8 @@ From a command line within your new directory, initialize a new project via:
 
 Next, install and initialize TypeScript via:
 
-- npm i typescript --save-dev
-- tsc --init --target es6
+- ```npm i typescript --save-dev```
+- ```tsc --init --target es6```
 
 Finally, install **peasy-js** via:
 
